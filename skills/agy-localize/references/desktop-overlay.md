@@ -1,15 +1,15 @@
 # 桌面端运行时覆盖
 
-本文件说明 `bin/zh_overlay.mjs` 的工作原理、五个子命令、隔离边界与词典维护。
+本文件说明 `bin/zh_overlay.mjs`（v2.2.0）的工作原理、六个子命令、防掉守护、隔离边界与词典维护。
 
 ## 一、为什么只能是运行时
 
 本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的结构。
 
-| 组件 | 体量 | 承载内容 |
+| 组件 | 体量（2.39.0 实测） | 承载内容 |
 | :--- | :--- | :--- |
-| `resources/app.asar` | 约 6.7 MB | 窗口、菜单、托盘、原生弹窗 |
-| `resources/bin/language_server.exe` | 约 214 MB | Hub 页面、设置、会话、浏览器代理 |
+| `resources/app.asar` | 约 7.3 MB | 窗口、菜单、托盘、原生弹窗 |
+| `resources/bin/language_server.exe` | 约 223 MB | Hub 页面、设置、会话、浏览器代理 |
 
 前端产物以压缩形式嵌在 Go 二进制的 `embed.FS` 里，磁盘上没有可直接改写的文本文件。
 
@@ -26,14 +26,14 @@ zh_overlay.mjs
 
 只用到两个 Node 原生能力：全局 `fetch` 与全局 `WebSocket`。不装任何 npm 包，不依赖 `ws` 与 `puppeteer`。
 
-## 三、五个子命令
+## 三、六个子命令
 
 ### `--dry-run`
 
 不出网，不连浏览器。做五件事。
 
 1. 解析词典，检查空值、重复英文键、超长条目、保留词冲突。
-2. 跑 29 条隔离用例，验证命中、大小写兜底、长说明句、动态配额与跳过分支。
+2. 跑 38 条隔离与动态模板用例，验证命中、大小写兜底、长说明句、动态配额、2.39.0 动态标签与跳过分支。
 3. 检查隔离选择器是否覆盖必需的面。
 4. 用 `new Function` 解析运行时源码，确认语法可执行。
 5. 检查运行时是否含 `WeakMap`、`MutationObserver`、`queueMicrotask`、`attrOriginals`。
@@ -42,7 +42,9 @@ zh_overlay.mjs
 
 ### `--launch`
 
-先探测端口或检测 `Antigravity.exe` 进程。若未运行，则以 `detached: true, stdio: 'ignore'` 脱离控制台启动（避免 PowerShell 刷出 `Failed to list WSL distros` 红字），自动等待主窗口稳定后执行 `--attach`。若已有进程在运行且未开启调试端口，则只打印退出重开指引，绝不结束进程。
+先探测端口或检测 `Antigravity.exe` 进程。若未运行，则脱离控制台启动（避免输出干扰），等主窗口稳定后再自动执行 `--attach`。
+
+若已有进程在运行且未开启调试端口，脚本只打印退出重开指引，绝不结束现有进程。
 
 ### `--status`
 
@@ -51,6 +53,12 @@ zh_overlay.mjs
 ### `--attach`
 
 选出全部匹配的页面目标（`page` / `webview` / `iframe`），连上，注入运行时，返回文本与属性统计。
+
+### `--watch`
+
+常驻监听模式，支持单用或配合 `--launch --watch` 与 `--attach --watch`。
+
+脚本通过临时目录 PID 锁防止重复启动，按 `--interval`（默认 2000 毫秒）定期巡检调试目标。一旦后端重载或新开子面板导致页面标记缺失，立即自动补注。
 
 ### `--restore`
 
@@ -107,7 +115,11 @@ node bin/zh_overlay.mjs --launch --port 9333
 
 ### 替换方式
 
-文本节点整串相等才替换（含受控的多词/首字母大写小字面兜底），不做子串替换；对用量时间窗（如 `5h limit`、`Resets in ...`、`You have used some of your ...`）与 `Available AI credits` 提供受控模板匹配，并对 `New` 区分徽标（`新`）与新建按钮（`新建`）。属性翻译仅触及隔离区外的 `placeholder`、`title`、`aria-label`，绝不读取或改写输入框 `.value`。
+文本节点整串相等才替换（含受控的多词/首字母大写小字面兜底），不做子串替换。
+
+对用量时间窗（如 `5h limit`、`Resets in ...`）、运行耗时（`Worked for ...`）、相对时间（`3m ago`）与折叠计数（`Show 11 More`）提供受控模板匹配。
+
+属性翻译仅触及隔离区外的 `placeholder`、`title`、`aria-label`，绝不读取或改写输入框 `.value`。对 `New` 区分徽标（`新`）与新建按钮（`新建`）。
 
 原文首尾空白保留，中间连续空白压成一个空格后比对。
 
@@ -186,13 +198,13 @@ node bin/zh_overlay.mjs --launch --port 9333
 | 安装包 | 不改 | 部分方案整包替换 |
 | 还原 | 页面内一键还原 | 关进程或重装 |
 | 隔离 | 选择器加长度加词数三重 | 多为选择器单重 |
-| 词典 | 结构化 JSON 加校验（3,400+ 实机与市场词条） | 多为散落映射表 |
+| 词典 | 结构化 JSON 加校验（3,983 条实机与市场词条） | 多为散落映射表 |
 | 进程处置 | 永不结束进程 | 部分方案会重启应用 |
 
 ## 十一、使用检查清单
 
-1. 先 `--dry-run`，确认 29 条用例全过。
-2. 未启动 Antigravity 时直接 `--launch`，或已带端口启动后先 `--status` 再 `--attach`。
+1. 先 `--dry-run`，确认 38 条用例全过。
+2. 未启动 Antigravity 时建议用 `--launch --watch`（或已带端口时运行 `--watch`）保持防掉守护。
 3. `--attach` 后肉眼核对三处：左栏、设置页（含说明长句）、权限卡片。
-4. 关一个标签再开，确认观察器跟上新节点。
+4. 关一个标签再开，确认观察器与 `--watch` 守护跟上新节点。
 5. `--restore` 后确认文本与属性全部回英文，再决定是否长期使用。

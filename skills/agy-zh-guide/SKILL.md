@@ -137,7 +137,8 @@ Settings 的 `Interface layout` 只有两个值。两种布局共用同一套代
 ## 措辞约定
 
 - 品牌与模型名保留英文：Gemini、Claude、GPT、Orchestrator、Antigravity。
-- 思考档位保留英文：Low、Medium、High、Extra。
+- 思考档位保留英文：Low、Medium、High、Extra、Extra High、Max。
+- 2.39.0 新增：Workspaces、Computer Use、Banked Resets、Remote MCP URL 与线程书签。
 - 界面控件名首次出现给英文原文，之后可用中文简称。
 - 不把英文句子逐词直译，先看它在界面里承担什么动作。
 
@@ -145,6 +146,6 @@ Settings 的 `Interface layout` 只有两个值。两种布局共用同一套代
 
 回答前过一遍三条。
 
-1. 用户问的功能是否真的存在于 2.36.0，有没有版本门槛。
+1. 用户问的功能是否真的存在于当前版本（2.39.0），有没有版本门槛。
 2. 给的键位是不是当前平台那一列，别把 Cmd 写给 Windows 用户。
 3. 提到的 CLI 能力有没有标注本机未安装，有没有给验证命令。

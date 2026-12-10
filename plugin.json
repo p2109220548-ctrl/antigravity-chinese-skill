@@ -1,8 +1,8 @@
 {
   "name": "antigravity-chinese-skill",
   "displayName": "反重力中文助手",
-  "description": "Google Antigravity 中文插件与 AI Skill 套件：非侵入 CDP 运行时汉化（3,415 词条与动态配额解析）、中文操作指南与术语规范。",
-  "version": "0.2.1",
+  "description": "Google Antigravity 中文插件与 AI Skill 套件：非侵入 CDP 运行时汉化（3,983 词条、动态模板与 --watch 防掉守护）、中文操作指南与术语规范。",
+  "version": "0.3.0",
   "author": {
     "name": "鼠鼠shushuu"
   },

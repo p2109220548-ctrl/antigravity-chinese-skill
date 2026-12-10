@@ -1,7 +1,7 @@
-# Google Antigravity 汉化方案调研与插件研发验收报告
+# Google Antigravity 汉化方案调研与架构分析
 
-> 对象：Antigravity 桌面端 2.36.0，安装包运行时标记 44.9.1。
-> 调研与实测时间：2026-11-29，数据为本机只读盘点与当日公开检索快照。
+> 对象：Antigravity 桌面端 2.39.0（2.36.0 为历史全包拆包基线）。
+> 调研基线：2026-11-29；2.39.0 与 v0.3.0 实机适配更新：2026-12-11。
 > 配套文档：操作指南见同目录 `Antigravity_完全使用操作指南.md`，导航页见 `README.md`。
 
 ## 一、执行摘要与结论
@@ -15,7 +15,7 @@
 | 3 | IDE 有官方语言包，桌面端没有 | 微软简体语言包 1.131.0 可装，只覆盖 VS Code 工作台 | 接口实测 HTTP 200 |
 | 4 | 桌面端界面不在 `app.asar` 内 | 6.7 MB 薄壳对照 214 MB Go 二进制 | 本机逆向盘点 |
 | 5 | 社区主线是非侵入注入 | 活跃高星项目以 CDP 注入与规则层为主 | 15 仓 README 实拉 |
-| 6 | 本套件 L0–L2 验证通过 | 20 个安装文件（全包 22 项），3,415 词条，29 条自检全过 | 本地与 E2E 实测 |
+| 6 | 本套件 L0–L2 验证通过 | 20 个安装文件（全包 22 项），3,983 词条，38 条自检全过 | 2.39.0 实机实测 |
 
 ### 1.2 四个核心问题的直接回答
 
@@ -53,11 +53,10 @@
 
 | 路径 | 体量或取值 | 性质判定 |
 | :--- | :--- | :--- |
-| `version` | `44.9.1` | 打包器写入的运行时标记，非应用版本 |
-| `resources\app.asar` | 6,729,546 字节，1,167 个条目 | Electron 主进程与预加载脚本，未加密 |
-| asar 内 `package.json` | 版本 `2.36.0`，入口 `dist/main.js` | 应用版本，与语言服务器日志一致 |
-| `resources\app.asar\dist\` | 176 个文件，2,636,816 字节 | TypeScript 编译产物，CommonJS 明文 |
-| `resources\bin\language_server.exe` | 214,456,320 字节 | Go 单文件二进制，Hub 界面宿主 |
+| 主程序版本 | `2.39.0`（2.36.0 历史运行时 `44.9.1`） | 安装包 `FileVersion` 与实机一致 |
+| `resources\app.asar` | 7,337,891 字节（2.39.0 实测） | Electron 主进程，2.36.0 基线为 6,729,546 字节 |
+| `resources\app.asar\dist\` | CommonJS 明文（2.36.0 为 176 文件 2,636,816 字节） | 仅作轻薄外壳与主进程入口 |
+| `resources\bin\language_server.exe` | 223,221,400 字节（2.39.0 实测） | Go 单文件二进制，Hub 宿主（`main.js` 14,446,754 字节） |
 | `locales\` | 55 个 `.pak`，`zh-CN.pak` 为 592,069 字节 | Chromium 资源包，非应用文案 |
 | `resources\app-update.yml` | `provider: generic` | 自动更新整体替换 `resources` |
 
@@ -209,25 +208,25 @@ L1 只对 Antigravity IDE 与 VS Code 扩展生效。本机未安装 IDE，日�
 | :--- | :--- | :--- | :--- |
 | L0 内容层 | `rules/AGENTS.md` + `skills/` | 回复语言、指南与术语 | 只约束输出，不强制中文 Thinking |
 | L1 语言包 | OpenVSX 简体中文包 + `argv.json` | Antigravity IDE / VS Code 扩展 | 覆盖工作台原生菜单，不改 Agent 面板 |
-| L2 运行时覆盖 | `bin/zh_overlay.mjs` + `bin/glossary.zh.json` | Antigravity 2.36.0 桌面端 Hub | 零 npm 依赖 CDP 注入，支持一键 `--restore` |
+| L2 运行时覆盖 | `bin/zh_overlay.mjs` + `bin/glossary.zh.json` | Antigravity 2.39.0 桌面端 Hub | 零 npm 依赖 CDP 注入，支持 `--watch` 与 `--restore` |
 | L3 客户端改包 | 默认拒绝 | `app.asar` 与签名 | 仅提供只读自检清单，避免更新失效与破签 |
 
-### 5.2 L2 覆盖引擎能力（v2.1.0）
+### 5.2 L2 覆盖引擎能力（v2.2.0）
 
-- **词典规模**：3,415 条中英映射与 45 项保留英文术语，覆盖 13 类界面域与插件市场官方及合作方简介。
-- **双阈值保护**：未收录长句按 240 字符与 45 词上限跳过；已收录的插件市场长简介放行至 500 字符。
-- **动态模式适配**：覆盖 `5h limit`、`Resets in ...`、设置页刷新说明与 `% left`（输出 `65% 剩余`）。
-- **物理隔离与可逆**：41 条文本与 31 条属性选择器保护编辑器、终端与会话标题，`--restore` 即时复原。
+- **词典规模**：3,983 条映射与 51 项保留英文术语，覆盖 13 类界面域与市场简介。
+- **双阈值保护**：未收录长句按 240 字符与 45 词上限跳过；市场长简介放行至 500 字符。
+- **动态模式适配**：覆盖配额倒计时、`% 剩余`、`Worked/Thought for` 与 `Show N More`。
+- **防掉与物理隔离**：`--watch` 守护补注，43 文本与 33 属性选择器保护输入与会话区。
 
 ### 5.3 词典维护与版本升级
 
 新增官方界面文案时，先在实机确认其为独立叶子文本节点且不在代码或输入区内。
 
-验证安全后将词条追加至 `bin/glossary.zh.json`，运行 `node bin/zh_overlay.mjs --dry-run` 确认 29 条用例全过即可。
+验证安全后将词条追加至 `bin/glossary.zh.json`，运行 `node bin/zh_overlay.mjs --dry-run` 确认 38 条用例全过即可。
 
 ## 六、结论与信源清单
 
 1. **安全优先**：日常使用推荐 L0，确需中文界面再用 L2 CDP 覆盖，避免 L3 改包破坏签名。
-2. **已验证边界**：`zh_overlay.mjs` 与 `sync_plugin.py` 已在本地 `2.36.0` 与无头 Edge E2E 全项通过。
-3. **未实测项**：Antigravity CLI 与独立 IDE 因本机未安装，仅依据官方文档与 OpenVSX 接口核验。
-4. **快照时点**：15 个 GitHub 仓库星数、OpenVSX 下载量（`4,025,498`）及三平台数据均为 `2026-11-29` 快照。
+2. **已验证边界**：`zh_overlay.mjs` 与 `sync_plugin.py` 已在本地 `2.39.0` 实机与无头检测通过。
+3. **未实测项**：Antigravity CLI 与独立 IDE 因环境限制，仅依据官方文档与 OpenVSX 接口核验。
+4. **快照时点**：15 个 GitHub 仓库星数、OpenVSX 下载量（`4,025,498`）及三平台数据为 `2026-11-29` 快照。

@@ -16,7 +16,8 @@
  * 安全边界：本工具永不结束、永不重启、永不修改 Antigravity 进程或安装目录。
  */
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
@@ -24,8 +25,9 @@ import { spawn, execFileSync } from 'node:child_process';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GLOSSARY_PATH = join(HERE, 'glossary.zh.json');
 const DEFAULT_PORT = 9333;
-const RUNTIME_VERSION = '2.1.0';
+const RUNTIME_VERSION = '2.2.0';
 const CDP_TIMEOUT_MS = 12000;
+const DEFAULT_WATCH_INTERVAL_MS = 2000;
 
 /** 文本节点 DOM 物理隔离清单：命中任一祖先即整棵子树跳过文本翻译。 */
 const BLOCK_SELECTORS = [
@@ -54,6 +56,8 @@ const BLOCK_SELECTORS = [
   '[class*="thinking-block"]',
   '[class*="thought-block"]',
   '[data-testid*="conversation-title"]',
+  '[data-testid="conversation-row-sidebar"] span.truncate',
+  '[data-testid="session-ref-title"]',
   '[class*="conversation-title"]',
   '[class*="conversationTitle"]',
   '[data-testid*="project-name"]',
@@ -89,6 +93,8 @@ const ATTR_BLOCK_SELECTORS = [
   '[class*="thinking-block"]',
   '[class*="thought-block"]',
   '[data-testid*="conversation-title"]',
+  '[data-testid="conversation-row-sidebar"] span.truncate',
+  '[data-testid="session-ref-title"]',
   '[class*="conversation-title"]',
   '[class*="conversationTitle"]',
   '[data-testid*="project-name"]',
@@ -254,6 +260,67 @@ function classify(text, opts) {
                 const replyMatch = /^(\d+)\s+repl(?:y|ies)$/i.exec(trimmed);
                 if (replyMatch) {
                   zh = replyMatch[1] + ' 条回复';
+                } else {
+                  const agoMatch = /^(\d+)([smhd])\s+ago$/i.exec(trimmed);
+                  if (agoMatch) {
+                    const uAgo = { s: '秒', m: '分钟', h: '小时', d: '天' }[agoMatch[2].toLowerCase()];
+                    zh = agoMatch[1] + ' ' + uAgo + '前';
+                  } else {
+                    const taskMatch = /^(\d+)\s+tasks?$/i.exec(trimmed);
+                    if (taskMatch) {
+                      zh = taskMatch[1] + ' 个任务';
+                    } else {
+                      const updMatch = /^(\d+)\s+updates?$/i.exec(trimmed);
+                      if (updMatch) {
+                        zh = updMatch[1] + ' 条更新';
+                      } else {
+                        const showMoreMatch = /^Show\s+(\d+)\s+More$/.exec(trimmed);
+                        if (showMoreMatch) {
+                          zh = '展开其余 ' + showMoreMatch[1] + ' 项';
+                        } else {
+                          const seeAllMatch = /^See all\s*\((\d+)\)$/.exec(trimmed);
+                          if (seeAllMatch) {
+                            zh = '查看全部 (' + seeAllMatch[1] + ')';
+                          } else {
+                            const workedMatch = /^Worked for\s+(.+?)(?:\s*[·•]\s*(\d+)\s+updates?)?$/.exec(trimmed);
+                            if (workedMatch) {
+                              const durText = fmtCompact(workedMatch[1]) || workedMatch[1].trim();
+                              zh = '已运行 ' + durText + (workedMatch[2] ? ' · ' + workedMatch[2] + ' 条更新' : '');
+                            } else {
+                              const thoughtMatch = /^Thought for\s+(<\s*1m|\d+[smhd](?:\s+\d+[smhd])*)$/i.exec(trimmed);
+                              if (thoughtMatch) {
+                                const durText = fmtCompact(thoughtMatch[1]) || thoughtMatch[1].trim();
+                                zh = '已思考 ' + durText;
+                              } else {
+                                const loadOlderMatch = /^(Load older messages|No more older messages),\s*showing\s+(\d+)\s+of\s+(\d+)$/.exec(trimmed);
+                                if (loadOlderMatch) {
+                                  const headText = loadOlderMatch[1] === 'Load older messages' ? '加载更早消息' : '已无更多早期消息';
+                                  zh = headText + '，当前显示 ' + loadOlderMatch[2] + ' / ' + loadOlderMatch[3];
+                                } else {
+                                  const noMsgMatch = /^No messages in last\s+(\d+)\s+steps,\s*load older,\s*showing\s+(\d+)\s+of\s+(\d+)$/.exec(trimmed);
+                                  if (noMsgMatch) {
+                                    zh = '最近 ' + noMsgMatch[1] + ' 步无消息，可加载更早记录，当前显示 ' + noMsgMatch[2] + ' / ' + noMsgMatch[3];
+                                  } else {
+                                    const modelAriaMatch = /^Select model,\s*current:\s*(.+?)\.\s*Applies to (\/btw and messages sent after this turn|messages sent after this turn)$/.exec(trimmed);
+                                    if (modelAriaMatch) {
+                                      const scopeZh = modelAriaMatch[2].indexOf('/btw') === 0 ? '对 /btw 与本轮之后发送的消息生效' : '对本轮之后发送的消息生效';
+                                      zh = '选择模型，当前：' + modelAriaMatch[1] + '。' + scopeZh;
+                                    } else {
+                                      const presetAriaMatch = /^Agent permissions preset:\s*(.+?),\s*Permissions cannot be changed while the agent is running$/.exec(trimmed);
+                                      if (presetAriaMatch) {
+                                        const presetZh = Object.prototype.hasOwnProperty.call(dict, presetAriaMatch[1]) ? dict[presetAriaMatch[1]] : presetAriaMatch[1];
+                                        zh = '代理权限预设：' + presetZh + '，代理运行期间不可更改权限';
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -550,6 +617,57 @@ function buildIsolationCases(model) {
         opts: base
       },
       expect: { action: 'translate' }
+    },
+    {
+      name: '2.39.0 思考档位 Extra High 保留原文',
+      input: { text: 'Extra High', opts: base },
+      expect: { action: 'skip', reason: 'preserved' }
+    },
+    {
+      name: '2.39.0 消息框占位文案命中',
+      input: { text: 'Ask anything, @ to mention, / for actions', opts: base },
+      expect: { action: 'translate' }
+    },
+    {
+      name: '2.39.0 动态运行耗时与更新条数',
+      input: { text: 'Worked for 1m 20s · 3 updates', opts: base },
+      expect: { action: 'translate', zh: '已运行 1 分钟 20 秒 · 3 条更新' }
+    },
+    {
+      name: '2.39.0 侧栏折叠按钮 Show N More',
+      input: { text: 'Show 11 More', opts: base },
+      expect: { action: 'translate', zh: '展开其余 11 项' }
+    },
+    {
+      name: '2.39.0 任务计数与相对时间',
+      input: { text: '1 task', opts: base },
+      expect: { action: 'translate', zh: '1 个任务' }
+    },
+    {
+      name: '2.39.0 相对时间 3m ago',
+      input: { text: '3m ago', opts: base },
+      expect: { action: 'translate', zh: '3 分钟前' }
+    },
+    {
+      name: '2.39.0 加载更早消息提示',
+      input: { text: 'No more older messages, showing 121 of 121', opts: base },
+      expect: { action: 'translate', zh: '已无更多早期消息，当前显示 121 / 121' }
+    },
+    {
+      name: '2.39.0 模型选择器无障碍标签',
+      input: {
+        text: 'Select model, current: Gemini 4 Hydrogen Extra High. Applies to /btw and messages sent after this turn',
+        opts: base
+      },
+      expect: {
+        action: 'translate',
+        zh: '选择模型，当前：Gemini 4 Hydrogen Extra High。对 /btw 与本轮之后发送的消息生效'
+      }
+    },
+    {
+      name: '2.39.0 思考耗时折行标签',
+      input: { text: 'Thought for 8s', opts: base },
+      expect: { action: 'translate', zh: '已思考 8 秒' }
     }
   ];
 }
@@ -592,6 +710,7 @@ function checkBlockSelectorCoverage() {
     '[data-markdown-root]',
     'thinking',
     'conversation-title',
+    'conversation-row-sidebar',
     'project-name'
   ];
   const joined = BLOCK_SELECTORS.join(',');
@@ -1348,6 +1467,161 @@ async function cmdLaunch(port, model) {
   return cmdAttach(port, model);
 }
 
+function isPidAlive(pid) {
+  const n = Number(pid);
+  if (!Number.isInteger(n) || n <= 0) return false;
+  try {
+    process.kill(n, 0);
+    return true;
+  } catch (e) {
+    return !!(e && e.code === 'EPERM');
+  }
+}
+
+function watchLockPath(port) {
+  return join(tmpdir(), 'agy-zh-overlay-watch-' + port + '.pid');
+}
+
+function acquireWatchLock(port) {
+  const lockFile = watchLockPath(port);
+  if (existsSync(lockFile)) {
+    try {
+      const oldPid = Number(readFileSync(lockFile, 'utf8').trim());
+      if (oldPid && oldPid !== process.pid && isPidAlive(oldPid)) {
+        return { acquired: false, existingPid: oldPid, lockFile };
+      }
+    } catch (e) {
+      // 旧锁损坏或不可读，安全覆盖
+    }
+  }
+  writeFileSync(lockFile, String(process.pid) + '\n', 'utf8');
+  return { acquired: true, existingPid: 0, lockFile };
+}
+
+function releaseWatchLock(lockFile) {
+  try {
+    if (lockFile && existsSync(lockFile)) {
+      const current = Number(readFileSync(lockFile, 'utf8').trim());
+      if (!current || current === process.pid) {
+        unlinkSync(lockFile);
+      }
+    }
+  } catch (e) {
+    // 忽略清理异常
+  }
+}
+
+function nowTimeLabel() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+  return hh + ':' + mm + ':' + ss;
+}
+
+async function ensureTargetsInjected(port, source, state) {
+  let targets;
+  try {
+    targets = await listTargets(port);
+  } catch (err) {
+    if (!state.offlineLogged) {
+      console.log('[' + nowTimeLabel() + '] 端口 ' + port + ' 暂未就绪（' + err.message + '），持续等待...');
+      state.offlineLogged = true;
+    }
+    return { online: false, injected: 0, active: 0 };
+  }
+
+  if (state.offlineLogged) {
+    console.log('[' + nowTimeLabel() + '] 端口 ' + port + ' 已恢复连通，开始巡检注入...');
+    state.offlineLogged = false;
+  }
+
+  const matched = pickTargets(targets);
+  let injected = 0;
+  let active = 0;
+
+  for (const target of matched) {
+    let client;
+    try {
+      client = await connectCdp(target.webSocketDebuggerUrl);
+      const probeRaw = await evaluate(
+        client,
+        'JSON.stringify((function(){var r=window.__agyZhDs;if(!r||!r.installed)return{ok:false};try{var st=r.stats();return{ok:!!st.installed,version:st.version||""};}catch(e){return{ok:false};}})())'
+      );
+      const probe = JSON.parse(probeRaw || '{}');
+      if (probe.ok && probe.version === RUNTIME_VERSION) {
+        active += 1;
+        client.close();
+        continue;
+      }
+      await client.send('Runtime.enable');
+      const res = await evaluate(client, source);
+      client.close();
+      if (res && res.ok) {
+        injected += 1;
+        active += 1;
+        console.log(
+          '[' + nowTimeLabel() + '] [自动补注] ' +
+          truncate(target.title || target.url || '(页面)', 42) +
+          '：v' + res.version + '，文本 ' + (res.translated || 0) + ' 处，属性 ' + (res.attrTranslated || 0) + ' 处'
+        );
+      }
+    } catch (err) {
+      if (client) client.close();
+    }
+  }
+  return { online: true, injected, active, total: matched.length };
+}
+
+async function cmdWatch(port, model, opts) {
+  const intervalMs = opts.intervalMs || DEFAULT_WATCH_INTERVAL_MS;
+  const maxCycles = opts.maxCycles || 0;
+  const doLaunch = !!opts.launchFirst;
+
+  const lock = acquireWatchLock(port);
+  if (!lock.acquired) {
+    console.log('[守护已在运行] PID ' + lock.existingPid + ' 正在守护端口 ' + port + '，无需重复启动。');
+    return 0;
+  }
+
+  let stopping = false;
+  const onSignal = () => {
+    stopping = true;
+    releaseWatchLock(lock.lockFile);
+    console.log('\n[' + nowTimeLabel() + '] 收到退出信号，已停止汉化守护（页面保留当前状态，如需还原请执行 --restore）。');
+  };
+  process.on('SIGINT', onSignal);
+  process.on('SIGTERM', onSignal);
+  process.on('exit', () => releaseWatchLock(lock.lockFile));
+
+  try {
+    if (doLaunch) {
+      await cmdLaunch(port, model);
+    }
+
+    const source = runtimeSource(model);
+    console.log('[' + nowTimeLabel() + '] 启动反重力中文守护 v' + RUNTIME_VERSION + '（端口 ' + port + '，周期 ' + intervalMs + ' ms，词典 ' + Object.keys(model.dict).length + ' 条）');
+    console.log('按 Ctrl+C 退出守护进程（不结束 Antigravity，也不自动撤回已注入界面）。');
+
+    const state = { offlineLogged: false };
+    let cycles = 0;
+
+    while (!stopping) {
+      cycles += 1;
+      await ensureTargetsInjected(port, source, state);
+      if (maxCycles > 0 && cycles >= maxCycles) {
+        break;
+      }
+      await sleep(intervalMs);
+    }
+    return 0;
+  } finally {
+    process.removeListener('SIGINT', onSignal);
+    process.removeListener('SIGTERM', onSignal);
+    releaseWatchLock(lock.lockFile);
+  }
+}
+
 function cmdDryRun() {
   let model;
   try {
@@ -1445,29 +1719,37 @@ function cmdDryRun() {
 function printHelp() {
   console.log('用法：node zh_overlay.mjs <子命令> [--port 9333]');
   console.log('');
-  console.log('  --launch    脱离控制台启动 Antigravity 并等待就绪后自动注入（不杀已有进程）');
-  console.log('  --status    检测调试端口是否打开，列出所有可注入页面与状态');
-  console.log('  --attach    连接所有匹配页面并注入中文覆盖运行时');
-  console.log('  --restore   还原所有页面英文 DOM 与属性并停止观察器');
-  console.log('  --dry-run   校验词典与隔离逻辑，不连浏览器');
+  console.log('  --launch       脱离控制台启动 Antigravity 并等待就绪后自动注入（不杀已有进程）');
+  console.log('  --status       检测调试端口是否打开，列出所有可注入页面与状态');
+  console.log('  --attach       连接所有匹配页面并注入中文覆盖运行时');
+  console.log('  --watch        常驻监听并在窗口重载或新视图打开时自动补注（可配合 --launch / --attach）');
+  console.log('  --restore      还原所有页面英文 DOM 与属性并停止观察器');
+  console.log('  --dry-run      校验词典与隔离逻辑，不连浏览器');
   console.log('');
-  console.log('  --port N    调试端口，默认 ' + DEFAULT_PORT);
-  console.log('  --help      显示本说明');
+  console.log('  --port N       调试端口，默认 ' + DEFAULT_PORT);
+  console.log('  --interval N   --watch 轮询毫秒数（500-30000，默认 ' + DEFAULT_WATCH_INTERVAL_MS + '）');
+  console.log('  --max-cycles N --watch 最多巡检轮次（0 表示持续运行，便于自测）');
+  console.log('  --help         显示本说明');
   console.log('');
-  console.log('示例：node zh_overlay.mjs --launch --port 9333');
+  console.log('示例：node zh_overlay.mjs --launch --watch --port 9333');
   console.log('安全声明：本脚本不会结束或重启 Antigravity，也不会改动安装目录。');
 }
 
 async function main() {
   const argv = process.argv.slice(2);
   let mode = '';
+  let watch = false;
   let port = DEFAULT_PORT;
+  let intervalMs = DEFAULT_WATCH_INTERVAL_MS;
+  let maxCycles = 0;
   let dryRun = false;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--status' || arg === '--attach' || arg === '--restore' || arg === '--launch') {
       mode = arg.slice(2);
+    } else if (arg === '--watch') {
+      watch = true;
     } else if (arg === '--dry-run') {
       dryRun = true;
     } else if (arg === '--help' || arg === '-h') {
@@ -1478,6 +1760,16 @@ async function main() {
       i += 1;
     } else if (arg.indexOf('--port=') === 0) {
       port = Number(arg.slice(7));
+    } else if (arg === '--interval') {
+      intervalMs = Number(argv[i + 1]);
+      i += 1;
+    } else if (arg.indexOf('--interval=') === 0) {
+      intervalMs = Number(arg.slice(11));
+    } else if (arg === '--max-cycles') {
+      maxCycles = Number(argv[i + 1]);
+      i += 1;
+    } else if (arg.indexOf('--max-cycles=') === 0) {
+      maxCycles = Number(arg.slice(13));
     } else {
       console.log('未知参数：' + arg);
       printHelp();
@@ -1489,11 +1781,19 @@ async function main() {
     console.log('端口非法：' + port);
     return 2;
   }
+  if (!Number.isInteger(intervalMs) || intervalMs < 500 || intervalMs > 30000) {
+    console.log('轮询周期非法（需 500 至 30000 毫秒）：' + intervalMs);
+    return 2;
+  }
+  if (!Number.isInteger(maxCycles) || maxCycles < 0) {
+    console.log('轮次上限非法：' + maxCycles);
+    return 2;
+  }
 
   if (dryRun) {
     return cmdDryRun();
   }
-  if (!mode) {
+  if (!mode && !watch) {
     printHelp();
     return 0;
   }
@@ -1518,6 +1818,13 @@ async function main() {
       console.log('  - ' + e);
     }
     return 1;
+  }
+  if (watch) {
+    return cmdWatch(port, model, {
+      launchFirst: mode === 'launch',
+      intervalMs,
+      maxCycles
+    });
   }
   if (mode === 'launch') {
     return cmdLaunch(port, model);

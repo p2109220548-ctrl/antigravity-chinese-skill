@@ -14,7 +14,7 @@
 
 ## 解决什么问题
 
-截至 Antigravity Desktop `2.36.0`，官方仍未内置界面语言切换选项。许多改包方案会替换安装目录下的 `app.asar`，导致每次官方静默更新后汉化失效，在 macOS 上还会破坏签名校验。
+截至 Antigravity Desktop `2.39.0`，官方仍未内置界面语言切换选项。许多改包方案会替换安装目录下的 `app.asar`，导致每次官方静默更新后汉化失效，在 macOS 上还会破坏签名校验。
 
 `antigravity-chinese-skill` 采用 **L0 规则技能 + L1 语言包指引 + L2 CDP 运行时覆盖** 的非侵入方案：完全不修改安装包，只通过本地调试端口在渲染层替换界面标签，关闭窗口或执行 `--restore` 即可恢复原貌。
 
@@ -25,8 +25,8 @@
 | 特性 | 说明 |
 | :--- | :--- |
 | **零侵入与零依赖** | 不修改 `app.asar` 与二进制，仅依赖 Node.js 22+ 原生 `fetch` 与 `WebSocket`，无需 `npm install` |
-| **完整词典与动态解析** | 内置 `3,415` 条实机与插件市场词典，支持动态配额倒计时（`Resets in 6d 17h`、`5h limit`、`% 剩余`）、刷新说明与徽标区分 |
-| **三重内容隔离** | 41 条文本与 31 条属性选择器保护输入框、代码编辑器、终端、Markdown 正文、Thinking 块、会话标题与项目名 |
+| **完整词典与动态解析** | 内置 `3,983` 条实机与市场词典，适配 `2.39.0` 面板、倒计时、`Worked for`、`Show N More` 等动态模板 |
+| **防掉守护与三重隔离** | `--watch` 自动检测新窗口补注；43 条文本与 33 条属性选择器保护编辑器、输入区与会话标题 |
 | **原生思维链不受损** | `rules/AGENTS.md` 只要求最终回复、计划与交付文档使用简体中文，保持模型原生思考推理 |
 | **开箱即用双技能** | 内含 `agy-zh-guide`（界面、设置、权限、CLI、快捷键速查）与 `agy-localize`（四层汉化决策与排障） |
 
@@ -47,9 +47,9 @@
 
 ### 环境要求
 
-- **Node.js 22+**（用于运行 `bin/zh_overlay.mjs` 的内置 `fetch` 与 `WebSocket`）
-- **Python 3.10+**（可选，仅用于运行 `bin/sync_plugin.py` 自动安装与哈希校验）
-- **Google Antigravity** 桌面端（已验证 `2.36.0`）
+- **Node.js 22+**：运行 `bin/zh_overlay.mjs`（内置 `fetch` 与 `WebSocket`）。
+- **Python 3.10+**：可选，运行 `bin/sync_plugin.py` 自动安装与哈希校验。
+- **Google Antigravity**：桌面端已实机验证 `2.39.0`（历史已验证 `2.36.0`）。
 
 ### 第一步：安装为 Antigravity 插件或 Skill
 
@@ -74,16 +74,17 @@ python bin/sync_plugin.py
    node bin/zh_overlay.mjs --dry-run
    ```
 
-2. **完全退出 Antigravity**（确认系统托盘图标也已退出），然后一键以调试端口启动并自动汉化：
+2. **完全退出 Antigravity**（确认系统托盘图标也已退出），启动并开启 `--watch` 防掉守护：
 
    ```bash
-   node bin/zh_overlay.mjs --launch --port 9333
+   node bin/zh_overlay.mjs --launch --watch --port 9333
    ```
 
-   如果 Antigravity 已经带 `--remote-debugging-port=9333` 启动，可直接附着：
+   如果 Antigravity 已经带 `--remote-debugging-port=9333` 启动，可直接附着或守护：
 
    ```bash
    node bin/zh_overlay.mjs --attach --port 9333
+   node bin/zh_overlay.mjs --watch --port 9333
    ```
 
 3. **检查状态或一键还原英文**：
@@ -108,8 +109,8 @@ antigravity-chinese-skill/
 ├── rules/
 │   └── AGENTS.md                          中文回复与术语规范
 ├── bin/
-│   ├── zh_overlay.mjs                     零依赖 CDP 桌面端覆盖引擎（v2.1.0）
-│   ├── glossary.zh.json                   3,415 条中文界面词典与保留词表
+│   ├── zh_overlay.mjs                     零依赖 CDP 覆盖与守护引擎（v2.2.0）
+│   ├── glossary.zh.json                   3,983 条中文词典与 51 项保留词表
 │   └── sync_plugin.py                     插件安装与 SHA-256 校验脚本
 ├── skills/
 │   ├── agy-zh-guide/                      中文操作指南技能与 5 份参考文档
@@ -123,10 +124,11 @@ antigravity-chinese-skill/
 
 ## 已知边界与注意事项
 
-- **调试端口启动条件**：无调试端口运行时，`--launch` 仅提示先退出托盘后再启动，绝不强杀进程。
-- **刻意保留英文项**：模型家族、思考档位（`Low`/`Medium`/`High`/`Extra`/`Max`）与快捷键保持原文。
-- **内容隔离**：会话标题、项目名、正文、编辑器、终端与输入框均被隔离，不会被改写。
-- **规则生效时机**：在 Customizations 中启用插件即时加载工具与技能；`rules/AGENTS.md` 会在下一个新会话生效。
+- **调试端口启动**：无调试端口运行时，`--launch` 仅给重启指引，不强杀进程。
+- **后台防掉重注**：`--watch` 每 2 秒轮询窗口状态，仅在目标未注入时自动补注。
+- **刻意保留英文**：模型名、快捷键与思考档位（含 `Extra High`）保持原文。
+- **三重内容隔离**：会话标题、项目名、正文、编辑器、终端与输入框均被隔离。
+- **规则生效时机**：启用插件即时加载技能；`rules/AGENTS.md` 于下一新会话生效。
 
 ---
 

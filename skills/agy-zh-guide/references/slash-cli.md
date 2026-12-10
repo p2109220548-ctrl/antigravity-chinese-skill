@@ -29,7 +29,7 @@ irm https://antigravity.google/cli/install.ps1 | iex
 
 `/plan /grill-me <task>` 可以叠加，先访谈再出计划。
 
-`/run-workflow` 执行前必须批准脚本。脚本可用函数为 `phase`、`log`、`agent`、`parallel`、`pipeline`、`trajectory`。
+`/run-workflow` 执行前必须批准脚本。脚本可用函数为 `phase`、`log`、`agent`、`parallel`、`pipeline`、`trajectory`；执行完毕后可通过 `a.conversation_id` 获取子代理会话 ID。
 
 ## 三、委派与多代理
 
@@ -47,11 +47,11 @@ irm https://antigravity.google/cli/install.ps1 | iex
 
 `/goal` 同一会话只允许一个目标，新目标取消旧目标，没有迭代上限。
 
-`/swarm` 是预览态，额度消耗快，企业账号需管理员放开。工作者默认与主会话同模型。
+`/swarm` 是预览态且额度消耗高（`disable-model-invocation: true`，仅支持用户显式调用），禁用与 `invoke_subagent` 混用。
 
-`/teamwork` 先做范围界定访谈，工作目录默认 `~/teamwork_projects/{PROJECT_NAME}`。
+`/automation` 写入 `~/.gemini/config/sidecars/<automation-id>/sidecar.json`，新建默认暂停；2.39.0 新增 `--reuse-conversation`（置于 cron 表达式之后），支持在同一未归档会话连续续跑。
 
-`/automation` 写入 `~/.gemini/config/sidecars/<automation-id>/sidecar.json`，新建默认暂停。
+`contrib/skills/document_deliverables` 为 2.39.0 新增内置技能，规范 `.xlsx`、`.docx`、`.pptx`、`.pdf` 的原地模板编辑、表格公式与渲染核验。
 
 `/schedule` 随会话消亡，`IsDaemon` 可跨任务续跑。
 
@@ -101,7 +101,7 @@ irm https://antigravity.google/cli/install.ps1 | iex
 | `/mcp-app-development` | MCP Apps 开发指南 | 仅 App |
 | `/plugin` | 插件管理器 | 别名 `/plugins` |
 | `/model` | 选模型并持久化 | 带参时单次覆盖 |
-| `/effort` | 设置推理强度 | 档位 low 至 max |
+| `/effort` | 设置推理强度 | 档位 `low` 至 `max`（App 界面实机含 `Extra High`） |
 | `/permissions` | 交互式权限规则管理 | 三个作用域 |
 | `/config` | 交互式设置面板 | 别名 `/settings` |
 | `/keybindings` | 快捷键编辑器 | 无 |

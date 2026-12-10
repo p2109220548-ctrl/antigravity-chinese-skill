@@ -2,8 +2,8 @@
 name: antigravity-chinese-skill
 description: >-
   Google Antigravity 中文插件与非侵入汉化 Skill 套件。当用户想把 Antigravity 桌面端或 IDE 界面切换为简体中文、
-  询问英文界面设置项与快捷键位置、需要安全还原英文或升级客户端，或希望部署零改包 CDP 实时汉化运行时
-  （3,415 条词典、41 条隔离选择器、动态配额与插件市场简介覆盖）时使用。
+  询问英文界面设置项与快捷键位置、需要安全还原英文或升级客户端，或希望部署零改包 CDP 实时汉化与 --watch 防掉守护
+  （3,983 条词典、43 条隔离选择器、动态配额与 2.39.0 界面适配）时使用。
 ---
 
 # Antigravity 中文助手（antigravity-chinese-skill）
@@ -17,8 +17,8 @@ description: >-
 | 全局操作指南技能 | `skills/agy-zh-guide/SKILL.md` | 解释桌面端布局、设置项、权限预设、斜杠命令、CLI 与快捷键 |
 | 四层汉化决策技能 | `skills/agy-localize/SKILL.md` | 按 L0（规则技能）/ L1（IDE 语言包）/ L2（CDP 覆盖）/ L3（拒绝改包）处理汉化请求 |
 | 常驻中文规则 | `rules/AGENTS.md` | 约束最终输出与交付文档使用简体中文，保持模型原生思考链 |
-| L2 运行时覆盖引擎 | `bin/zh_overlay.mjs` | 零 npm 依赖 Node.js CDP 注入脚本，支持 `--launch`、`--status`、`--attach`、`--restore`、`--dry-run` |
-| 中文界面词典 | `bin/glossary.zh.json` | 3,415 条实机与插件市场词典、45 项保留英文术语 |
+| L2 运行时覆盖引擎 | `bin/zh_overlay.mjs` | 零 npm 依赖 Node.js CDP 注入脚本（v2.2.0），支持 `--launch`、`--attach`、`--watch`、`--status`、`--restore`、`--dry-run` |
+| 中文界面词典 | `bin/glossary.zh.json` | 3,983 条实机与插件市场词典、51 项保留英文术语（适配 Antigravity 2.39.0） |
 | 插件安装同步脚本 | `bin/sync_plugin.py` | 同步到 `~/.gemini/config/plugins/antigravity-chinese-skill` 并逐文件校验 SHA-256 |
 
 ## 安装为 Antigravity 插件
@@ -37,13 +37,14 @@ python bin/sync_plugin.py --verify-only
    ```bash
    node bin/zh_overlay.mjs --dry-run
    ```
-2. 完全退出 Antigravity（含系统托盘），再执行一键启动并附着：
+2. 完全退出 Antigravity（含系统托盘），执行启动并持续防掉守护：
    ```bash
-   node bin/zh_overlay.mjs --launch --port 9333
+   node bin/zh_overlay.mjs --launch --watch --port 9333
    ```
-3. 若客户端已带 `--remote-debugging-port=9333` 运行，直接执行：
+3. 若客户端已带 `--remote-debugging-port=9333` 运行，直接附着或守护：
    ```bash
    node bin/zh_overlay.mjs --attach --port 9333
+   node bin/zh_overlay.mjs --watch --port 9333
    ```
 4. 需要不重启恢复英文界面时执行：
    ```bash

@@ -2,13 +2,13 @@
   "meta": {
     "name": "antigravity-chinese-skill 中文界面词典",
     "locale": "zh-CN",
-    "version": "2.1.0",
-    "target": "Antigravity Desktop 2.36.0",
+    "version": "2.2.0",
+    "target": "Antigravity Desktop 2.39.0",
     "maxTextLength": 240,
     "maxEntryLength": 500,
     "maxWords": 45,
-    "updated": "2026-11-29",
-    "note": "基于 Antigravity Desktop 2.36.0 实机前端 Bundle、Marketplace 目录与真机界面截屏精校，修正模型徽标、用量百分比语序、动态重置时间与插件市场简介。"
+    "updated": "2026-12-11",
+    "note": "基于 Antigravity Desktop 2.39.0 实机前端 Bundle、Marketplace 目录与真机界面截屏增量校对，新增 Workspaces、Swarm、Computer Use、Extra High 思考档位与动态进度条模板支持。"
   },
   "preserve": [
     "Gemini",
@@ -20,7 +20,6 @@
     "Claude Opus",
     "GPT",
     "Orchestrator",
-    "DeepSeek",
     "Low",
     "Medium",
     "High",
@@ -55,7 +54,14 @@
     "URL",
     "UTC",
     "Google Workspace",
-    "Gmail"
+    "Gmail",
+    "Extra High",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Neon",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Nano Banana",
+    "Neon Banana"
   ],
   "entries": [
     {
@@ -17132,6 +17138,2846 @@
       "en": "Workers",
       "zh": "工作者",
       "cat": "swarm"
+    },
+    {
+      "en": "5-hour usage limit reached",
+      "zh": "已达 5 小时使用上限",
+      "cat": "status"
+    },
+    {
+      "en": "A copy of the workspace snapshot recorded at this step.",
+      "zh": "此步骤记录的工作区快照副本。",
+      "cat": "artifact"
+    },
+    {
+      "en": "A few things to know.",
+      "zh": "有几点需要了解。",
+      "cat": "panel"
+    },
+    {
+      "en": "A full copy of this workspace, uncommitted changes included.",
+      "zh": "此工作区的完整副本，包含未提交的更改。",
+      "cat": "artifact"
+    },
+    {
+      "en": "A workspace with this name already exists.",
+      "zh": "已存在同名工作区。",
+      "cat": "status"
+    },
+    {
+      "en": "API Keys",
+      "zh": "API 密钥",
+      "cat": "settings"
+    },
+    {
+      "en": "API key deleted.",
+      "zh": "API 密钥已删除。",
+      "cat": "status"
+    },
+    {
+      "en": "API key reset.",
+      "zh": "API 密钥已重置。",
+      "cat": "status"
+    },
+    {
+      "en": "About",
+      "zh": "关于",
+      "cat": "settings"
+    },
+    {
+      "en": "Accurate",
+      "zh": "准确",
+      "cat": "action"
+    },
+    {
+      "en": "Add & apply",
+      "zh": "添加并应用",
+      "cat": "action"
+    },
+    {
+      "en": "Add Folder",
+      "zh": "添加文件夹",
+      "cat": "action"
+    },
+    {
+      "en": "Add Skill",
+      "zh": "添加技能",
+      "cat": "action"
+    },
+    {
+      "en": "Add a remote MCP server by URL to use its tools in your agents.",
+      "zh": "通过 URL 添加远程 MCP 服务器，让代理使用其工具。",
+      "cat": "settings"
+    },
+    {
+      "en": "Add network secret:",
+      "zh": "添加网络密钥：",
+      "cat": "settings"
+    },
+    {
+      "en": "Add the app in System Settings and enable it.",
+      "zh": "在系统设置中添加该应用并启用。",
+      "cat": "permission"
+    },
+    {
+      "en": "Add the app in System Settings and enable it. Already enabled? Remove and re-add the app.",
+      "zh": "在系统设置中添加该应用并启用。已经启用？请移除后重新添加。",
+      "cat": "permission"
+    },
+    {
+      "en": "Added customizations are available in new conversations",
+      "zh": "已添加的定制在新会话中可用",
+      "cat": "plugin"
+    },
+    {
+      "en": "Agent emotes",
+      "zh": "代理表情动作",
+      "cat": "settings"
+    },
+    {
+      "en": "Agent execution failed.",
+      "zh": "代理执行失败。",
+      "cat": "status"
+    },
+    {
+      "en": "Agent settings and permissions for conversations outside of projects.",
+      "zh": "项目外会话的代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "Agent settings and permissions for conversations outside of workspaces.",
+      "zh": "工作区外会话的代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "All workers",
+      "zh": "全部工作者",
+      "cat": "swarm"
+    },
+    {
+      "en": "Allow Gemini to notify you when the agent needs your attention or completes a task.",
+      "zh": "允许 Gemini 在代理需要你处理或完成任务时通知你。",
+      "cat": "settings"
+    },
+    {
+      "en": "Allow a one-time administrator (UAC) elevation?",
+      "zh": "允许一次性管理员（UAC）提权？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow access to this resource?",
+      "zh": "允许访问此资源？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow executing actions on this URL?",
+      "zh": "允许对此 URL 执行操作？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow or block sites from saving files to your computer through the built-in browser.",
+      "zh": "允许或阻止网站通过内置浏览器把文件保存到你的电脑。",
+      "cat": "browser"
+    },
+    {
+      "en": "Allow read access to this path?",
+      "zh": "允许读取此路径？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow reading this URL?",
+      "zh": "允许读取此 URL？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow running this command outside the sandbox?",
+      "zh": "允许在沙箱外运行此命令？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow running this command?",
+      "zh": "允许运行此命令？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow the browser agent to download a file?",
+      "zh": "允许浏览器代理下载文件？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow using this MCP tool?",
+      "zh": "允许使用此 MCP 工具？",
+      "cat": "permission"
+    },
+    {
+      "en": "Allow write access to this path?",
+      "zh": "允许写入此路径？",
+      "cat": "permission"
+    },
+    {
+      "en": "An automation with this name already exists on this computer. Run it remotely, or go back and rename it.",
+      "zh": "此电脑上已存在同名自动化。请远程运行，或返回重命名。",
+      "cat": "status"
+    },
+    {
+      "en": "An error occurred while submitting your feedback. Please try again.",
+      "zh": "提交反馈时出错，请重试。",
+      "cat": "status"
+    },
+    {
+      "en": "App permissions are unavailable right now.",
+      "zh": "应用权限当前不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "App permissions were reset. Every app asks again.",
+      "zh": "应用权限已重置，每个应用都需要重新授权。",
+      "cat": "status"
+    },
+    {
+      "en": "Approved Sites",
+      "zh": "已批准的站点",
+      "cat": "settings"
+    },
+    {
+      "en": "At least one host is required (comma-separated). Leaving this empty does not allow all hosts.",
+      "zh": "至少需要一个主机（用逗号分隔）。留空并不代表允许所有主机。",
+      "cat": "settings"
+    },
+    {
+      "en": "Attachment removed",
+      "zh": "附件已移除",
+      "cat": "status"
+    },
+    {
+      "en": "Aurora",
+      "zh": "极光",
+      "cat": "settings"
+    },
+    {
+      "en": "Authentication",
+      "zh": "身份验证",
+      "cat": "settings"
+    },
+    {
+      "en": "Authorization code",
+      "zh": "授权码",
+      "cat": "settings"
+    },
+    {
+      "en": "Banked Resets",
+      "zh": "结余重置额度",
+      "cat": "status"
+    },
+    {
+      "en": "Best of N is not supported on Remote Control conversations.",
+      "zh": "远程控制会话不支持 Best of N。",
+      "cat": "remote"
+    },
+    {
+      "en": "Blocked: file type not allowed",
+      "zh": "已阻止：不允许的文件类型",
+      "cat": "status"
+    },
+    {
+      "en": "Bookmark thread",
+      "zh": "收藏讨论串",
+      "cat": "action"
+    },
+    {
+      "en": "Bookmarked",
+      "zh": "已收藏",
+      "cat": "status"
+    },
+    {
+      "en": "Browser File Downloads",
+      "zh": "浏览器文件下载",
+      "cat": "browser"
+    },
+    {
+      "en": "Call dropped",
+      "zh": "通话中断",
+      "cat": "status"
+    },
+    {
+      "en": "Canceled removal of bookmark",
+      "zh": "已取消移除收藏",
+      "cat": "status"
+    },
+    {
+      "en": "Change conversation",
+      "zh": "切换会话",
+      "cat": "action"
+    },
+    {
+      "en": "Checking Chrome profiles...",
+      "zh": "正在检查 Chrome 配置文件…",
+      "cat": "status"
+    },
+    {
+      "en": "Checkpoint (Intent Only)",
+      "zh": "检查点（仅意图）",
+      "cat": "artifact"
+    },
+    {
+      "en": "Choose Antigravity's Voice",
+      "zh": "选择 Antigravity 的语音",
+      "cat": "settings"
+    },
+    {
+      "en": "Choose Jetski's Voice",
+      "zh": "选择 Jetski 的语音",
+      "cat": "settings"
+    },
+    {
+      "en": "Choose whether to be notified when the agent needs your attention or completes a task.",
+      "zh": "选择是否在代理需要你处理或完成任务时通知你。",
+      "cat": "settings"
+    },
+    {
+      "en": "Choose which agents to show in your sidebar.",
+      "zh": "选择在侧边面板中显示哪些代理。",
+      "cat": "sidebar"
+    },
+    {
+      "en": "Chrome blocked cookie access while running. Open chrome://inspect/#remote-debugging in Chrome, turn on remote debugging, then try again.",
+      "zh": "Chrome 运行时阻止了 Cookie 访问。请在 Chrome 中打开 chrome://inspect/#remote-debugging，开启远程调试后重试。",
+      "cat": "browser"
+    },
+    {
+      "en": "Chrome profile",
+      "zh": "Chrome 配置文件",
+      "cat": "browser"
+    },
+    {
+      "en": "CitC Clone",
+      "zh": "CitC 克隆",
+      "cat": "settings"
+    },
+    {
+      "en": "CitC Workspace",
+      "zh": "CitC 工作区",
+      "cat": "settings"
+    },
+    {
+      "en": "CitC workspace type",
+      "zh": "CitC 工作区类型",
+      "cat": "settings"
+    },
+    {
+      "en": "Clear answers",
+      "zh": "清除回答",
+      "cat": "action"
+    },
+    {
+      "en": "Click to disable tool",
+      "zh": "点击以禁用工具",
+      "cat": "action"
+    },
+    {
+      "en": "Clicked element in Browser",
+      "zh": "已在浏览器中点击元素",
+      "cat": "status"
+    },
+    {
+      "en": "Clicking element in Browser",
+      "zh": "正在浏览器中点击元素",
+      "cat": "status"
+    },
+    {
+      "en": "Clone from",
+      "zh": "克隆来源",
+      "cat": "settings"
+    },
+    {
+      "en": "Cog Workspace",
+      "zh": "Cog 工作区",
+      "cat": "settings"
+    },
+    {
+      "en": "Compare then and now",
+      "zh": "对比当时与现在",
+      "cat": "action"
+    },
+    {
+      "en": "Computer Use",
+      "zh": "桌面操作",
+      "cat": "settings"
+    },
+    {
+      "en": "Computer access ready",
+      "zh": "桌面访问已就绪",
+      "cat": "status"
+    },
+    {
+      "en": "Computer access required",
+      "zh": "需要桌面访问权限",
+      "cat": "status"
+    },
+    {
+      "en": "Computer app access",
+      "zh": "桌面应用访问",
+      "cat": "settings"
+    },
+    {
+      "en": "Computer is working",
+      "zh": "电脑正在工作",
+      "cat": "status"
+    },
+    {
+      "en": "Computer view is unavailable",
+      "zh": "桌面视图不可用",
+      "cat": "status"
+    },
+    {
+      "en": "Configure the websites the agent can visit or read.",
+      "zh": "配置代理可以访问或读取的网站。",
+      "cat": "settings"
+    },
+    {
+      "en": "Confirmation",
+      "zh": "确认",
+      "cat": "panel"
+    },
+    {
+      "en": "Confirming this undo action will make the following changes:",
+      "zh": "确认撤销后将产生以下更改：",
+      "cat": "permission"
+    },
+    {
+      "en": "Connect GitHub:",
+      "zh": "连接 GitHub：",
+      "cat": "action"
+    },
+    {
+      "en": "Context Window",
+      "zh": "上下文窗口",
+      "cat": "status"
+    },
+    {
+      "en": "Continue to Sign In",
+      "zh": "继续登录",
+      "cat": "action"
+    },
+    {
+      "en": "Control",
+      "zh": "控制",
+      "cat": "permission"
+    },
+    {
+      "en": "Control which apps the agent can use without asking. Terminals, code editors, password managers, and System Settings are always blocked.",
+      "zh": "控制代理可以不经询问就使用哪些应用。终端、代码编辑器、密码管理器和系统设置始终被阻止。",
+      "cat": "permission"
+    },
+    {
+      "en": "Cookie name is required.",
+      "zh": "Cookie 名称为必填项。",
+      "cat": "status"
+    },
+    {
+      "en": "Copied Chrome remote debugging link",
+      "zh": "已复制 Chrome 远程调试链接",
+      "cat": "status"
+    },
+    {
+      "en": "Copy Chrome remote debugging link",
+      "zh": "复制 Chrome 远程调试链接",
+      "cat": "action"
+    },
+    {
+      "en": "Copy OAuth redirect URI",
+      "zh": "复制 OAuth 重定向 URI",
+      "cat": "action"
+    },
+    {
+      "en": "Copy Project Name",
+      "zh": "复制项目名称",
+      "cat": "action"
+    },
+    {
+      "en": "Copy Workspace Name",
+      "zh": "复制工作区名称",
+      "cat": "action"
+    },
+    {
+      "en": "Copy message link",
+      "zh": "复制消息链接",
+      "cat": "action"
+    },
+    {
+      "en": "Copy sign-in link",
+      "zh": "复制登录链接",
+      "cat": "action"
+    },
+    {
+      "en": "Copy text",
+      "zh": "复制文本",
+      "cat": "action"
+    },
+    {
+      "en": "Copy thread link",
+      "zh": "复制讨论串链接",
+      "cat": "action"
+    },
+    {
+      "en": "Copy version details",
+      "zh": "复制版本详情",
+      "cat": "action"
+    },
+    {
+      "en": "Could not check open threads",
+      "zh": "无法检查未关闭的讨论串",
+      "cat": "status"
+    },
+    {
+      "en": "Could not connect to computer view",
+      "zh": "无法连接到桌面视图",
+      "cat": "status"
+    },
+    {
+      "en": "Could not create Cog workspace",
+      "zh": "无法创建 Cog 工作区",
+      "cat": "status"
+    },
+    {
+      "en": "Could not create project",
+      "zh": "无法创建项目",
+      "cat": "status"
+    },
+    {
+      "en": "Could not create thread",
+      "zh": "无法创建讨论串",
+      "cat": "status"
+    },
+    {
+      "en": "Could not download GIF from embedded pane.",
+      "zh": "无法从内嵌面板下载 GIF。",
+      "cat": "status"
+    },
+    {
+      "en": "Could not export GIF.",
+      "zh": "无法导出 GIF。",
+      "cat": "status"
+    },
+    {
+      "en": "Could not load earlier posts",
+      "zh": "无法加载更早的帖子",
+      "cat": "status"
+    },
+    {
+      "en": "Could not load plugin panels",
+      "zh": "无法加载插件面板",
+      "cat": "status"
+    },
+    {
+      "en": "Could not load plugin panels.",
+      "zh": "无法加载插件面板。",
+      "cat": "status"
+    },
+    {
+      "en": "Could not load the plugin panel.",
+      "zh": "无法加载插件面板。",
+      "cat": "status"
+    },
+    {
+      "en": "Could not send to selected thread",
+      "zh": "无法发送到所选讨论串",
+      "cat": "status"
+    },
+    {
+      "en": "Could not start the plugin panel.",
+      "zh": "无法启动插件面板。",
+      "cat": "status"
+    },
+    {
+      "en": "Couldn't load Chrome profiles.",
+      "zh": "无法加载 Chrome 配置文件。",
+      "cat": "status"
+    },
+    {
+      "en": "Couldn't load Chrome sites.",
+      "zh": "无法加载 Chrome 站点。",
+      "cat": "status"
+    },
+    {
+      "en": "Couldn't trust this folder.",
+      "zh": "无法信任此文件夹。",
+      "cat": "status"
+    },
+    {
+      "en": "Couldn't trust this project. Try again.",
+      "zh": "无法信任此项目，请重试。",
+      "cat": "status"
+    },
+    {
+      "en": "Couldn't untrust this folder.",
+      "zh": "无法取消信任此文件夹。",
+      "cat": "status"
+    },
+    {
+      "en": "Covered by Banked Resets",
+      "zh": "由结余重置额度覆盖",
+      "cat": "status"
+    },
+    {
+      "en": "Create a JJ worktree",
+      "zh": "创建 JJ Worktree",
+      "cat": "action"
+    },
+    {
+      "en": "Created",
+      "zh": "已创建",
+      "cat": "status"
+    },
+    {
+      "en": "Cut me off",
+      "zh": "突然打断我",
+      "cat": "action"
+    },
+    {
+      "en": "Default Cog branch / ref",
+      "zh": "默认 Cog 分支 / ref",
+      "cat": "settings"
+    },
+    {
+      "en": "Default Cog repository",
+      "zh": "默认 Cog 仓库",
+      "cat": "settings"
+    },
+    {
+      "en": "Delete Project",
+      "zh": "删除项目",
+      "cat": "action"
+    },
+    {
+      "en": "Delete Workspace",
+      "zh": "删除工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Delete key",
+      "zh": "删除密钥",
+      "cat": "action"
+    },
+    {
+      "en": "Delete project",
+      "zh": "删除项目",
+      "cat": "action"
+    },
+    {
+      "en": "Delete workspace",
+      "zh": "删除工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Deleted conversation",
+      "zh": "已删除会话",
+      "cat": "status"
+    },
+    {
+      "en": "Delivered to agent",
+      "zh": "已送达代理",
+      "cat": "status"
+    },
+    {
+      "en": "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.",
+      "zh": "描述要运行什么以及何时运行，代理会追问细节并为你配置时间表。",
+      "cat": "settings"
+    },
+    {
+      "en": "Device Control and Data Access",
+      "zh": "设备控制与数据访问",
+      "cat": "permission"
+    },
+    {
+      "en": "Dictation",
+      "zh": "听写",
+      "cat": "composer"
+    },
+    {
+      "en": "Didn't do it",
+      "zh": "没有做到",
+      "cat": "action"
+    },
+    {
+      "en": "Disable Word Wrap",
+      "zh": "关闭自动换行",
+      "cat": "editor"
+    },
+    {
+      "en": "Dismiss matching open threads",
+      "zh": "关闭匹配的未结讨论串",
+      "cat": "action"
+    },
+    {
+      "en": "Dismiss routing error",
+      "zh": "关闭路由错误",
+      "cat": "action"
+    },
+    {
+      "en": "Download failed · Retry",
+      "zh": "下载失败 · 重试",
+      "cat": "status"
+    },
+    {
+      "en": "Duplicate project name",
+      "zh": "项目名称重复",
+      "cat": "status"
+    },
+    {
+      "en": "Duplicate workspace name",
+      "zh": "工作区名称重复",
+      "cat": "status"
+    },
+    {
+      "en": "Each run continues this automation’s latest unarchived conversation, or starts one if there is none.",
+      "zh": "每次运行会接着此自动化最新的未归档会话继续，没有则新建一个。",
+      "cat": "settings"
+    },
+    {
+      "en": "Edit in chat",
+      "zh": "在对话中编辑",
+      "cat": "action"
+    },
+    {
+      "en": "Edit project name",
+      "zh": "编辑项目名称",
+      "cat": "action"
+    },
+    {
+      "en": "Edit workspace name",
+      "zh": "编辑工作区名称",
+      "cat": "action"
+    },
+    {
+      "en": "Electron (Gemini App, Browser Enabled)",
+      "zh": "Electron（Gemini 应用，已启用浏览器）",
+      "cat": "browser"
+    },
+    {
+      "en": "Ember",
+      "zh": "余烬",
+      "cat": "settings"
+    },
+    {
+      "en": "Enable & apply",
+      "zh": "启用并应用",
+      "cat": "action"
+    },
+    {
+      "en": "Enable Word Wrap",
+      "zh": "开启自动换行",
+      "cat": "action"
+    },
+    {
+      "en": "Enable the app in System Settings, or drag it in.",
+      "zh": "在系统设置中启用该应用，或将其拖入。",
+      "cat": "permission"
+    },
+    {
+      "en": "Enable the app in System Settings, or drag it in. Already enabled? Remove and re-add the app.",
+      "zh": "在系统设置中启用该应用，或将其拖入。已经启用？请移除后重新添加。",
+      "cat": "permission"
+    },
+    {
+      "en": "Enlarged media",
+      "zh": "放大的媒体",
+      "cat": "panel"
+    },
+    {
+      "en": "Enter a URL (e.g. http://localhost:8080)",
+      "zh": "输入 URL（例如 http://localhost:8080）",
+      "cat": "settings"
+    },
+    {
+      "en": "Enter your server URL to connect an account.",
+      "zh": "输入服务器 URL 以连接账号。",
+      "cat": "settings"
+    },
+    {
+      "en": "Enter your server URL to continue to OAuth sign-in.",
+      "zh": "输入服务器 URL 以继续 OAuth 登录。",
+      "cat": "settings"
+    },
+    {
+      "en": "Enter your server hostname to connect an account.",
+      "zh": "输入服务器主机名以连接账号。",
+      "cat": "settings"
+    },
+    {
+      "en": "Enter your server hostname to continue to OAuth sign-in.",
+      "zh": "输入服务器主机名以继续 OAuth 登录。",
+      "cat": "settings"
+    },
+    {
+      "en": "Environment paused. Click to resume it and load the image.",
+      "zh": "环境已暂停。点击恢复并加载图片。",
+      "cat": "status"
+    },
+    {
+      "en": "Environment paused. Click to resume it and load the video.",
+      "zh": "环境已暂停。点击恢复并加载视频。",
+      "cat": "status"
+    },
+    {
+      "en": "Error sending input to command",
+      "zh": "向命令发送输入时出错",
+      "cat": "status"
+    },
+    {
+      "en": "Error sending termination request to command",
+      "zh": "向命令发送终止请求时出错",
+      "cat": "status"
+    },
+    {
+      "en": "Executed notebook",
+      "zh": "已执行笔记本",
+      "cat": "status"
+    },
+    {
+      "en": "Executed notebook cells",
+      "zh": "已执行笔记本单元格",
+      "cat": "status"
+    },
+    {
+      "en": "Executing notebook",
+      "zh": "正在执行笔记本",
+      "cat": "status"
+    },
+    {
+      "en": "Executing notebook cells",
+      "zh": "正在执行笔记本单元格",
+      "cat": "status"
+    },
+    {
+      "en": "Expand 1 earlier update",
+      "zh": "展开 1 条更早的更新",
+      "cat": "action"
+    },
+    {
+      "en": "Failed to Amend",
+      "zh": "修订失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to Commit",
+      "zh": "提交失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to Generate Commit Message",
+      "zh": "生成提交信息失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to Push",
+      "zh": "推送失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to clone project locally",
+      "zh": "无法将项目克隆到本地",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to continue",
+      "zh": "无法继续",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to create CitC clone workspace",
+      "zh": "无法创建 CitC 克隆工作区",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to create automation.",
+      "zh": "创建自动化失败。",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to create terminal",
+      "zh": "无法创建终端",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to create workspace",
+      "zh": "无法创建工作区",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to create worktree",
+      "zh": "无法创建 Worktree",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to delete conversation",
+      "zh": "无法删除会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to delete project",
+      "zh": "无法删除项目",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to delete side question",
+      "zh": "无法删除侧问",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to delete workspace",
+      "zh": "无法删除工作区",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to download Firebase skill.",
+      "zh": "无法下载 Firebase 技能。",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to edit",
+      "zh": "编辑失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to export artifact",
+      "zh": "无法导出产物",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to fetch diffs",
+      "zh": "无法获取差异",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to fork conversation",
+      "zh": "无法分叉会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to get all annotations",
+      "zh": "无法获取全部标注",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to get annotations",
+      "zh": "无法获取标注",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to inspect license for this project",
+      "zh": "无法检查此项目的许可证",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load comments",
+      "zh": "无法加载评论",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load image",
+      "zh": "无法加载图片",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load resources",
+      "zh": "无法加载资源",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load shared conversation",
+      "zh": "无法加载共享会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load some diffs",
+      "zh": "部分差异加载失败",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to load video",
+      "zh": "无法加载视频",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to proceed",
+      "zh": "无法进行",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to read file",
+      "zh": "无法读取文件",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to read file content",
+      "zh": "无法读取文件内容",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to refresh credentials",
+      "zh": "无法刷新凭据",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to rename conversation",
+      "zh": "无法重命名会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to render diagram",
+      "zh": "无法渲染图表",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to render math",
+      "zh": "无法渲染公式",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to revert conversation",
+      "zh": "无法还原会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to save token to ~/.env",
+      "zh": "无法将令牌保存到 ~/.env",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to select workspace:",
+      "zh": "选择工作区失败：",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to send queued message",
+      "zh": "无法发送排队消息",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to send side question",
+      "zh": "无法发送侧问",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to start Best of N mode",
+      "zh": "无法启动 Best of N 模式",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to start conversation",
+      "zh": "无法启动会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to start side question",
+      "zh": "无法启动侧问",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to stop agent",
+      "zh": "无法停止代理",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to stop conversation",
+      "zh": "无法停止会话",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to unarchive local project",
+      "zh": "无法取消归档本地项目",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to upload HTML artifact to Drive",
+      "zh": "无法将 HTML 产物上传到 Drive",
+      "cat": "status"
+    },
+    {
+      "en": "Failed to validate the saved GitHub token.",
+      "zh": "无法验证已保存的 GitHub 令牌。",
+      "cat": "status"
+    },
+    {
+      "en": "Falcon MCP server URL",
+      "zh": "Falcon MCP 服务器 URL",
+      "cat": "settings"
+    },
+    {
+      "en": "Fast replies",
+      "zh": "快速回复",
+      "cat": "settings"
+    },
+    {
+      "en": "Feedback is not available here",
+      "zh": "此处无法提交反馈",
+      "cat": "status"
+    },
+    {
+      "en": "File",
+      "zh": "文件",
+      "cat": "editor"
+    },
+    {
+      "en": "Filter by worker",
+      "zh": "按工作者筛选",
+      "cat": "swarm"
+    },
+    {
+      "en": "Filter projects",
+      "zh": "筛选项目",
+      "cat": "action"
+    },
+    {
+      "en": "Filter workspaces",
+      "zh": "筛选工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Fit the whole swarm",
+      "zh": "适配整个蜂群",
+      "cat": "action"
+    },
+    {
+      "en": "Focus this tile",
+      "zh": "聚焦此图块",
+      "cat": "action"
+    },
+    {
+      "en": "Forked conversation ready",
+      "zh": "分叉会话已就绪",
+      "cat": "status"
+    },
+    {
+      "en": "Frames",
+      "zh": "帧",
+      "cat": "panel"
+    },
+    {
+      "en": "Free",
+      "zh": "免费",
+      "cat": "settings"
+    },
+    {
+      "en": "Gemini API Key",
+      "zh": "Gemini API 密钥",
+      "cat": "settings"
+    },
+    {
+      "en": "Gemini API key status is unavailable.",
+      "zh": "Gemini API 密钥状态不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "Gemini Enterprise",
+      "zh": "Gemini 企业版",
+      "cat": "settings"
+    },
+    {
+      "en": "Gemini platform API",
+      "zh": "Gemini 平台 API",
+      "cat": "settings"
+    },
+    {
+      "en": "Gemini quota restored to 100%!",
+      "zh": "Gemini 配额已恢复到 100%！",
+      "cat": "status"
+    },
+    {
+      "en": "Get access through my organization",
+      "zh": "通过我的组织获取访问权限",
+      "cat": "action"
+    },
+    {
+      "en": "Get more access",
+      "zh": "获取更多访问权限",
+      "cat": "action"
+    },
+    {
+      "en": "Git-on-Borg repository used when creating a new Cog workspace from your initial prompt (e.g., chromium/chromium/src or android/platform/superproject).",
+      "zh": "从初始提示创建新 Cog 工作区时使用的 Git-on-Borg 仓库（例如 chromium/chromium/src 或 android/platform/superproject）。",
+      "cat": "settings"
+    },
+    {
+      "en": "Google3 Configuration",
+      "zh": "Google3 配置",
+      "cat": "settings"
+    },
+    {
+      "en": "Google3 projects are being deprecated. Select a CitC workspace instead.",
+      "zh": "Google3 项目即将弃用，请改用 CitC 工作区。",
+      "cat": "status"
+    },
+    {
+      "en": "Google3 projects are deprecated",
+      "zh": "Google3 项目已弃用",
+      "cat": "status"
+    },
+    {
+      "en": "Got it done",
+      "zh": "确实做到了",
+      "cat": "action"
+    },
+    {
+      "en": "Granted",
+      "zh": "已授予",
+      "cat": "status"
+    },
+    {
+      "en": "Graph view",
+      "zh": "图谱视图",
+      "cat": "panel"
+    },
+    {
+      "en": "Guided model selection",
+      "zh": "引导式模型选择",
+      "cat": "settings"
+    },
+    {
+      "en": "Hide API key",
+      "zh": "隐藏 API 密钥",
+      "cat": "action"
+    },
+    {
+      "en": "Hide Seasonal Touches",
+      "zh": "隐藏季节装饰",
+      "cat": "settings"
+    },
+    {
+      "en": "Hide details",
+      "zh": "隐藏详情",
+      "cat": "action"
+    },
+    {
+      "en": "Higher limits on AI Pro",
+      "zh": "AI Pro 享有更高额度",
+      "cat": "settings"
+    },
+    {
+      "en": "Higher limits on AI Ultra",
+      "zh": "AI Ultra 享有更高额度",
+      "cat": "settings"
+    },
+    {
+      "en": "Hook will only trigger if the tool name matches run_command or view_file.",
+      "zh": "仅当工具名称为 run_command 或 view_file 时才会触发此钩子。",
+      "cat": "settings"
+    },
+    {
+      "en": "Hook will only trigger if the tool name matches run_command.",
+      "zh": "仅当工具名称为 run_command 时才会触发此钩子。",
+      "cat": "settings"
+    },
+    {
+      "en": "How loud Jetski's voice is.",
+      "zh": "Jetski 语音的音量大小。",
+      "cat": "settings"
+    },
+    {
+      "en": "I have a Gemini Enterprise plan or a Google Cloud project",
+      "zh": "我有 Gemini 企业版套餐或 Google Cloud 项目",
+      "cat": "settings"
+    },
+    {
+      "en": "Ice",
+      "zh": "寒冰",
+      "cat": "settings"
+    },
+    {
+      "en": "If your server requires an OAuth redirect URI, register:",
+      "zh": "如果你的服务器需要 OAuth 重定向 URI，请注册：",
+      "cat": "settings"
+    },
+    {
+      "en": "Image attachment",
+      "zh": "图片附件",
+      "cat": "composer"
+    },
+    {
+      "en": "Import",
+      "zh": "导入",
+      "cat": "action"
+    },
+    {
+      "en": "In 1 hour",
+      "zh": "1 小时后",
+      "cat": "action"
+    },
+    {
+      "en": "In 3 hours",
+      "zh": "3 小时后",
+      "cat": "action"
+    },
+    {
+      "en": "Include Jetski default customizations",
+      "zh": "包含 Jetski 默认定制",
+      "cat": "settings"
+    },
+    {
+      "en": "Inherits your Global Permissions when working in these conversations.",
+      "zh": "在这些会话中工作时继承你的全局权限。",
+      "cat": "permission"
+    },
+    {
+      "en": "Inherits your Global Permissions when working in this project.",
+      "zh": "在此项目中工作时继承你的全局权限。",
+      "cat": "permission"
+    },
+    {
+      "en": "Instructions and tools",
+      "zh": "指令与工具",
+      "cat": "plugin"
+    },
+    {
+      "en": "Italic",
+      "zh": "斜体",
+      "cat": "editor"
+    },
+    {
+      "en": "Its customizations are now available",
+      "zh": "其定制现已可用",
+      "cat": "plugin"
+    },
+    {
+      "en": "Its projects appear when it reconnects.",
+      "zh": "重新连接后会显示其项目。",
+      "cat": "status"
+    },
+    {
+      "en": "Its workspaces appear when it reconnects.",
+      "zh": "重新连接后会显示其工作区。",
+      "cat": "status"
+    },
+    {
+      "en": "Latest status",
+      "zh": "最新状态",
+      "cat": "status"
+    },
+    {
+      "en": "Limit the number of macro expansions to the specified number, to prevent e.g. infinite macro loops. If set to Infinity, the macro expander will try to fully expand as in LaTeX.",
+      "zh": "限制宏展开次数为指定值，避免出现无限宏循环。设为 Infinity 时，宏展开器会像 LaTeX 一样尝试完全展开。",
+      "cat": "editor"
+    },
+    {
+      "en": "Live browser",
+      "zh": "实时浏览器",
+      "cat": "browser"
+    },
+    {
+      "en": "Loading models…",
+      "zh": "正在加载模型…",
+      "cat": "status"
+    },
+    {
+      "en": "Loading plans...",
+      "zh": "正在加载计划...",
+      "cat": "status"
+    },
+    {
+      "en": "Lost connection to the language server. Agent features may not work.",
+      "zh": "与语言服务器的连接已断开，代理功能可能无法使用。",
+      "cat": "status"
+    },
+    {
+      "en": "Lost connection to the remote instance. Please wait a minute or refresh the page.",
+      "zh": "与远程实例的连接已断开，请等待一分钟或刷新页面。",
+      "cat": "remote"
+    },
+    {
+      "en": "Made things up",
+      "zh": "编造内容",
+      "cat": "action"
+    },
+    {
+      "en": "Makes \\color behave like LaTeX's 2-argument \\textcolor, instead of LaTeX's one-argument \\color mode change.",
+      "zh": "让 \\color 像 LaTeX 的双参数 \\textcolor 一样工作，而不是 LaTeX 的单参数 \\color 模式切换。",
+      "cat": "editor"
+    },
+    {
+      "en": "Manage project folders and settings.",
+      "zh": "管理项目文件夹与设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage project folders, agent settings, and permissions.",
+      "zh": "管理项目文件夹、代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage project folders.",
+      "zh": "管理项目文件夹。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage project resources and settings.",
+      "zh": "管理项目资源与设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage project resources, agent settings, and permissions.",
+      "zh": "管理项目资源、代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage project resources.",
+      "zh": "管理项目资源。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace folders and settings.",
+      "zh": "管理工作区文件夹与设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace folders, agent settings, and permissions.",
+      "zh": "管理工作区文件夹、代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace folders.",
+      "zh": "管理工作区文件夹。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace resources and settings.",
+      "zh": "管理工作区资源与设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace resources, agent settings, and permissions.",
+      "zh": "管理工作区资源、代理设置与权限。",
+      "cat": "settings"
+    },
+    {
+      "en": "Manage workspace resources.",
+      "zh": "管理工作区资源。",
+      "cat": "settings"
+    },
+    {
+      "en": "Match when push_def equals or is a child of the given PushDef prefix.",
+      "zh": "当 push_def 等于给定 PushDef 前缀或位于其下时匹配。",
+      "cat": "settings"
+    },
+    {
+      "en": "Match when the issue component equals or is under the given Buganizer component ID.",
+      "zh": "当问题组件等于给定的 Buganizer 组件 ID 或位于其下时匹配。",
+      "cat": "settings"
+    },
+    {
+      "en": "Match when the principal belongs to the specified MDB group.",
+      "zh": "当主体属于指定的 MDB 组时匹配。",
+      "cat": "settings"
+    },
+    {
+      "en": "Match when the principal equals any listed username or belongs to any listed mdb/ group.",
+      "zh": "当主体等于任一列出的用户名或属于任一列出的 mdb/ 组时匹配。",
+      "cat": "settings"
+    },
+    {
+      "en": "Maximize Width",
+      "zh": "最大化宽度",
+      "cat": "action"
+    },
+    {
+      "en": "Member",
+      "zh": "成员",
+      "cat": "swarm"
+    },
+    {
+      "en": "Mentioned",
+      "zh": "已提及",
+      "cat": "panel"
+    },
+    {
+      "en": "Message",
+      "zh": "消息",
+      "cat": "panel"
+    },
+    {
+      "en": "Microphone access for this SSH host was denied. Quit and reopen the app to be asked again.",
+      "zh": "此 SSH 主机的麦克风访问已被拒绝。请退出并重新打开应用，以便再次请求授权。",
+      "cat": "permission"
+    },
+    {
+      "en": "Minimize Width",
+      "zh": "最小化宽度",
+      "cat": "panel"
+    },
+    {
+      "en": "Misheard me",
+      "zh": "听错了",
+      "cat": "composer"
+    },
+    {
+      "en": "Missing a repository? Configure on GitHub",
+      "zh": "找不到仓库？请在 GitHub 上配置",
+      "cat": "settings"
+    },
+    {
+      "en": "Modify permissions for file and terminal tools.",
+      "zh": "修改文件与终端工具的权限。",
+      "cat": "permission"
+    },
+    {
+      "en": "Most relevant first",
+      "zh": "最相关优先",
+      "cat": "settings"
+    },
+    {
+      "en": "Move to Project",
+      "zh": "移到项目",
+      "cat": "action"
+    },
+    {
+      "en": "Move to Workspace",
+      "zh": "移到工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Moved conversation down",
+      "zh": "会话已下移",
+      "cat": "action"
+    },
+    {
+      "en": "Moved conversation up",
+      "zh": "会话已上移",
+      "cat": "action"
+    },
+    {
+      "en": "Mute Antigravity",
+      "zh": "将 Antigravity 静音",
+      "cat": "action"
+    },
+    {
+      "en": "Mute Jetski",
+      "zh": "将 Jetski 静音",
+      "cat": "action"
+    },
+    {
+      "en": "Mute mic",
+      "zh": "麦克风静音",
+      "cat": "action"
+    },
+    {
+      "en": "Natural voice",
+      "zh": "自然语音",
+      "cat": "settings"
+    },
+    {
+      "en": "Needs relaunch",
+      "zh": "需要重新启动",
+      "cat": "status"
+    },
+    {
+      "en": "Never allow",
+      "zh": "一律不允许",
+      "cat": "permission"
+    },
+    {
+      "en": "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.",
+      "zh": "绝不会暴露在你的环境中。代理仅在向允许的主机发起请求时注入。",
+      "cat": "settings"
+    },
+    {
+      "en": "Never exposed inside your environment. The proxy injects this secret only on requests to allowed hosts.",
+      "zh": "绝不会暴露在你的环境中。代理仅在向允许的主机发起请求时注入此密钥。",
+      "cat": "settings"
+    },
+    {
+      "en": "New Project...",
+      "zh": "新建项目...",
+      "cat": "action"
+    },
+    {
+      "en": "New Workspace...",
+      "zh": "新建工作区...",
+      "cat": "action"
+    },
+    {
+      "en": "New conversation each run",
+      "zh": "每次运行创建新会话",
+      "cat": "settings"
+    },
+    {
+      "en": "Next week",
+      "zh": "下周",
+      "cat": "status"
+    },
+    {
+      "en": "No active computer session",
+      "zh": "没有进行中的电脑会话",
+      "cat": "status"
+    },
+    {
+      "en": "No apps connected yet. Connect one from Marketplace.",
+      "zh": "尚未连接任何应用。请从插件市场连接。",
+      "cat": "plugin"
+    },
+    {
+      "en": "No automations yet",
+      "zh": "暂无自动化",
+      "cat": "status"
+    },
+    {
+      "en": "No cookies found for the selected sites in Chrome.",
+      "zh": "在 Chrome 中未找到所选站点的 Cookie。",
+      "cat": "browser"
+    },
+    {
+      "en": "No global network secrets saved yet.",
+      "zh": "尚未保存全局网络密钥。",
+      "cat": "settings"
+    },
+    {
+      "en": "No local Chrome profile available. Managed and work profiles are excluded.",
+      "zh": "没有可用的本地 Chrome 配置文件。受管理和工作配置文件已排除。",
+      "cat": "browser"
+    },
+    {
+      "en": "No matching projects",
+      "zh": "没有匹配的项目",
+      "cat": "status"
+    },
+    {
+      "en": "No matching workspaces",
+      "zh": "没有匹配的工作区",
+      "cat": "status"
+    },
+    {
+      "en": "No model specified for Battle Mode, falling back to use current selected model",
+      "zh": "Battle Mode 未指定模型，改用当前选中的模型",
+      "cat": "status"
+    },
+    {
+      "en": "No plan found",
+      "zh": "未找到套餐",
+      "cat": "status"
+    },
+    {
+      "en": "No plan found for this account. Antigravity may not be set up or available for your organization yet.",
+      "zh": "此账号未找到套餐。Antigravity 可能尚未为你的组织开通或不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "No posts yet",
+      "zh": "暂无帖子",
+      "cat": "status"
+    },
+    {
+      "en": "No projects",
+      "zh": "暂无项目",
+      "cat": "status"
+    },
+    {
+      "en": "No projects found",
+      "zh": "未找到项目",
+      "cat": "status"
+    },
+    {
+      "en": "No projects found. Switch locations to continue.",
+      "zh": "未找到项目。请切换位置后继续。",
+      "cat": "status"
+    },
+    {
+      "en": "No saved app permissions.",
+      "zh": "尚未保存任何应用权限。",
+      "cat": "permission"
+    },
+    {
+      "en": "No sites have cookies in this Chrome profile.",
+      "zh": "此 Chrome 配置文件中没有任何站点存有 Cookie。",
+      "cat": "browser"
+    },
+    {
+      "en": "No workspaces",
+      "zh": "暂无工作区",
+      "cat": "status"
+    },
+    {
+      "en": "No workspaces found",
+      "zh": "未找到工作区",
+      "cat": "status"
+    },
+    {
+      "en": "No workspaces found. Switch locations to continue.",
+      "zh": "未找到工作区。请切换位置后继续。",
+      "cat": "status"
+    },
+    {
+      "en": "Not on the roster",
+      "zh": "不在名单中",
+      "cat": "swarm"
+    },
+    {
+      "en": "Nothing needs you",
+      "zh": "无需你处理",
+      "cat": "status"
+    },
+    {
+      "en": "Nothing planned",
+      "zh": "暂无计划",
+      "cat": "status"
+    },
+    {
+      "en": "Nothing running",
+      "zh": "没有运行中的任务",
+      "cat": "status"
+    },
+    {
+      "en": "Nothing stuck",
+      "zh": "没有卡住的任务",
+      "cat": "status"
+    },
+    {
+      "en": "Nothing waiting",
+      "zh": "没有等待中的任务",
+      "cat": "status"
+    },
+    {
+      "en": "Now",
+      "zh": "现在",
+      "cat": "status"
+    },
+    {
+      "en": "One list for all websites the agent can visit or read. Accessible from both General → Permissions and Browser.",
+      "zh": "代理可访问或读取的所有网站统一在一份列表里。可从常规 → 权限和浏览器两处进入。",
+      "cat": "browser"
+    },
+    {
+      "en": "Open Desktop Hub window required",
+      "zh": "需要先打开桌面 Hub 窗口",
+      "cat": "status"
+    },
+    {
+      "en": "Open Projects",
+      "zh": "打开项目",
+      "cat": "action"
+    },
+    {
+      "en": "Open Workspaces",
+      "zh": "打开工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Open a Desktop Hub window on your host machine to stream and control built-in browser tabs.",
+      "zh": "在你的主机上打开桌面 Hub 窗口，以串流并控制内置浏览器的标签页。",
+      "cat": "browser"
+    },
+    {
+      "en": "Optional branch or ref used when creating a new Cog workspace (defaults to main if unset).",
+      "zh": "创建新的 Cog 工作区时使用的可选分支或 ref（未设置时默认 main）。",
+      "cat": "settings"
+    },
+    {
+      "en": "Organization prepaid AI credits are empty",
+      "zh": "组织的预付 AI 额度已用完",
+      "cat": "status"
+    },
+    {
+      "en": "Original conversation was deleted",
+      "zh": "原会话已被删除",
+      "cat": "status"
+    },
+    {
+      "en": "Other plan options",
+      "zh": "其他套餐选项",
+      "cat": "settings"
+    },
+    {
+      "en": "Pay only for the tokens you use, billed through Gemini platform API.",
+      "zh": "只为你实际使用的 token 付费，通过 Gemini 平台 API 计费。",
+      "cat": "settings"
+    },
+    {
+      "en": "Pay-as-you-go usage is not enabled",
+      "zh": "尚未启用按量付费",
+      "cat": "status"
+    },
+    {
+      "en": "People",
+      "zh": "成员",
+      "cat": "sidebar"
+    },
+    {
+      "en": "Personal Agents",
+      "zh": "个人代理",
+      "cat": "swarm"
+    },
+    {
+      "en": "Personal Agents Options",
+      "zh": "个人代理选项",
+      "cat": "swarm"
+    },
+    {
+      "en": "Pin Entire Project",
+      "zh": "固定整个项目",
+      "cat": "action"
+    },
+    {
+      "en": "Pin Entire Workspace",
+      "zh": "固定整个工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Pin Project",
+      "zh": "固定项目",
+      "cat": "action"
+    },
+    {
+      "en": "Pin Workspace",
+      "zh": "固定工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Play hover and status emotes on agent avatars",
+      "zh": "在代理头像上播放悬停与状态表情",
+      "cat": "settings"
+    },
+    {
+      "en": "Please verify your account to continue using Antigravity.",
+      "zh": "请验证账号以继续使用 Antigravity。",
+      "cat": "status"
+    },
+    {
+      "en": "Please verify your account to continue using Jetski.",
+      "zh": "请验证账号以继续使用 Jetski。",
+      "cat": "status"
+    },
+    {
+      "en": "Possible matches in open threads · click to jump directly",
+      "zh": "打开讨论串中的可能匹配 · 点击直接跳转",
+      "cat": "panel"
+    },
+    {
+      "en": "Post",
+      "zh": "发布",
+      "cat": "action"
+    },
+    {
+      "en": "Preview disabled (experiment off)",
+      "zh": "预览已停用（实验已关闭）",
+      "cat": "settings"
+    },
+    {
+      "en": "Privacy Settings",
+      "zh": "隐私设置",
+      "cat": "settings"
+    },
+    {
+      "en": "Private",
+      "zh": "私有",
+      "cat": "panel"
+    },
+    {
+      "en": "Project 4K interface without developer tooling.",
+      "zh": "无需开发者工具的 Project 4K 界面。",
+      "cat": "settings"
+    },
+    {
+      "en": "Project deleted",
+      "zh": "项目已删除",
+      "cat": "status"
+    },
+    {
+      "en": "Project setting",
+      "zh": "项目设置",
+      "cat": "settings"
+    },
+    {
+      "en": "Published",
+      "zh": "已发布",
+      "cat": "status"
+    },
+    {
+      "en": "Query param is required.",
+      "zh": "查询参数为必填项。",
+      "cat": "status"
+    },
+    {
+      "en": "Quote in reply",
+      "zh": "引用回复",
+      "cat": "composer"
+    },
+    {
+      "en": "Quoted message",
+      "zh": "引用的消息",
+      "cat": "composer"
+    },
+    {
+      "en": "Rate call",
+      "zh": "评价本次通话",
+      "cat": "action"
+    },
+    {
+      "en": "Re-upload the folder if you want it back.",
+      "zh": "如需恢复，请重新上传该文件夹。",
+      "cat": "status"
+    },
+    {
+      "en": "Recording of the user dictating the message above, whose text is a speech-to-text transcript that can mishear words. Where the two differ, trust the recording. Also listen for any sounds besides speech.",
+      "zh": "这是用户口述上一条消息的录音，上面的文字是语音转写结果，可能听错词。两者不一致时以录音为准。另请留意语音之外的其他声响。",
+      "cat": "composer"
+    },
+    {
+      "en": "Refill your Gemini limits to 100%. The soonest-expiring reset is used first.",
+      "zh": "将 Gemini 额度补满至 100%。最先到期的重置会优先使用。",
+      "cat": "settings"
+    },
+    {
+      "en": "Refresh gcert Credentials",
+      "zh": "刷新 gcert 凭据",
+      "cat": "settings"
+    },
+    {
+      "en": "Regular",
+      "zh": "常规",
+      "cat": "settings"
+    },
+    {
+      "en": "Rejected sending input to command",
+      "zh": "已拒绝向命令发送输入",
+      "cat": "status"
+    },
+    {
+      "en": "Rejected sending termination request to command",
+      "zh": "已拒绝向命令发送终止请求",
+      "cat": "status"
+    },
+    {
+      "en": "Relaunch",
+      "zh": "重新启动",
+      "cat": "action"
+    },
+    {
+      "en": "Remove bookmark",
+      "zh": "移除书签",
+      "cat": "action"
+    },
+    {
+      "en": "Remove from Project",
+      "zh": "从项目移除",
+      "cat": "action"
+    },
+    {
+      "en": "Remove from Workspace",
+      "zh": "从工作区移除",
+      "cat": "action"
+    },
+    {
+      "en": "Remove your reaction",
+      "zh": "移除你的回应",
+      "cat": "action"
+    },
+    {
+      "en": "Removed bookmark",
+      "zh": "书签已移除",
+      "cat": "status"
+    },
+    {
+      "en": "Render math in display mode, which puts the math in display style (so \\int and \\sum are large, for example), and centers the math on the page on its own line.",
+      "zh": "以行间模式渲染数学公式，即使用行间样式（例如 \\int 与 \\sum 会变大），并让公式独立成行居中显示。",
+      "cat": "settings"
+    },
+    {
+      "en": "Replace Skill",
+      "zh": "替换技能",
+      "cat": "action"
+    },
+    {
+      "en": "Request access",
+      "zh": "请求访问",
+      "cat": "action"
+    },
+    {
+      "en": "Requested changes",
+      "zh": "已请求修改",
+      "cat": "status"
+    },
+    {
+      "en": "Reset Gemini usage",
+      "zh": "重置 Gemini 用量",
+      "cat": "action"
+    },
+    {
+      "en": "Resting",
+      "zh": "休息中",
+      "cat": "status"
+    },
+    {
+      "en": "Review plugin before installing",
+      "zh": "安装前审阅插件",
+      "cat": "plugin"
+    },
+    {
+      "en": "Review skill before installing",
+      "zh": "安装前审阅技能",
+      "cat": "plugin"
+    },
+    {
+      "en": "Rewinds the conversation only. Files in this workspace stay as they are now.",
+      "zh": "仅回退会话。此工作区中的文件保持当前状态。",
+      "cat": "composer"
+    },
+    {
+      "en": "Run Jetski Live on the ELMO composite voice actor.",
+      "zh": "在 ELMO 合成语音角色上运行 Jetski Live。",
+      "cat": "settings"
+    },
+    {
+      "en": "Runs even when your computer is off. Schedules and events.",
+      "zh": "即使电脑关机也会运行。支持计划与事件。",
+      "cat": "settings"
+    },
+    {
+      "en": "Runs even when your computer is off. Schedules only.",
+      "zh": "即使电脑关机也会运行。仅支持计划。",
+      "cat": "settings"
+    },
+    {
+      "en": "Same conversation each run",
+      "zh": "每次运行沿用同一会话",
+      "cat": "settings"
+    },
+    {
+      "en": "Save rule to always allow a one-time administrator (UAC) elevation?",
+      "zh": "是否保存规则，始终允许一次性的管理员（UAC）提权？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow access to this resource?",
+      "zh": "是否保存规则，始终允许访问此资源？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow browser downloads from this site?",
+      "zh": "是否保存规则，始终允许从此站点下载文件？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow executing actions on this URL?",
+      "zh": "是否保存规则，始终允许在此 URL 上执行操作？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow read access to this path?",
+      "zh": "是否保存规则，始终允许读取此路径？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow reading this URL?",
+      "zh": "是否保存规则，始终允许读取此 URL？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow running this command outside the sandbox?",
+      "zh": "是否保存规则，始终允许在沙箱外运行此命令？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow running this command?",
+      "zh": "是否保存规则，始终允许运行此命令？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow using this MCP tool?",
+      "zh": "是否保存规则，始终允许使用此 MCP 工具？",
+      "cat": "permission"
+    },
+    {
+      "en": "Save rule to always allow write access to this path?",
+      "zh": "是否保存规则，始终允许写入此路径？",
+      "cat": "permission"
+    },
+    {
+      "en": "Scheduled run finished.",
+      "zh": "计划运行已完成。",
+      "cat": "status"
+    },
+    {
+      "en": "Screen is locked",
+      "zh": "屏幕已锁定",
+      "cat": "status"
+    },
+    {
+      "en": "Scrub through progress",
+      "zh": "拖动浏览进度",
+      "cat": "action"
+    },
+    {
+      "en": "Search Chrome sites",
+      "zh": "搜索 Chrome 站点",
+      "cat": "browser"
+    },
+    {
+      "en": "Search members",
+      "zh": "搜索成员",
+      "cat": "action"
+    },
+    {
+      "en": "Search settings...",
+      "zh": "搜索设置...",
+      "cat": "action"
+    },
+    {
+      "en": "Seasonal touches",
+      "zh": "节日点缀",
+      "cat": "settings"
+    },
+    {
+      "en": "Select Chrome profile",
+      "zh": "选择 Chrome 配置文件",
+      "cat": "browser"
+    },
+    {
+      "en": "Select Folder(s)",
+      "zh": "选择文件夹",
+      "cat": "action"
+    },
+    {
+      "en": "Select plan",
+      "zh": "选择套餐",
+      "cat": "action"
+    },
+    {
+      "en": "Send feedback or report a problem.",
+      "zh": "发送反馈或报告问题。",
+      "cat": "action"
+    },
+    {
+      "en": "Sending input to command",
+      "zh": "正在向命令发送输入",
+      "cat": "status"
+    },
+    {
+      "en": "Sending termination request to command",
+      "zh": "正在向命令发送终止请求",
+      "cat": "status"
+    },
+    {
+      "en": "Sends after agent finishes working.",
+      "zh": "在代理完成工作后发送。",
+      "cat": "composer"
+    },
+    {
+      "en": "Sends after background work finishes.",
+      "zh": "在后台工作完成后发送。",
+      "cat": "composer"
+    },
+    {
+      "en": "Sensitive action confirmation",
+      "zh": "敏感操作确认",
+      "cat": "permission"
+    },
+    {
+      "en": "Sent input to command",
+      "zh": "已向命令发送输入",
+      "cat": "status"
+    },
+    {
+      "en": "Sent termination request to command",
+      "zh": "已向命令发送终止请求",
+      "cat": "status"
+    },
+    {
+      "en": "Set up or change a remote automation in chat",
+      "zh": "在对话中设置或更改远程自动化",
+      "cat": "remote"
+    },
+    {
+      "en": "Settings for conversations outside of projects.",
+      "zh": "项目之外会话的设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Settings for conversations outside of workspaces.",
+      "zh": "工作区之外会话的设置。",
+      "cat": "settings"
+    },
+    {
+      "en": "Shared",
+      "zh": "共享",
+      "cat": "panel"
+    },
+    {
+      "en": "Show API key",
+      "zh": "显示 API 密钥",
+      "cat": "settings"
+    },
+    {
+      "en": "Sign in directly on Google.",
+      "zh": "直接在 Google 上登录。",
+      "cat": "action"
+    },
+    {
+      "en": "Sign in to an app once and your agent can use it on any device. Newly connected apps are available in new conversations. Open an app to see the account it uses or to disconnect it.",
+      "zh": "只需登录一次应用，代理即可在任意设备上使用它。新连接的应用会在新会话中可用。打开某个应用可查看它使用的账号或断开连接。",
+      "cat": "plugin"
+    },
+    {
+      "en": "Sign-in is currently unavailable.",
+      "zh": "当前无法登录。",
+      "cat": "status"
+    },
+    {
+      "en": "Site",
+      "zh": "站点",
+      "cat": "browser"
+    },
+    {
+      "en": "Site Access",
+      "zh": "站点访问",
+      "cat": "browser"
+    },
+    {
+      "en": "Small holiday details through Jan 1",
+      "zh": "1 月 1 日前的小型节日细节",
+      "cat": "settings"
+    },
+    {
+      "en": "Snooze",
+      "zh": "稍后提醒",
+      "cat": "action"
+    },
+    {
+      "en": "Snoozed",
+      "zh": "已稍后提醒",
+      "cat": "status"
+    },
+    {
+      "en": "Sort Projects",
+      "zh": "排序项目",
+      "cat": "action"
+    },
+    {
+      "en": "Speech recognition service is failing, and the current model doesn't support direct audio file input.",
+      "zh": "语音识别服务正在出错，且当前模型不支持直接输入音频文件。",
+      "cat": "status"
+    },
+    {
+      "en": "Stage and amend all changes into the current commit",
+      "zh": "将所有更改暂存并合入当前提交",
+      "cat": "editor"
+    },
+    {
+      "en": "Start paid Pro for Argon & Neon",
+      "zh": "为 Argon 与 Neon 开通付费 Pro",
+      "cat": "settings"
+    },
+    {
+      "en": "Starting computer view…",
+      "zh": "正在启动电脑视图…",
+      "cat": "status"
+    },
+    {
+      "en": "Stuck",
+      "zh": "卡住",
+      "cat": "status"
+    },
+    {
+      "en": "Suggested sending input to command",
+      "zh": "建议向命令发送输入",
+      "cat": "status"
+    },
+    {
+      "en": "Suggested sending termination request to command",
+      "zh": "建议向命令发送终止请求",
+      "cat": "status"
+    },
+    {
+      "en": "System Settings",
+      "zh": "系统设置",
+      "cat": "settings"
+    },
+    {
+      "en": "Table options",
+      "zh": "表格选项",
+      "cat": "panel"
+    },
+    {
+      "en": "Team Agents",
+      "zh": "团队代理",
+      "cat": "swarm"
+    },
+    {
+      "en": "Telemetry is off for all conversations.",
+      "zh": "所有会话的遥测均已关闭。",
+      "cat": "settings"
+    },
+    {
+      "en": "Telemetry is off for this conversation.",
+      "zh": "此会话的遥测已关闭。",
+      "cat": "settings"
+    },
+    {
+      "en": "Tell us anything else here (optional)",
+      "zh": "还有什么想补充的，写在这里（可选）",
+      "cat": "action"
+    },
+    {
+      "en": "Thank you! Your feedback has been submitted successfully.",
+      "zh": "谢谢！你的反馈已成功提交。",
+      "cat": "status"
+    },
+    {
+      "en": "Thanks for the feedback",
+      "zh": "感谢反馈",
+      "cat": "status"
+    },
+    {
+      "en": "Thanks for your feedback!",
+      "zh": "感谢你的反馈！",
+      "cat": "status"
+    },
+    {
+      "en": "The Hub sent an unexpected response.",
+      "zh": "Hub 返回了意外的响应。",
+      "cat": "status"
+    },
+    {
+      "en": "The agent has a question for you:",
+      "zh": "代理有一个问题要问你：",
+      "cat": "status"
+    },
+    {
+      "en": "The conversation this was forked from is no longer available.",
+      "zh": "此会话所派生自的原始会话已不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "The conversation was compacted while generating this response.",
+      "zh": "生成此回复的过程中会话已被压缩。",
+      "cat": "status"
+    },
+    {
+      "en": "The selected project can't be found. Pick another project from the project selector to send.",
+      "zh": "找不到所选项目。请从项目选择器中选择另一个项目再发送。",
+      "cat": "status"
+    },
+    {
+      "en": "The selected project can't be found. Switch locations to send.",
+      "zh": "找不到所选项目。请切换位置后再发送。",
+      "cat": "status"
+    },
+    {
+      "en": "The selected workspace can't be found. Pick another workspace from the workspace selector to send.",
+      "zh": "找不到所选工作区。请从工作区选择器中选择另一个工作区再发送。",
+      "cat": "status"
+    },
+    {
+      "en": "The selected workspace can't be found. Switch locations to send.",
+      "zh": "找不到所选工作区。请切换位置后再发送。",
+      "cat": "status"
+    },
+    {
+      "en": "The server returned no conversation to fork into.",
+      "zh": "服务器未返回可用于派生的会话。",
+      "cat": "status"
+    },
+    {
+      "en": "The skill is now available",
+      "zh": "该技能现已可用",
+      "cat": "status"
+    },
+    {
+      "en": "The voice Jetski speaks with.",
+      "zh": "Jetski 说话所用的声音。",
+      "cat": "settings"
+    },
+    {
+      "en": "This project is in Restricted Mode",
+      "zh": "此项目处于受限模式",
+      "cat": "status"
+    },
+    {
+      "en": "This project isn't available here right now.",
+      "zh": "此项目当前在此处不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "This project overrides your global permission settings.",
+      "zh": "此项目会覆盖你的全局权限设置。",
+      "cat": "permission"
+    },
+    {
+      "en": "This removes it from your config directory.",
+      "zh": "这会将其从配置目录中移除。",
+      "cat": "settings"
+    },
+    {
+      "en": "This removes it from your remote personal skills.",
+      "zh": "这会将其从远程个人技能中移除。",
+      "cat": "plugin"
+    },
+    {
+      "en": "This undo action will not make any code changes.",
+      "zh": "此撤销操作不会改动任何代码。",
+      "cat": "action"
+    },
+    {
+      "en": "This workspace isn't available here right now.",
+      "zh": "此工作区当前在此处不可用。",
+      "cat": "status"
+    },
+    {
+      "en": "This workspace overrides your global permission settings.",
+      "zh": "此工作区会覆盖你的全局权限设置。",
+      "cat": "permission"
+    },
+    {
+      "en": "Tomorrow",
+      "zh": "明天",
+      "cat": "status"
+    },
+    {
+      "en": "Too many requests, please try again in a bit!",
+      "zh": "请求过多，请稍后再试！",
+      "cat": "status"
+    },
+    {
+      "en": "Too slow",
+      "zh": "太慢",
+      "cat": "composer"
+    },
+    {
+      "en": "Too wordy",
+      "zh": "太啰嗦",
+      "cat": "composer"
+    },
+    {
+      "en": "Trust the input, enabling all HTML features such as \\url.",
+      "zh": "信任输入，启用包括 \\url 在内的全部 HTML 功能。",
+      "cat": "settings"
+    },
+    {
+      "en": "Trusted",
+      "zh": "已信任",
+      "cat": "permission"
+    },
+    {
+      "en": "Trusted (inherited)",
+      "zh": "已信任（继承）",
+      "cat": "permission"
+    },
+    {
+      "en": "Turn on strict / LaTeX faithfulness mode, which throws an error if the input uses features that are not supported by LaTeX.",
+      "zh": "开启严格的 LaTeX 忠实模式：输入若使用 LaTeX 不支持的功能就会报错。",
+      "cat": "settings"
+    },
+    {
+      "en": "Type a message or attach a file to send",
+      "zh": "输入消息或附加文件后发送",
+      "cat": "composer"
+    },
+    {
+      "en": "Understood me",
+      "zh": "听对了",
+      "cat": "composer"
+    },
+    {
+      "en": "Unknown Notebook",
+      "zh": "未知 Notebook",
+      "cat": "editor"
+    },
+    {
+      "en": "Unknown error",
+      "zh": "未知错误",
+      "cat": "status"
+    },
+    {
+      "en": "Unmute Antigravity",
+      "zh": "取消 Antigravity 静音",
+      "cat": "action"
+    },
+    {
+      "en": "Unmute Jetski",
+      "zh": "取消 Jetski 静音",
+      "cat": "action"
+    },
+    {
+      "en": "Unpin Project",
+      "zh": "取消固定项目",
+      "cat": "action"
+    },
+    {
+      "en": "Unpin Workspace",
+      "zh": "取消固定工作区",
+      "cat": "action"
+    },
+    {
+      "en": "Unverified",
+      "zh": "未验证",
+      "cat": "status"
+    },
+    {
+      "en": "Upgrade for highest rate limits",
+      "zh": "升级以获得最高速率上限",
+      "cat": "settings"
+    },
+    {
+      "en": "Upload",
+      "zh": "上传",
+      "cat": "action"
+    },
+    {
+      "en": "Use /feedback on its own to open the feedback form",
+      "zh": "单独输入 /feedback 即可打开反馈表单",
+      "cat": "action"
+    },
+    {
+      "en": "Use 1 banked reset?",
+      "zh": "要使用 1 次已存的重置吗？",
+      "cat": "settings"
+    },
+    {
+      "en": "Use a Gemini Enterprise license purchased on your own Google Cloud project.",
+      "zh": "使用你在自己的 Google Cloud 项目中购买的 Gemini Enterprise 许可。",
+      "cat": "settings"
+    },
+    {
+      "en": "Use each model's recommended thinking level. Turn off to choose thinking levels manually.",
+      "zh": "使用各模型推荐的思考档位。关闭后可手动选择档位。",
+      "cat": "settings"
+    },
+    {
+      "en": "Use enterprise SSO",
+      "zh": "使用企业 SSO",
+      "cat": "settings"
+    },
+    {
+      "en": "Using default workspace name",
+      "zh": "使用默认工作区名称",
+      "cat": "status"
+    },
+    {
+      "en": "Using default worktree name",
+      "zh": "使用默认 Worktree 名称",
+      "cat": "status"
+    },
+    {
+      "en": "Valid CEL",
+      "zh": "有效的 CEL",
+      "cat": "settings"
+    },
+    {
+      "en": "Verifying action…",
+      "zh": "正在验证操作…",
+      "cat": "status"
+    },
+    {
+      "en": "Voice dictation error",
+      "zh": "语音听写出错",
+      "cat": "status"
+    },
+    {
+      "en": "Voice dictation failed. Please try again.",
+      "zh": "语音听写失败，请重试。",
+      "cat": "status"
+    },
+    {
+      "en": "Voice dictation lost connection. Check your network and try again.",
+      "zh": "语音听写连接中断。请检查网络后重试。",
+      "cat": "status"
+    },
+    {
+      "en": "Waiting for agent",
+      "zh": "等待代理",
+      "cat": "status"
+    },
+    {
+      "en": "Waiting for you to approve computer app access",
+      "zh": "等待你批准电脑应用访问",
+      "cat": "status"
+    },
+    {
+      "en": "Waiting for you to confirm a sensitive action",
+      "zh": "等待你确认敏感操作",
+      "cat": "status"
+    },
+    {
+      "en": "Wake now",
+      "zh": "立即唤醒",
+      "cat": "action"
+    },
+    {
+      "en": "What did you like about this call? (optional)",
+      "zh": "这次通话哪些地方不错？（可选）",
+      "cat": "action"
+    },
+    {
+      "en": "What did you like? Select any that apply (optional).",
+      "zh": "哪些地方不错？可多选（可选）。",
+      "cat": "action"
+    },
+    {
+      "en": "What was off? Select any that apply (optional).",
+      "zh": "哪里不对劲？可多选（可选）。",
+      "cat": "action"
+    },
+    {
+      "en": "Whatever the voice-engine-addr flag serves you.",
+      "zh": "由 voice-engine-addr 参数决定提供给你的内容。",
+      "cat": "settings"
+    },
+    {
+      "en": "Where each worker is, by thread",
+      "zh": "按讨论串查看每位工作者的位置",
+      "cat": "swarm"
+    },
+    {
+      "en": "Window hidden for privacy",
+      "zh": "为保护隐私已隐藏窗口",
+      "cat": "status"
+    },
+    {
+      "en": "Workforce Identity Federation URL",
+      "zh": "Workforce Identity Federation 网址",
+      "cat": "settings"
+    },
+    {
+      "en": "Workspace Name",
+      "zh": "工作区名称",
+      "cat": "settings"
+    },
+    {
+      "en": "Workspace Trust is not available",
+      "zh": "工作区信任不可用",
+      "cat": "status"
+    },
+    {
+      "en": "Workspace deleted",
+      "zh": "工作区已删除",
+      "cat": "status"
+    },
+    {
+      "en": "Workspace setting",
+      "zh": "工作区设置",
+      "cat": "settings"
+    },
+    {
+      "en": "Worktree Name",
+      "zh": "Worktree 名称",
+      "cat": "settings"
+    },
+    {
+      "en": "You can open its conversations when it reconnects.",
+      "zh": "重新连接后即可打开它的会话。",
+      "cat": "status"
+    },
+    {
+      "en": "You still have at least 20% quota remaining. Unused quota won't carry over.",
+      "zh": "你仍有至少 20% 的配额。未使用的配额不会结转。",
+      "cat": "settings"
+    },
+    {
+      "en": "Your CrowdStrike Falcon MCP server URL",
+      "zh": "你的 CrowdStrike Falcon MCP 服务器 URL",
+      "cat": "settings"
+    },
+    {
+      "en": "Your MCP servers",
+      "zh": "你的 MCP 服务器",
+      "cat": "settings"
+    },
+    {
+      "en": "Your banked reset was applied. You can continue your conversation immediately.",
+      "zh": "已使用你存下的重置，可立即继续会话。",
+      "cat": "status"
+    },
+    {
+      "en": "Your connection expired. Enter your server URL to reconnect.",
+      "zh": "连接已过期。请输入服务器 URL 重新连接。",
+      "cat": "status"
+    },
+    {
+      "en": "Your connection expired. Enter your server hostname to reconnect.",
+      "zh": "连接已过期。请输入服务器主机名重新连接。",
+      "cat": "status"
+    },
+    {
+      "en": "Your environment gets a fake placeholder value under this name. The proxy swaps in the real secret only on requests to allowed hosts.",
+      "zh": "你的环境在此名称下得到的是假的占位值。代理仅在向允许的主机发起请求时替换为真实密钥。",
+      "cat": "settings"
+    },
+    {
+      "en": "Your plan (ADC)",
+      "zh": "你的套餐（ADC）",
+      "cat": "settings"
+    },
+    {
+      "en": "Your sign-in page was opened in a new browser tab. If your browser blocked the popup, open it directly below.",
+      "zh": "登录页面已在新浏览器标签页中打开。如果浏览器拦截了弹窗，请在下方直接打开。",
+      "cat": "status"
+    },
+    {
+      "en": "cumulative total for the conversation up to this point",
+      "zh": "本次会话到此处的累计总量",
+      "cat": "panel"
+    },
+    {
+      "en": "e.g. Release helper",
+      "zh": "例如 Release helper",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g. ci.yml,deploy.yml or *",
+      "zh": "例如 ci.yml、deploy.yml 或 *",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g. google or *",
+      "zh": "例如 google 或 *",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g. jetski or *",
+      "zh": "例如 jetski 或 *",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g. main,dev or *",
+      "zh": "例如 main、dev 或 *",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g. work",
+      "zh": "例如 work",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., /path/to/file",
+      "zh": "例如 /path/to/file",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., chromium/chromium/src",
+      "zh": "例如 chromium/chromium/src",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., curl",
+      "zh": "例如 curl",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., example.com",
+      "zh": "例如 example.com",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., https://example.com",
+      "zh": "例如 https://example.com",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., main or refs/heads/main",
+      "zh": "例如 main 或 refs/heads/main",
+      "cat": "settings"
+    },
+    {
+      "en": "e.g., npm test",
+      "zh": "例如 npm test",
+      "cat": "settings"
+    },
+    {
+      "en": "hide snow",
+      "zh": "隐藏雪花",
+      "cat": "settings"
+    },
+    {
+      "en": "troubleshooting guide",
+      "zh": "故障排查指南",
+      "cat": "settings"
+    },
+    {
+      "en": "view full search results",
+      "zh": "查看全部搜索结果",
+      "cat": "action"
+    },
+    {
+      "en": "your Google AI Studio key",
+      "zh": "你的 Google AI Studio 密钥",
+      "cat": "settings"
+    },
+    {
+      "en": "· Offline",
+      "zh": "· 离线",
+      "cat": "status"
+    },
+    {
+      "en": "· Retry",
+      "zh": "· 重试",
+      "cat": "status"
+    },
+    {
+      "en": "· estimated",
+      "zh": "· 估算",
+      "cat": "status"
+    },
+    {
+      "en": "Ask anything, @ to mention, / for actions",
+      "zh": "随便问，输入 @ 引用，输入 / 调用操作",
+      "cat": "composer"
+    },
+    {
+      "en": "Ask anything, @ to mention",
+      "zh": "随便问，输入 @ 引用",
+      "cat": "composer"
+    },
+    {
+      "en": "Message subagent, @ to mention, / for actions",
+      "zh": "向子代理发送消息，输入 @ 引用，输入 / 调用操作",
+      "cat": "composer"
+    },
+    {
+      "en": "Message subagent, @ to mention",
+      "zh": "向子代理发送消息，输入 @ 引用",
+      "cat": "composer"
+    },
+    {
+      "en": "Undo to this point",
+      "zh": "撤销到此处",
+      "cat": "action"
+    },
+    {
+      "en": "No more older messages",
+      "zh": "已无更多早期消息",
+      "cat": "status"
+    },
+    {
+      "en": "Load older messages",
+      "zh": "加载更早消息",
+      "cat": "action"
+    },
+    {
+      "en": "Opens the New Conversation screen for this project",
+      "zh": "打开此项目的新建会话界面",
+      "cat": "action"
+    },
+    {
+      "en": "Opens the New Conversation screen for this workspace",
+      "zh": "打开此工作区的新建会话界面",
+      "cat": "action"
+    },
+    {
+      "en": "Worked",
+      "zh": "已运行",
+      "cat": "status"
+    },
+    {
+      "en": "Checked task",
+      "zh": "已检查任务",
+      "cat": "status"
+    },
+    {
+      "en": "Killed task",
+      "zh": "已终止任务",
+      "cat": "status"
+    },
+    {
+      "en": "Listed",
+      "zh": "已列出",
+      "cat": "status"
     }
   ]
 }

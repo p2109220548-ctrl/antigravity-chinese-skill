@@ -4,8 +4,8 @@
 
 | 项目 | 取值 |
 | :--- | :--- |
-| 版本基线 | Antigravity App 2.36.0，CLI 以 1.5.x 官方文档为准（本机未安装） |
-| 核对日期 | 2026-11-29 |
+| 版本基线 | Antigravity App 2.39.0，CLI 以官方文档为准（本机未安装） |
+| 核对日期 | 2026-12-11 |
 | 本机状态 | 桌面端已安装，CLI 与 IDE 未安装 |
 | 事实来源 | 官方文档 67 页、本机只读审计、插件源码与实测 |
 | 适用读者 | 按图操作的中文用户与二次开发者 |
@@ -47,18 +47,18 @@ SDK 的最小可用面是三步。先 `pip install google-antigravity` 并设 `G
 
 | 项目 | 实测值 | 说明 |
 | :--- | :--- | :--- |
-| 应用版本 | 2.36.0 | `app.asar` 内 `package.json` 与启动日志一致 |
+| 应用版本 | 2.39.0 | `Antigravity.exe` 文件版本与实机一致 |
 | 安装目录 | `%LOCALAPPDATA%\Programs\antigravity\` | 主程序为 `Antigravity.exe` |
 | `version` 文件 | `44.9.1` | 打包器运行时标记，非应用版本 |
-| Hub 端口 | HTTP `50072`，HTTPS `50071` | 取自 `~\.gemini\antigravity\daemon\hub_50072.json` |
-| 界面宿主 | `resources\bin\language_server.exe` | 214,456,320 字节的 Go 单文件二进制 |
+| Hub 端口 | 随机高端口 | 取自 `~\.gemini\antigravity\daemon\hub_*.json` |
+| 界面宿主 | `resources\bin\language_server.exe` | 223,221,400 字节的 Go 单文件二进制 |
 | CLI | 未安装 | `where agy` 为空，PATH 无 `agy` |
 | Antigravity IDE | 未安装 | `~\.gemini\antigravity-ide` 不存在 |
 | VS Code 扩展 | 未安装 | 扩展目录无 Antigravity 条目 |
 
 本机是薄 Electron 壳加厚 Go 单体的结构。窗口、菜单与托盘由 Electron 负责，Hub 界面由 `language_server.exe` 的内嵌资源提供。
 
-`app.asar` 内只有主进程与预加载脚本，共 1,167 个条目。`dist\` 下有 176 个编译产物，没有前端资源目录。
+`app.asar` 在 2.39.0 约 7.3 MB（7,337,891 字节），同样只承载主进程与预加载壳层，不含 Hub 前端代码。
 
 `locales\` 下 55 个 `.pak` 只覆盖 Chromium 原生表面，例如文本框右键菜单与 PDF 预览，不覆盖 Hub 界面。
 
@@ -89,7 +89,7 @@ Agent 在项目里工作。项目定义三样东西：可访问的文件夹、�
 
 一个项目可以挂多个文件夹，让同一轮对话跨多个代码库工作。新建会话时也可选 `Local` 或 `Worktree`。
 
-操作路径：左栏 `Projects` 右侧加号，提供本地项目、`New Remote Project` 与 `SSH Host` 三个入口。
+操作路径：左栏 `Projects` 与 `Workspaces` 在 2.39.0 并列支持；右侧加号提供本地项目、`New Remote Project` 与 `SSH Host` 三个入口，也支持 `New Workspace...` 与 `Move to Workspace`。
 
 ### 2.2 左侧栏六项
 
@@ -273,11 +273,13 @@ Gemini 4 Argon、Gemini 3.8 Flash、GPT-OSS-120b 与 Claude 4.6 两行将在 202
 | 低 | `Low` | `low` | 多数可调 Gemini 模型 |
 | 中 | `Medium` | `medium` | 多数可调 Gemini 模型，默认值 |
 | 高 | `High` | `high` | 多数可调 Gemini 模型 |
-| 极高 | `Extra` | `xhigh` | `Gemini 4 Neon` 与 `Gemini 4 Hydrogen` |
+| 极高 | `Extra` / `Extra High` | `xhigh` | `Gemini 4 Neon` 与 `Gemini 4 Hydrogen` |
 
 多数可调 Gemini 模型提供 `Low`、`Medium` 与 `High`。`Medium` 是默认值。
 
-`Gemini 4 Neon` 与 `Gemini 4 Hydrogen` 多出第四档 `Extra`，对应 CLI 的 `xhigh`。
+`Gemini 4 Neon` 与 `Gemini 4 Hydrogen` 多出第四档 `Extra`（界面显示 `Extra High`），对应 CLI `xhigh`。
+
+2.39.0 新增 `Guided model selection` 推荐档位开关、`Banked Resets` 结余重置兑换与 `Best of N` 多路对战。
 
 档位随会话延续。agent 运行中切模型，当前轮仍用旧模型直到本轮结束。
 
@@ -375,7 +377,9 @@ CLI 会把每个技能自动转成同名斜杠命令。技能 `deploy-staging` �
 
 `/teamwork` 先做范围界定访谈，工作目录默认 `~/teamwork_projects/{PROJECT_NAME}`。
 
-`/automation` 写入 `~/.gemini/config/sidecars/<automation-id>/sidecar.json`，新建默认暂停。定时触发有 10% 的间隔抖动，不超过 15 分钟。
+`/automation` 写入 `~/.gemini/config/sidecars/<automation-id>/sidecar.json`，新建默认暂停。
+
+2.39.0 新增 `--reuse-conversation`（紧跟 cron），可续接同一未归档会话；触发有 10% 抖动且不超过 15 分钟。
 
 `/schedule` 随会话消亡，`IsDaemon` 可跨任务续跑。
 
@@ -634,7 +638,9 @@ Supercomplete 的文件级建议按 `Tab` 接受，按 `Esc` 忽略。Tab-to-Jum
 
 身份提供方与支付页禁止 agent 操作。支付、登录与未批准跨域 iframe 在截图与快照中自动打码。
 
-`Browser Javascript Execution Policy` 仅在 Chrome DevTools MCP 后端显示，三档为 `Request Review`、`Always Proceed` 与 `Disabled`。
+2.39.0 将权限与站点规则合并为统一的 `Site Access` / `Approved Sites`，支持 `Browser File Downloads` 按站点记白名单。
+
+同时新增 `Computer Use`（`Computer app access` 逐应用放行，编辑器、终端、密码与系统设置常驻拦截）、一次性 UAC 提权与 `Network Secrets`。
 
 ### 5.6 MCP 权限
 
@@ -699,7 +705,9 @@ CLI 的 `~/.gemini/antigravity-cli/skills/` 与 `~/.gemini/skills/` 高于全部
 
 ### 6.2 Rules
 
-`AGENTS.md` 与 `GEMINI.md` 不用 frontmatter，整体持续生效。
+`AGENTS.md` 与 `GEMINI.md` 按目录作用域生效，2.39.0 允许可选 YAML frontmatter（仅提 `description` 或 `summary`）。
+
+另新增内置 `contrib/skills/document_deliverables` 技能，规范 Office 与 PDF 交付自检。
 
 `rules/` 下每个 `.md` 必须以 YAML frontmatter 声明合法 `trigger`。缺失或写成 `alwaysOn` 会被静默丢弃。
 
@@ -742,7 +750,7 @@ Workflows 在 Antigravity IDE 处于弃用状态，单文件上限 12,000 字符
 | :--- | :--- | :--- | :--- |
 | `SessionStart` | 新会话首次模型调用前，只一次 | 忽略 | `injectSteps` |
 | `PreToolUse` | 工具执行前 | 工具名，支持正则 | `decision`、`reason`、`overwrite`、`permissionOverrides` |
-| `PostToolUse` | 工具完成后 | 工具名 | 空对象 |
+| `PostToolUse` | 工具完成后 | 工具名 | 空对象或 `overwriteResult`（覆盖结果文本） |
 | `PreInvocation` | 调用模型前 | 忽略 | `injectSteps`、`terminationBehavior` |
 | `PostInvocation` | 每次模型调用完成后 | 忽略 | `injectSteps`、`terminationBehavior` |
 | `Stop` | 执行循环终止时 | 忽略 | `decision` 与 `reason` |
@@ -757,7 +765,9 @@ Workflows 在 Antigravity IDE 处于弃用状态，单文件上限 12,000 字符
 
 `<app_data_dir>` 在 App 为 `~/.gemini/antigravity`，CLI 为 `~/.gemini/antigravity-cli`，IDE 为 `~/.gemini/antigravity-ide`。
 
-注入的 `systemMessage` 与 `userMessage` 会留在会话历史里，不要每轮重复注入同样文本。
+注入的 `systemMessage` 与 `userMessage` 会留在会话历史里。
+
+`PreInvocation` 每次模型调用前触发，可按 `invocationNum == 0` 或 `scratch/.hook_state.json` 去抖动。用户钩子 fail open，策略钩子 fail closed。
 
 插件内钩子须以 0 退出并输出 JSON。非零退出只记日志，并按失败放行。
 
@@ -941,7 +951,7 @@ CLI 忽略 `visibility`，会把列出的工具全部暴露给模型。
 | :--- | :--- |
 | HTML 与文件读写 | 10 MiB |
 | 持久化工具结果 | 1 MiB |
-| 单视图并发 `tools/call` | 4 |
+| 单视图并发 `tools/call` | 24（2.39.0 从 4 提升） |
 | 隐藏后台帧 | LRU 保留 5 |
 | 内联卡高度 | 默认 150 px，最高 800 px |
 | 关闭视图 | 不发 `ui/resource-teardown` |
@@ -1045,7 +1055,7 @@ L1 只覆盖 VS Code 工作台。Agent 面板、模型管理、欢迎页与会�
 
 L1 的落地是安装 `ms-ceintl.vscode-language-pack-zh-hans`，并在用户数据目录的 `argv.json` 写入 `"locale": "zh-cn"`。
 
-L2 是唯一能覆盖 Hub 主界面的手段，需要带调试端口启动应用。工具是插件自带的 `bin/zh_overlay.mjs`，用 `--attach --port 9333` 注入。
+L2 是唯一能覆盖 Hub 主界面的手段，需要带调试端口启动应用。工具是插件自带的 `bin/zh_overlay.mjs`（v2.2.0），推荐用 `--launch --watch --port 9333` 启动并常驻防掉守护，或单次 `--attach --port 9333` 注入。
 
 L3 只能改到约 32 条菜单与托盘文案、4 个本地页面与若干消息框。官方更新会整包覆盖。
 

@@ -13,9 +13,9 @@
 | Global permissions | 全局权限 | 权限预设四档，加细粒度 allow、ask、deny 规则 |
 | Appearance | 外观 | 主题与面板布局 |
 | Browser | 浏览器 | 链接打开方式、下载位置、操作规则 |
-| Models | 模型 | 额度查看、超额开关、`Orchestrator Settings` |
+| Models | 模型 | 额度查看、超额开关、`Banked Resets`、`Guided model selection`、`Orchestrator Settings` |
 | Terminal | 终端 | 开发者子分区 |
-| Workspaces | 工作区 | 开发者子分区 |
+| Workspaces | 工作区 | 开发者子分区（2.39.0 并列呈现 Workspaces 与 Projects，支持独立覆盖全局权限） |
 | Labs | 实验功能 | 开发者子分区 |
 
 Knowledge Work 布局下，Terminal、Workspaces、Labs 折进 `Advanced Settings`（高级设置）。
@@ -105,7 +105,7 @@ Knowledge Work 布局下，Terminal、Workspaces、Labs 折进 `Advanced Setting
 | Open Links In | 链接打开方式 | Built-in Browser 或 External Browser |
 | Download Location | 下载位置 | 默认 `~/Downloads` |
 | Browsing History | 浏览历史 | 可清除 |
-| Browser Actuation Rules | 浏览器操作规则 | Execute URLs 与 Download files 各配 Allow、Ask、Deny |
+| Browser Actuation Rules | 浏览器操作规则 | 站点白名单已整合进统一 `Site Access` / `Approved Sites`，含 `Browser File Downloads`（清空列表不会放行全部域名） |
 | Browser Javascript Execution Policy | 浏览器 JavaScript 执行策略 | 仅 Chrome DevTools MCP 时显示，三档 |
 
 JavaScript 执行策略三档为 `Request Review`（逐次审阅）、`Always Proceed`（始终继续）、`Disabled`（已禁用）。
@@ -127,7 +127,16 @@ JavaScript 执行策略三档为 `Request Review`（逐次审阅）、`Always Pr
 
 选 `Always Proceed` 时计划卡片可能没有 `Proceed` 按钮，此时在消息框回复 `proceed`。
 
-## 八、快捷键与其他
+## 八、2.39.0 新增安全与配置项
+
+- **Computer Use 授权**：`Computer app access` 按应用放行，编辑、终端、密码与系统设置常驻拦截。
+- **敏感提权提示**：触及受保护操作时可触发一次性管理员 UAC 提权询问。
+- **Chrome Profile 复用**：在安全允许下选择本地 `Chrome profile` 复用登录态（企业与学校受管配置自动排除）。
+- **Network Secrets 网络密钥**：在全局设置登记代理密钥，环境变量内仅注入假占位符，真值仅对白名单域名由代理注入。
+- **远程 MCP 服务器**：支持通过 URL 直接添加远程 MCP 服务器，提供 `Copy OAuth redirect URI` 登记与过期重连。
+- **Banked Resets（结余重置额度）**：额度耗尽时可手动兑换 1 次重置（优先扣除最早过期额度，剩余 ≥20% 时不可兑）。
+
+## 九、快捷键与其他
 
 `Shortcuts`（快捷键）页是快捷键总表的唯一权威来源。`Feedback`（反馈）页是反馈表单入口。
 
@@ -137,7 +146,7 @@ JavaScript 执行策略三档为 `Request Review`（逐次审阅）、`Always Pr
 2. 本次用默认值继续。
 3. 用默认覆盖，原文件另存为带时间戳的 `.corrupted` 副本。
 
-## 九、常见定位问答
+## 十、常见定位问答
 
 问：想让代理少问几句，改哪一项。
 
@@ -151,7 +160,7 @@ JavaScript 执行策略三档为 `Request Review`（逐次审阅）、`Always Pr
 
 答：命令里含重定向、命令替换或花括号展开时前缀匹配失效，改用 `regex:` 规则或整行字面命中。
 
-## 十、中英对照
+## 十一、中英对照
 
 | 英文 | 中文 |
 | :--- | :--- |

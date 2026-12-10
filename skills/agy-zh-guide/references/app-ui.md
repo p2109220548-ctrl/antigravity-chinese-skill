@@ -1,4 +1,4 @@
-# 桌面端界面与交互（Antigravity 2.36.0）
+# 桌面端界面与交互（Antigravity 2.39.0）
 
 本文件回答"在哪、叫什么、点了会怎样"。设置与权限见 [settings.md](settings.md)，命令见 [slash-cli.md](slash-cli.md)。
 
@@ -15,7 +15,9 @@
 | Customizations | 定制 | 技能、规则、插件、MCP 的统一入口 |
 | Settings | 设置 | 全局与项目设置的入口 |
 
-`Projects` 右侧加号提供三个入口：新建本地项目、New Remote Project（新建远程项目）、SSH Host（SSH 主机）。
+`Projects` 与 `Workspaces` 在 2.39.0 并列呈现。
+
+`Projects` 右侧加号提供新建本地项目、New Remote Project 与 SSH Host；菜单也支持 `New Workspace...` 与 `Move to Workspace`。
 
 `Customizations` 内部有两个页签：`Marketplace`（插件市场）与 `Installed`（已安装）。已安装列表可逐项启用、禁用与卸载。
 
@@ -121,9 +123,9 @@ Knowledge Work 布局下，概览在产出前保持隐藏，去掉 Review、Term
 
 `Review Changes`（审阅更改）是差异面板的入口，面板内可切 `All Changes`、`Per Turn`、`Commit Tree` 三个视图。
 
-## 八、Browser Use
+## 八、Browser Use 与 Computer Use
 
-两种后端并存，按账号类型自动选。
+两种网页后端并存，按账号类型自动选；2.39.0 另新增 `Computer Use`（电脑操作），用于本机桌面应用操控。
 
 | 账号 | 后端 | 前提 |
 | :--- | :--- | :--- |
@@ -140,7 +142,11 @@ Knowledge Work 布局下，概览在产出前保持隐藏，去掉 Review、Term
 - 支付页与身份提供方页面禁止代理操作。
 - 浏览器子代理默认跑 Gemini Flash，额度耗尽时停下询问，不自动换模型。
 
-站点授权规则在 Settings 的 Browser 页配置，见 [settings.md](settings.md)。
+站点授权规则与 Computer Use 逐应用授权（`Computer app access`，终端、编辑器、密码管理器与系统设置始终拦截）在 Settings 配置，见 [settings.md](settings.md)。
+
+2.39.0 在会话区新增线程书签（`Bookmark thread`、`Copy thread link`）、`Quote in reply` 与 `Best of N` 多模型对战。
+
+检查点支持 `Checkpoint (Intent Only)` 仅意图回退，回滚会话时不改写工作区当前文件。
 
 ## 九、分屏与多会话
 

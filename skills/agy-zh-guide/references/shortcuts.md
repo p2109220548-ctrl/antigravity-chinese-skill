@@ -17,7 +17,7 @@ macOS 一列用 Cmd 与 Option。Windows 与 Linux 一列把 Cmd 换成 Ctrl、�
 
 命令面板有四个分类，空搜索框输入 `>` 可直接切到 Commands。
 
-2.36.0 把默认的"打开键盘快捷键"绑定改为 Option 加 Cmd 加斜杠，并移除了不可达的问号键。
+默认的"打开键盘快捷键"绑定为 Option 加 Cmd 加斜杠（Windows 与 Linux 为 Alt 加 Ctrl 加斜杠）。
 
 ## 二、会话与输入
 

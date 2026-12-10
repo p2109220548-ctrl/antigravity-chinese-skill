@@ -16,7 +16,7 @@ description: 当用户想让 Antigravity 界面显示中文、要把英文界面
 | L2 | CDP 运行时 DOM 覆盖 | 桌面端界面文案 | 中 | 可选 |
 | L3 | 改 `app.asar` | 菜单与弹窗 | 高 | 拒绝 |
 
-本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的架构，界面正文全在 214 MB 的 Go 二进制里。这一条决定了 L3 的性价比极低，也决定了 L2 是唯一覆盖主界面的可行手段。
+本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的架构，界面正文全在约 223 MB（2.39.0）的 Go 二进制里。这一条决定了 L3 的性价比极低，也决定了 L2 是唯一覆盖主界面的可行手段。
 
 ## 先判断用户要哪一层
 
@@ -34,7 +34,7 @@ description: 当用户想让 Antigravity 界面显示中文、要把英文界面
 包含三件事。
 
 1. `rules/AGENTS.md` 约束回复语言与术语口径。
-2. 两个中文技能覆盖界面速查与汉化分层本身。
+2. 三个中文技能覆盖界面、派发与汉化本身。
 3. `bin/glossary.zh.json` 提供统一译名。
 
 L0 不会让任何按钮变中文。若用户期待界面变化，要当面说清这一点。
@@ -53,18 +53,19 @@ L0 不会让任何按钮变中文。若用户期待界面变化，要当面说�
 
 ## L2 桌面端覆盖
 
-在插件根目录运行 `bin/zh_overlay.mjs`（若单独安装技能，请指定插件目录的 `bin/zh_overlay.mjs`），零 npm 依赖，只用 Node 自带 `fetch` 与 `WebSocket`。
+工具是插件自带的 `bin/zh_overlay.mjs`，零 npm 依赖，只用 Node 自带 `fetch` 与 `WebSocket`。
 
 它不改任何文件，不结束任何进程，只通过调试端口往页面里注入一个运行时。
 
-### 五个子命令
+### 六个子命令
 
 ```bash
-node bin/zh_overlay.mjs --dry-run
-node bin/zh_overlay.mjs --launch --port 9333
-node bin/zh_overlay.mjs --status --port 9333
-node bin/zh_overlay.mjs --attach --port 9333
-node bin/zh_overlay.mjs --restore --port 9333
+node ../../bin/zh_overlay.mjs --dry-run
+node ../../bin/zh_overlay.mjs --launch --watch --port 9333
+node ../../bin/zh_overlay.mjs --status --port 9333
+node ../../bin/zh_overlay.mjs --attach --port 9333
+node ../../bin/zh_overlay.mjs --watch --port 9333
+node ../../bin/zh_overlay.mjs --restore --port 9333
 ```
 
 | 子命令 | 作用 | 何时用 |
@@ -73,6 +74,7 @@ node bin/zh_overlay.mjs --restore --port 9333
 | `--launch` | 脱离控制台启动并自动附着 | 未运行 Antigravity 时一键启动汉化 |
 | `--status` | 查端口与所有可注入页面 | 不确定是否已带调试端口启动 |
 | `--attach` | 注入所有匹配页面与属性运行时 | 用户同意后执行 |
+| `--watch` | 常驻守护，窗口重载或新视图出现时自动补注 | 长会话防掉英文时配合 `--launch` 或单开 |
 | `--restore` | 还原英文文本与属性并停观察器 | 用户要取消或排错 |
 
 ### 前置条件
@@ -143,7 +145,7 @@ L2 只在三种情况执行。
 
 三条路径，任选其一。
 
-1. 跑 `--restore`，恢复原英文并停观察器。
+1. 跑 `--restore`，恢复原英文并停观察器（若在跑 `--watch`，先 Ctrl+C 停守护）。
 2. 关闭 Antigravity 窗口再打开，页面重载即失效。
 3. 关掉调试端口重启，运行时不再注入。
 

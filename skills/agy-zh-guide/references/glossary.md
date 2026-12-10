@@ -12,7 +12,7 @@
 | :--- | :--- | :--- |
 | 模型家族 | Gemini、Gemini Flash、Gemini Pro、Claude、GPT | 官方产品名，翻译后无法与界面搜索匹配 |
 | 编排角色 | Orchestrator、Planner 的模型名 | Orchestrator 是产品概念，硬译会与"编排器"混淆 |
-| 思考档位 | Low、Medium、High、Extra、Max | 与设置项字面绑定，翻译后无法对照 |
+| 思考档位 | Low、Medium、High、Extra、Extra High、Max | 与设置项及选择器字面绑定，翻译后无法对照 |
 | 产品与协议 | Antigravity、MCP、API、CLI、SDK、SSH、Git、GitHub、VS Code | 通用缩写与商标 |
 | 工作区概念 | Worktree | Git 术语，中文社区普遍不译 |
 
@@ -193,6 +193,10 @@ Planner 与 Executor 属于界面角色名，可以译成"规划器"与"执行�
 | Disconnected | 已断开连接 |
 | Reconnecting | 正在重连 |
 | Connection lost | 连接已丢失 |
+| Computer Use | 电脑操作 |
+| Banked Resets | 结余重置额度 |
+| Best of N | 多路择优（Best of N） |
+| Checkpoint | 检查点 |
 
 ## 十一、翻译四条约定
 

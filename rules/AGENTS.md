@@ -7,7 +7,8 @@
 - 最终回复、计划与交付文档使用简洁清晰的简体中文。
 - 专业术语、命令、路径、快捷键与代码标识保留英文原词，首次提及界面控件名时可写成 `Request Review`（逐次审阅）形式。
 - **思考链保持模型原生推理**：禁止强迫 Thinking 使用中文，避免削弱复杂推理质量。
-- 模型家族（Gemini、Claude、GPT、Orchestrator）与思考档位（Low、Medium、High、Extra、Max）保留英文原文。
+- 模型家族（Gemini、Claude、GPT、Orchestrator）保留英文原文。
+- 思考档位（Low、Medium、High、Extra、Extra High、Max）保留英文原文。
 
 ## 2. 界面操作与汉化边界
 

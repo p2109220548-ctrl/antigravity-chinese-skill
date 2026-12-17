@@ -1,14 +1,14 @@
 {
   "meta": {
-    "name": "antigravity-chinese-skill 中文界面词典",
+    "name": "agy-zh-ds 中文界面词典",
     "locale": "zh-CN",
-    "version": "2.2.0",
-    "target": "Antigravity Desktop 2.39.0",
+    "version": "2.3.0",
+    "target": "Antigravity Desktop 2.41.1",
     "maxTextLength": 240,
     "maxEntryLength": 500,
     "maxWords": 45,
-    "updated": "2026-12-11",
-    "note": "基于 Antigravity Desktop 2.39.0 实机前端 Bundle、Marketplace 目录与真机界面截屏增量校对，新增 Workspaces、Swarm、Computer Use、Extra High 思考档位与动态进度条模板支持。"
+    "updated": "2026-12-17",
+    "note": "基于 Antigravity Desktop 2.41.1 实机收集器（--harvest）增量校对，补齐面包屑、回到顶部、刚刚、取消快捷键提示与动态折叠/选项标签。"
   },
   "preserve": [
     "Gemini",
@@ -19978,6 +19978,36 @@
       "en": "Listed",
       "zh": "已列出",
       "cat": "status"
+    },
+    {
+      "en": "just now",
+      "zh": "刚刚",
+      "cat": "action"
+    },
+    {
+      "en": "Breadcrumb",
+      "zh": "面包屑导航",
+      "cat": "action"
+    },
+    {
+      "en": "Scroll to Top",
+      "zh": "回到顶部",
+      "cat": "action"
+    },
+    {
+      "en": "Cancel (Ctrl+D)",
+      "zh": "取消 (Ctrl+D)",
+      "cat": "action"
+    },
+    {
+      "en": "Collapse Plugins",
+      "zh": "收起插件",
+      "cat": "action"
+    },
+    {
+      "en": "Plugins Options",
+      "zh": "插件选项",
+      "cat": "action"
     }
   ]
 }

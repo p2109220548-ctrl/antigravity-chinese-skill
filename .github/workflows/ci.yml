@@ -1,0 +1,246 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / node ${{ matrix.node }} / py ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ["22"]
+        python: ["3.11"]
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 打印运行环境
+        shell: bash
+        run: |
+          node --version
+          python --version
+
+      - name: 语法检查覆盖引擎
+        shell: bash
+        run: node --check bin/zh_overlay.mjs
+
+      - name: 语法检查 MCP 服务器（存在才跑）
+        if: hashFiles('bin/workbench_mcp.mjs') != ''
+        shell: bash
+        run: node --check bin/workbench_mcp.mjs
+
+      - name: 语法检查 Python 脚本
+        shell: bash
+        run: python -m py_compile bin/validate_plugin.py bin/sync_plugin.py
+
+      - name: 离线自检（词典、隔离与采词用例）
+        shell: bash
+        run: node bin/zh_overlay.mjs --dry-run
+
+      - name: 插件 Schema 严格校验
+        shell: bash
+        run: python bin/validate_plugin.py . --strict --json
+
+      - name: workbench.html 内联脚本与外部引用（存在才跑）
+        if: hashFiles('bin/workbench.html') != ''
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const { readFileSync, writeFileSync, mkdtempSync } = require('node:fs');
+          const { tmpdir } = require('node:os');
+          const { join } = require('node:path');
+          const { spawnSync } = require('node:child_process');
+
+          const html = readFileSync('bin/workbench.html', 'utf8');
+          const blocks = [...html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map((m) => m[1])
+            .filter((code) => code.trim());
+
+          const dir = mkdtempSync(join(tmpdir(), 'wb-'));
+          let failed = 0;
+          blocks.forEach((code, i) => {
+            const file = join(dir, 'inline-' + i + '.cjs');
+            writeFileSync(file, code, 'utf8');
+            const res = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
+            if (res.status !== 0) {
+              failed += 1;
+              console.log('内联脚本 ' + i + ' 语法错误：' + (res.stderr || '').split('\n')[0]);
+            }
+          });
+          console.log('内联脚本 ' + blocks.length + ' 段，失败 ' + failed + ' 段');
+
+          const remote = [
+            /\b(?:src|href)\s*=\s*["'](?:https?:)?\/\//gi,
+            /\bfetch\s*\(\s*["'`](?:https?:)?\/\//gi,
+            /\bimport\s*\(\s*["'`](?:https?:)?\/\//gi
+          ];
+          const hits = [];
+          for (const pattern of remote) {
+            for (const m of html.matchAll(pattern)) {
+              hits.push(m[0].slice(0, 80));
+            }
+          }
+          if (hits.length) {
+            console.log('发现外部引用：\n' + hits.join('\n'));
+          } else {
+            console.log('未发现外部网络引用');
+          }
+          process.exit(failed === 0 && hits.length === 0 ? 0 : 1);
+          NODE
+
+      - name: MCP stdio 冒烟测试（存在才跑）
+        if: hashFiles('mcp_config.json') != ''
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+
+          path = "mcp_config.json"
+          if not os.path.isfile(path):
+              print("mcp_config.json 不存在，跳过")
+              sys.exit(0)
+
+          with open(path, encoding="utf-8-sig") as handle:
+              config = json.load(handle)
+          servers = config.get("mcpServers") or {}
+          if not servers:
+              print("mcpServers 为空，跳过")
+              sys.exit(0)
+
+          import tempfile
+          root = os.getcwd()
+          data_dir = os.path.join(tempfile.gettempdir(), "ci-plugin-data")
+          requests = "\n".join([
+              json.dumps({
+                  "jsonrpc": "2.0",
+                  "id": 1,
+                  "method": "initialize",
+                  "params": {
+                      "protocolVersion": "2024-11-05",
+                      "capabilities": {},
+                      "clientInfo": {"name": "ci", "version": "1.0"},
+                  },
+              }),
+              json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}),
+              json.dumps({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "zh_workbench", "arguments": {"locale": "en"}}}),
+              json.dumps({"jsonrpc": "2.0", "id": 4, "method": "resources/read", "params": {"uri": "ui://antigravity-chinese-skill/workbench.html"}}),
+          ]) + "\n"
+
+          failures = []
+          for name, spec in servers.items():
+              command = spec.get("command")
+              if not command:
+                  print("%s：非 stdio 服务器，跳过" % name)
+                  continue
+              command = command.replace("${PLUGIN_ROOT}", root).replace("${PLUGIN_DATA}", data_dir)
+              args = [str(a).replace("${PLUGIN_ROOT}", root).replace("${PLUGIN_DATA}", data_dir) for a in spec.get("args", [])]
+              env = dict(os.environ)
+              for key, value in (spec.get("env") or {}).items():
+                  env[str(key)] = str(value)
+              try:
+                  proc = subprocess.run(
+                      [command] + args,
+                      input=requests.encode("utf-8"),
+                      capture_output=True,
+                      timeout=25,
+                      env=env,
+                  )
+              except Exception as exc:
+                  failures.append("%s：启动失败 %s" % (name, exc))
+                  continue
+              out = proc.stdout.decode("utf-8", "replace")
+              lines = [json.loads(x) for x in out.splitlines() if x.strip()]
+              ids = {row.get("id"): row for row in lines if isinstance(row, dict)}
+              required_ok = all(
+                  k in ids and isinstance(ids[k].get("result"), dict) and "error" not in ids[k]
+                  for k in (1, 2, 3, 4)
+              )
+              tool_names = [
+                  t.get("name")
+                  for t in (ids.get(2, {}).get("result", {}).get("tools") or [])
+                  if isinstance(t, dict)
+              ]
+              tools_ok = all(t in tool_names for t in ("zh_workbench", "zh_workspace_health", "wb_refresh", "wb_action", "wb_context_audit"))
+              contents = ids.get(4, {}).get("result", {}).get("contents") or []
+              html_text = contents[0].get("text", "") if contents and isinstance(contents[0], dict) else ""
+              html_ok = bool(html_text) and ("__INITIAL_SNAPSHOT__" not in html_text)
+              if required_ok and tools_ok and html_ok:
+                  print("%s：OK（4/4 JSON-RPC 冒烟与工具列表全过）" % name)
+              else:
+                  err = proc.stderr.decode("utf-8", "replace").strip().splitlines()
+                  failures.append("%s：JSON-RPC 冒烟失败（tools_ok=%s, html_ok=%s）%s" % (name, tools_ok, html_ok, (err[0] if err else "")[:200]))
+
+          for item in failures:
+              print("FAIL " + item)
+          sys.exit(1 if failures else 0)
+          PY
+
+      - name: 个人路径与私有标记扫描
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import sys
+
+          patterns = [
+              ("hardcoded_non_c_drive_path", re.compile(r"\b[BDEFG-Z]:\\[^\s\"'`<>]+")),
+              ("hardcoded_win_user_path", re.compile(r"C:\\Users\\(?!(?:Public|Default|<[^>]+>|your|\.\.\.)[^\s\\/`\"'<>]*)[^\s\\/`\"'<>]+")),
+              ("hardcoded_mac_user_path", re.compile(r"/Users/(?!<|your|example)[A-Za-z0-9._-]+/")),
+              ("private_loopback_port", re.compile(r"127\.0\.0\.1:(?!9333\b)\d+")),
+              ("secret_token_prefix", re.compile(r"\b(?:sk-|ghp_|github_pat_|AIza)[A-Za-z0-9_\-]{12,}")),
+              ("personal_email", re.compile(r"[A-Za-z0-9._%+-]+@(?:gmail|qq|163)\.com")),
+          ]
+          skip_dirs = {".git", "node_modules", "__pycache__", "dist", "tests"}
+          skip_suffix = {".png", ".jpg", ".jpeg", ".webp", ".ico", ".zip", ".woff", ".woff2", ".pdf"}
+
+          hits = []
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in skip_dirs]
+              for name in files:
+                  if os.path.splitext(name)[1].lower() in skip_suffix:
+                      continue
+                  path = os.path.join(root, name)
+                  try:
+                      with open(path, "rb") as handle:
+                          text = handle.read().decode("utf-8", "ignore")
+                  except OSError:
+                      continue
+                  for label, pat in patterns:
+                      if pat.search(text):
+                          hits.append("%s 命中 %s" % (path.replace(os.sep, "/"), label))
+
+          if hits:
+              print("发现个人路径或私有标记：")
+              print("\n".join(hits))
+              sys.exit(1)
+
+          print("未发现个人路径与私有标记")
+          PY

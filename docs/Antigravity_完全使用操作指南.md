@@ -1020,11 +1020,11 @@ worker 默认与主会话同模型，也可指定其他模型。并发改同一�
 | 单会话内规划加执行 | `Orchestrator` | 不拆会话，交接自动 |
 | 里程碑制长项目 | `/teamwork` | 多角色逐段把关 |
 
-### 8.5 反重力中文助手插件（antigravity-chinese-skill）
+### 8.5 反重力中文工作台插件（antigravity-chinese-skill）
 
-插件代号 `antigravity-chinese-skill`，展示名为“反重力中文助手”。安装到 `~/.gemini/config/plugins/antigravity-chinese-skill` 后即可在 Customizations 页面启停。
+插件代号 `antigravity-chinese-skill`，展示名为“反重力中文工作台 · ZH Workbench”。安装到 `~/.gemini/config/plugins/antigravity-chinese-skill` 后即可在 Customizations 页面启停。
 
-插件包含常驻中文规则、`agy-zh-guide` 与 `agy-localize` 两套中文技能，以及零依赖 L2 桌面端覆盖引擎 `bin/zh_overlay.mjs`（含 3,415 条词典与动态配额解析）。
+插件内置常驻中文规则、`agy-zh-guide` 与 `agy-localize` 两套中文技能、零依赖 Node.js MCP 看板 `bin/workbench_mcp.mjs`、L2 覆盖引擎 `bin/zh_overlay.mjs`（含 3,983 条词典与 `--harvest` 采词）以及只读评审代理 `agents/report-auditor.md`。
 
 语言规则只要求最终回复、计划与交付文档用简体中文，思考链保持模型原生推理。
 

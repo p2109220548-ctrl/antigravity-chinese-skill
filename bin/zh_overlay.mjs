@@ -11,9 +11,15 @@
  *   --status            检测调试端口是否打开，列出所有可注入页面目标与状态
  *   --attach            连接所有匹配页面并注入汉化运行时
  *   --restore           向所有已注入页面发送还原指令，恢复英文 DOM 与属性并停止观察器
- *   --dry-run           校验词典与隔离逻辑，不出网、不连浏览器
+ *   --harvest           只读采集页面中尚未翻译的英文界面标签（不改 DOM，可选 --out 导出 JSON）
+ *   --dry-run           校验词典、隔离逻辑与 --harvest 候选过滤，不出网、不连浏览器
+ *
+ * 可选参数：
+ *   --port N            调试端口，默认 9333
+ *   --out <file>        配合 --harvest 导出 JSON（不传则只在终端预览）
  *
  * 安全边界：本工具永不结束、永不重启、永不修改 Antigravity 进程或安装目录。
+ *           --harvest 仅读取文本与界面属性，绝不写 DOM、不残留全局变量。
  */
 
 import { readFileSync, existsSync, writeFileSync, unlinkSync } from 'node:fs';
@@ -25,7 +31,7 @@ import { spawn, execFileSync } from 'node:child_process';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GLOSSARY_PATH = join(HERE, 'glossary.zh.json');
 const DEFAULT_PORT = 9333;
-const RUNTIME_VERSION = '2.2.0';
+const RUNTIME_VERSION = '2.3.0';
 const CDP_TIMEOUT_MS = 12000;
 const DEFAULT_WATCH_INTERVAL_MS = 2000;
 
@@ -261,9 +267,10 @@ function classify(text, opts) {
                 if (replyMatch) {
                   zh = replyMatch[1] + ' 条回复';
                 } else {
-                  const agoMatch = /^(\d+)([smhd])\s+ago$/i.exec(trimmed);
+                  const agoMatch = /^(\d+)([smhdw])\s+ago$|^(\d+)([hdw])$/i.exec(trimmed);
                   if (agoMatch) {
-                    const uAgo = { s: '秒', m: '分钟', h: '小时', d: '天' }[agoMatch[2].toLowerCase()];
+                    if (agoMatch[3]) { agoMatch[1] = agoMatch[3]; agoMatch[2] = agoMatch[4]; }
+ const uAgo = { s: '秒', m: '分钟', h: '小时', d: '天', w: '周' }[agoMatch[2].toLowerCase()];
                     zh = agoMatch[1] + ' ' + uAgo + '前';
                   } else {
                     const taskMatch = /^(\d+)\s+tasks?$/i.exec(trimmed);
@@ -310,6 +317,14 @@ function classify(text, opts) {
                                       if (presetAriaMatch) {
                                         const presetZh = Object.prototype.hasOwnProperty.call(dict, presetAriaMatch[1]) ? dict[presetAriaMatch[1]] : presetAriaMatch[1];
                                         zh = '代理权限预设：' + presetZh + '，代理运行期间不可更改权限';
+                                       } else {
+                                         const colMatch = /^(Collapse|Expand)\s+(.+)$/.exec(trimmed);
+                                         const optMatch = /^(.+?)\s+Options$/.exec(trimmed);
+                                         if (colMatch && Object.prototype.hasOwnProperty.call(dict, colMatch[2])) {
+                                           zh = (colMatch[1] === 'Collapse' ? '收起' : '展开') + dict[colMatch[2]];
+                                         } else if (optMatch && Object.prototype.hasOwnProperty.call(dict, optMatch[1])) {
+                                           zh = dict[optMatch[1]] + '选项';
+                                         }
                                       }
                                     }
                                   }
@@ -337,6 +352,60 @@ function classify(text, opts) {
     return { action: 'skip', reason: 'noop' };
   }
   return { action: 'translate', reason: 'hit', zh };
+}
+
+/**
+ * 判断一段文本能否作为 --harvest 的未译英文候选（Node 自检与页面探针共用同一份实现）。
+ * 参数全部显式传入，函数体内不引用任何外部变量，便于 toString 后注入页面。
+ * 只做判定、不触碰 DOM：返回 harvest 为 true 时由调用方自行汇总。
+ *
+ * @param {string} text 文本节点或界面属性内容
+ * @param {{blocked?:boolean, tag?:string, dict?:Object, lowerDict?:Object, preserve?:Set<string>, preserveLower?:Set<string>, maxLen?:number, maxEntryLen?:number, maxWords?:number}} opts
+ * @returns {{harvest:boolean, reason:string}}
+ */
+function harvestCandidateCheck(text, opts) {
+  const o = opts || {};
+  const raw = typeof text === 'string' ? text : '';
+  const trimmed = raw.replace(/\s+/g, ' ').trim();
+
+  if (!trimmed) return { harvest: false, reason: 'blank' };
+  if (o.blocked) return { harvest: false, reason: 'blocked-context' };
+  if (trimmed.length < 2) return { harvest: false, reason: 'too-short' };
+  const maxEntryLen = o.maxEntryLen || 500;
+  if (trimmed.length > maxEntryLen) return { harvest: false, reason: 'too-long' };
+  if (/^\d{9,}$/.test(trimmed)) return { harvest: false, reason: 'timestamp' };
+  if (/^\d{4}-\d{1,2}-\d{1,2}([ T]\d{1,2}:\d{2})?/.test(trimmed)) return { harvest: false, reason: 'timestamp' };
+  if (/^\d{1,2}:\d{2}(?::\d{2})?$/.test(trimmed)) return { harvest: false, reason: 'timestamp' };
+  if (!/[A-Za-z]/.test(trimmed)) return { harvest: false, reason: 'no-ascii-letter' };
+  if (/[\u3400-\u4dbf\u4e00-\u9fff]/.test(trimmed)) return { harvest: false, reason: 'has-cjk' };
+
+  if (/:\/\//.test(trimmed) || /^(?:mailto|data|file|blob):/i.test(trimmed)) return { harvest: false, reason: 'url' };
+  if (/^[A-Za-z]:[\\/]/.test(trimmed)) return { harvest: false, reason: 'path' };
+  if (/[/\\][\w.-]+\.(js|ts|tsx|jsx|mjs|cjs|py|go|rs|java|json|md|css|scss|html|yml|yaml|toml|sh|ps1|lock|txt|log)\b/.test(trimmed)) return { harvest: false, reason: 'path' };
+  if (/^[\w.-]+\.(js|ts|tsx|jsx|mjs|cjs|py|go|rs|java|json|md|css|scss|html|yml|yaml|toml|sh|ps1|lock|txt|log)$/i.test(trimmed)) return { harvest: false, reason: 'path' };
+  if (/[\\{}]|=>/.test(trimmed)) return { harvest: false, reason: 'code-expression' };
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(trimmed)) return { harvest: false, reason: 'hash' };
+  if (/^(?=[0-9a-f]*[0-9])[0-9a-f]{12,}$/i.test(trimmed)) return { harvest: false, reason: 'hash' };
+  if (/^[A-Za-z0-9+/=_-]{32,}$/.test(trimmed)) return { harvest: false, reason: 'hash' };
+
+  if (o.preserve && o.preserve.has(trimmed)) return { harvest: false, reason: 'preserved' };
+  if (o.preserveLower && o.preserveLower.has(trimmed.toLowerCase())) return { harvest: false, reason: 'preserved' };
+
+  const verdict = classify(trimmed, {
+    tag: o.tag || 'span',
+    blocked: false,
+    isNewActionButton: false,
+    dict: o.dict || {},
+    lowerDict: o.lowerDict || null,
+    preserve: o.preserve || null,
+    preserveLower: o.preserveLower || null,
+    maxLen: o.maxLen || 240,
+    maxEntryLen: maxEntryLen,
+    maxWords: o.maxWords || 45
+  });
+  if (verdict.action === 'translate') return { harvest: false, reason: 'already-covered' };
+  if (verdict.reason === 'too-long' || verdict.reason === 'sentence') return { harvest: false, reason: verdict.reason };
+  return { harvest: true, reason: 'candidate' };
 }
 
 /* ------------------------------------------------------------------ */
@@ -698,6 +767,110 @@ function runIsolationCases(model) {
   return { rows, failed, total: rows.length };
 }
 
+/* ------------------------------------------------------------------ */
+/* --harvest 候选过滤自检（Node 侧离线验证隔离与过滤分支）             */
+/* ------------------------------------------------------------------ */
+
+/** --harvest 必须保持 0 捕获的隔离面，与 BLOCK_SELECTORS / ATTR_BLOCK_SELECTORS 对齐。 */
+const HARVEST_BLOCK_ZONES = [
+  '.monaco-editor',
+  '[data-markdown-root]',
+  '[data-testid*="thinking"]',
+  '[data-testid*="conversation-title"]',
+  'input',
+  'textarea',
+  'pre',
+  'code'
+];
+
+function buildHarvestCases(model) {
+  const base = {
+    tag: 'span',
+    blocked: false,
+    dict: model.dict,
+    lowerDict: model.lowerDict,
+    preserve: model.preserveSet,
+    preserveLower: model.preserveLowerSet,
+    maxLen: model.maxLen,
+    maxEntryLen: model.maxEntryLen,
+    maxWords: model.maxWords
+  };
+  const blockedOpts = (tag) => Object.assign({}, base, { tag: tag, blocked: true });
+  const cases = [];
+
+  const zoneSamples = [
+    ['.monaco-editor', 'div', 'Open Settings'],
+    ['[data-markdown-root]', 'div', 'Export Transcript'],
+    ['[data-testid*="thinking"]', 'div', 'Deep Reasoning Mode'],
+    ['[data-testid*="conversation-title"]', 'span', 'Quarterly Report Chat'],
+    ['input', 'input', 'Search files'],
+    ['textarea', 'textarea', 'Describe your task'],
+    ['pre', 'pre', 'const total = items.length'],
+    ['code', 'code', 'npm run build']
+  ];
+  for (const item of zoneSamples) {
+    cases.push({
+      name: '隔离区 ' + item[0] + ' 文本 0 捕获',
+      zone: item[0],
+      input: { text: item[2], opts: blockedOpts(item[1]) },
+      expect: { harvest: false, reason: 'blocked-context' }
+    });
+  }
+
+  cases.push(
+    { name: '非隔离未译按钮正常捕获', input: { text: 'Quantum Foam Layer', opts: Object.assign({}, base, { tag: 'button' }) }, expect: { harvest: true, reason: 'candidate' } },
+    { name: '非隔离未译属性候选捕获', input: { text: 'Reveal inspector panel', opts: Object.assign({}, base, { tag: 'button' }) }, expect: { harvest: true, reason: 'candidate' } },
+    { name: '保留词不误采（品牌）', input: { text: 'Gemini Flash', opts: base }, expect: { harvest: false, reason: 'preserved' } },
+    { name: '保留词不误采（档位）', input: { text: 'Low', opts: base }, expect: { harvest: false, reason: 'preserved' } },
+    { name: '已译词不误采', input: { text: 'New Conversation', opts: base }, expect: { harvest: false, reason: 'already-covered' } },
+    { name: '已译动态模板不误采', input: { text: 'Worked for 1m 20s · 3 updates', opts: base }, expect: { harvest: false, reason: 'already-covered' } },
+    { name: '中文文本跳过', input: { text: '设置', opts: base }, expect: { harvest: false, reason: 'no-ascii-letter' } },
+    { name: 'URL 跳过', input: { text: 'https://antigravity.google/docs', opts: base }, expect: { harvest: false, reason: 'url' } },
+    { name: 'Windows 路径跳过', input: { text: 'C:\\Users\\me\\app.js', opts: base }, expect: { harvest: false, reason: 'path' } },
+    { name: '十六进制哈希跳过', input: { text: '9f2c1ab34d5e6f70', opts: base }, expect: { harvest: false, reason: 'hash' } },
+    { name: '时间戳跳过', input: { text: '2026-12-12 19:44', opts: base }, expect: { harvest: false, reason: 'timestamp' } },
+    { name: '代码表达式跳过', input: { text: 'total = items.map(x => x.id)', opts: base }, expect: { harvest: false, reason: 'code-expression' } },
+    { name: '单字符过短跳过', input: { text: 'x', opts: base }, expect: { harvest: false, reason: 'too-short' } }
+  );
+  return cases;
+}
+
+function runHarvestCases(model) {
+  const cases = buildHarvestCases(model);
+  const rows = [];
+  const blockedCapture = [];
+  let failed = 0;
+
+  for (const item of cases) {
+    const got = harvestCandidateCheck(item.input.text, item.input.opts);
+    const okHarvest = got.harvest === item.expect.harvest;
+    const okReason = item.expect.reason ? got.reason === item.expect.reason : true;
+    const ok = okHarvest && okReason;
+    if (!ok) {
+      failed += 1;
+    }
+    if (item.zone && got.harvest) {
+      blockedCapture.push(item.zone);
+    }
+    rows.push({ name: item.name, ok, got: String(got.harvest) + '/' + got.reason });
+  }
+  return { rows, failed, total: rows.length, blockedCapture };
+}
+
+function checkHarvestZoneCoverage() {
+  const textJoined = BLOCK_SELECTORS.join(',');
+  const attrJoined = ATTR_BLOCK_SELECTORS.join(',');
+  const missingText = HARVEST_BLOCK_ZONES.filter((sel) => textJoined.indexOf(sel) === -1);
+  const attrZones = HARVEST_BLOCK_ZONES.filter((sel) => sel !== 'input' && sel !== 'textarea');
+  const missingAttr = attrZones.filter((sel) => attrJoined.indexOf(sel) === -1);
+  return {
+    ok: missingText.length === 0 && missingAttr.length === 0,
+    missingText,
+    missingAttr,
+    attrCount: attrZones.length
+  };
+}
+
 function checkBlockSelectorCoverage() {
   const required = [
     'input',
@@ -1013,6 +1186,118 @@ function runtimeSource(model) {
   );
 }
 
+/**
+ * 构造 --harvest 只读页面探针源码。
+ * 探针只读文本节点与 placeholder/title/aria-label，命中隔离区直接跳过；
+ * 全程不写 DOM、不读写 window.__agyZhDs，除局部变量外不残留任何全局状态。
+ */
+function harvestSource(model) {
+  const payload = {
+    dict: model.dict,
+    lowerDict: model.lowerDict,
+    preserve: model.preserve,
+    preserveLower: Array.from(model.preserveLowerSet),
+    maxLen: model.maxLen,
+    maxEntryLen: model.maxEntryLen,
+    maxWords: model.maxWords,
+    block: BLOCK_SELECTORS,
+    attrBlock: ATTR_BLOCK_SELECTORS
+  };
+
+  return (
+    '(function () {\n' +
+    '  "use strict";\n' +
+    '  var DICT = ' + JSON.stringify(payload.dict) + ';\n' +
+    '  var LOWER_DICT = ' + JSON.stringify(payload.lowerDict) + ';\n' +
+    '  var PRESERVE = new Set(' + JSON.stringify(payload.preserve) + ');\n' +
+    '  var PRESERVE_LOWER = new Set(' + JSON.stringify(payload.preserveLower) + ');\n' +
+    '  var MAXLEN = ' + JSON.stringify(payload.maxLen) + ';\n' +
+    '  var MAXENTRYLEN = ' + JSON.stringify(payload.maxEntryLen) + ';\n' +
+    '  var MAXWORDS = ' + JSON.stringify(payload.maxWords) + ';\n' +
+    '  var BLOCK = ' + JSON.stringify(payload.block) + ';\n' +
+    '  var ATTR_BLOCK = ' + JSON.stringify(payload.attrBlock) + ';\n' +
+    '  var classify = ' + classify.toString() + ';\n' +
+    '  var harvestCandidateCheck = ' + harvestCandidateCheck.toString() + ';\n' +
+    '  var BLOCK_SELECTOR = BLOCK.join(",");\n' +
+    '  var ATTR_BLOCK_SELECTOR = ATTR_BLOCK.join(",");\n' +
+    '  var ATTRS = ["placeholder", "title", "aria-label"];\n' +
+    '  var SKIP_TAGS = { script: 1, style: 1, noscript: 1, title: 1 };\n' +
+    '  var hits = new Map();\n' +
+    '  var scanned = { text: 0, attr: 0, blocked: 0 };\n' +
+    '\n' +
+    '  function addCandidate(raw, kind, tag, blocked) {\n' +
+    '    var v = harvestCandidateCheck(raw, {\n' +
+    '      blocked: blocked,\n' +
+    '      tag: tag,\n' +
+    '      dict: DICT,\n' +
+    '      lowerDict: LOWER_DICT,\n' +
+    '      preserve: PRESERVE,\n' +
+    '      preserveLower: PRESERVE_LOWER,\n' +
+    '      maxLen: MAXLEN,\n' +
+    '      maxEntryLen: MAXENTRYLEN,\n' +
+    '      maxWords: MAXWORDS\n' +
+    '    });\n' +
+    '    if (!v.harvest) return;\n' +
+    '    var text = String(raw).replace(/\\s+/g, " ").trim();\n' +
+    '    var key = kind + "\\u0000" + text;\n' +
+    '    var rec = hits.get(key);\n' +
+    '    if (!rec) {\n' +
+    '      rec = { text: text, kind: kind, count: 0, tags: [] };\n' +
+    '      hits.set(key, rec);\n' +
+    '    }\n' +
+    '    rec.count += 1;\n' +
+    '    if (tag && rec.tags.indexOf(tag) === -1) rec.tags.push(tag);\n' +
+    '  }\n' +
+    '\n' +
+    '  var body = document.body;\n' +
+    '  if (!body) return { ok: false, reason: "no-body", injected: false, scanned: scanned, candidates: [] };\n' +
+    '  var injected = !!(window.__agyZhDs && window.__agyZhDs.installed);\n' +
+    '\n' +
+    '  var textWalker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT, null);\n' +
+    '  var node = textWalker.nextNode();\n' +
+    '  while (node) {\n' +
+    '    var parent = node.parentNode;\n' +
+    '    if (parent && parent.nodeType === 1) {\n' +
+    '      var tag = parent.nodeName ? parent.nodeName.toLowerCase() : "";\n' +
+    '      if (!SKIP_TAGS[tag]) {\n' +
+    '        scanned.text += 1;\n' +
+    '        var blocked = true;\n' +
+    '        try { blocked = parent.closest(BLOCK_SELECTOR) !== null; } catch (e) { blocked = true; }\n' +
+    '        if (blocked) scanned.blocked += 1;\n' +
+    '        addCandidate(node.nodeValue, "text", tag, blocked);\n' +
+    '      }\n' +
+    '    }\n' +
+    '    node = textWalker.nextNode();\n' +
+    '  }\n' +
+    '\n' +
+    '  var elWalker = document.createTreeWalker(body, NodeFilter.SHOW_ELEMENT, null);\n' +
+    '  var el = elWalker.nextNode();\n' +
+    '  while (el) {\n' +
+    '    var etag = el.nodeName ? el.nodeName.toLowerCase() : "";\n' +
+    '    if (!SKIP_TAGS[etag]) {\n' +
+    '      var attrBlocked = true;\n' +
+    '      try { attrBlocked = el.closest(ATTR_BLOCK_SELECTOR) !== null; } catch (e) { attrBlocked = true; }\n' +
+    '      for (var i = 0; i < ATTRS.length; i += 1) {\n' +
+    '        if (!el.hasAttribute(ATTRS[i])) continue;\n' +
+    '        scanned.attr += 1;\n' +
+    '        if (attrBlocked) { scanned.blocked += 1; continue; }\n' +
+    '        addCandidate(el.getAttribute(ATTRS[i]), "attr:" + ATTRS[i], etag, false);\n' +
+    '      }\n' +
+    '    }\n' +
+    '    el = elWalker.nextNode();\n' +
+    '  }\n' +
+    '\n' +
+    '  var candidates = [];\n' +
+    '  hits.forEach(function (rec) { candidates.push(rec); });\n' +
+    '  candidates.sort(function (a, b) {\n' +
+    '    if (b.count !== a.count) return b.count - a.count;\n' +
+    '    return a.text < b.text ? -1 : a.text > b.text ? 1 : 0;\n' +
+    '  });\n' +
+    '  return { ok: true, injected: injected, scanned: scanned, candidates: candidates };\n' +
+    '})()'
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* CDP 客户端                                                         */
 /* ------------------------------------------------------------------ */
@@ -1035,7 +1320,7 @@ function pickTargets(targets) {
     if (!url || /^devtools:|^chrome-extension:|^about:blank$/i.test(url)) return false;
     return true;
   });
-  const hub = pages.filter((t) => /^https:\/\/127\.0\.0\.1/.test(String(t.url || '')));
+  const hub = pages.filter((t) => /^https?:\/\/(?:127\.0\.0\.1|localhost)/.test(String(t.url || '')));
   const local = pages.filter((t) => /127\.0\.0\.1|localhost|^plugin:/.test(String(t.url || '')) && !hub.includes(t));
   const rest = pages.filter((t) => !hub.includes(t) && !local.includes(t));
   return [...hub, ...local, ...rest];
@@ -1409,6 +1694,127 @@ async function cmdRestore(port) {
   return 0;
 }
 
+async function cmdHarvest(port, model, outPath) {
+  let targets;
+  try {
+    targets = await listTargets(port);
+  } catch (err) {
+    console.log('端口 ' + port + '：未开放（' + err.message + '）');
+    printPortHelp(port);
+    return 1;
+  }
+
+  const matched = pickTargets(targets);
+  if (matched.length === 0) {
+    console.log('端口 ' + port + ' 已开放，但没有可采集的页面目标。');
+    return 1;
+  }
+
+  const source = harvestSource(model);
+  const merged = new Map();
+  const pages = [];
+  let scannedPages = 0;
+  let totalScanned = 0;
+  let totalBlocked = 0;
+
+  for (const target of matched) {
+    const label = truncate(target.title || target.url || '(页面)', 60);
+    const pageUrl = truncate(target.url || '', 200);
+    let client;
+    try {
+      client = await connectCdp(target.webSocketDebuggerUrl);
+      const result = await evaluate(client, source);
+      client.close();
+
+      if (!result || !result.ok) {
+        const reason = (result && result.reason) || '探针无返回';
+        pages.push({ title: label, url: pageUrl, injected: false, candidates: 0, error: reason });
+        console.log('目标 [' + (target.type || 'page') + '] ' + label + '：采集跳过（' + reason + '）');
+        continue;
+      }
+
+      scannedPages += 1;
+      const sc = result.scanned || {};
+      totalScanned += (sc.text || 0) + (sc.attr || 0);
+      totalBlocked += sc.blocked || 0;
+
+      let pageCount = 0;
+      for (const cand of result.candidates || []) {
+        pageCount += 1;
+        const key = cand.kind + '\u0000' + cand.text;
+        const rec = merged.get(key);
+        if (rec) {
+          rec.count += cand.count || 1;
+          for (const t of cand.tags || []) {
+            if (rec.tags.indexOf(t) === -1) rec.tags.push(t);
+          }
+        } else {
+          merged.set(key, {
+            text: cand.text,
+            kind: cand.kind,
+            count: cand.count || 1,
+            tags: (cand.tags || []).slice()
+          });
+        }
+      }
+      pages.push({ title: label, url: pageUrl, injected: !!result.injected, candidates: pageCount });
+      console.log(
+        '目标 [' + (target.type || 'page') + '] ' + label + '：候选 ' + pageCount + ' 条' +
+        (result.injected ? '（页面已注入汉化，中文文本已跳过）' : '')
+      );
+    } catch (err) {
+      if (client) client.close();
+      pages.push({ title: label, url: pageUrl, injected: false, candidates: 0, error: err.message });
+      console.log('目标 [' + (target.type || 'page') + '] ' + label + '：探测失败（' + err.message + '）');
+    }
+  }
+
+  const candidates = Array.from(merged.values()).sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    return a.text < b.text ? -1 : a.text > b.text ? 1 : 0;
+  });
+
+  console.log('');
+  console.log('=== 采集汇总 ===');
+  console.log('扫描页面：' + scannedPages + '/' + matched.length + '，扫描文本与属性 ' + totalScanned + ' 处，隔离跳过 ' + totalBlocked + ' 处');
+  console.log('未译候选：' + candidates.length + ' 条（跨页去重）');
+
+  if (candidates.length > 0) {
+    const top = candidates.slice(0, 30);
+    console.log('Top ' + top.length + '：');
+    for (let i = 0; i < top.length; i += 1) {
+      const c = top[i];
+      const tags = c.tags.length > 0 ? ' (' + c.tags.join(',') + ')' : '';
+      console.log('  ' + (i + 1) + '. [' + c.kind + '] ' + truncate(c.text, 70) + ' ×' + c.count + tags);
+    }
+  } else {
+    console.log('没有发现未译英文界面标签。');
+  }
+
+  if (outPath) {
+    const doc = {
+      generatedAt: new Date().toISOString(),
+      port: port,
+      runtimeVersion: RUNTIME_VERSION,
+      pages: pages,
+      candidates: candidates
+    };
+    try {
+      writeFileSync(outPath, JSON.stringify(doc, null, 2) + '\n', 'utf8');
+      console.log('');
+      console.log('已写出：' + outPath);
+    } catch (err) {
+      console.log('写入失败：' + err.message);
+      return 1;
+    }
+  } else {
+    console.log('');
+    console.log('只读模式：未写任何文件。加 --out <文件> 可导出 JSON。');
+  }
+
+  return scannedPages > 0 ? 0 : 1;
+}
+
 async function cmdLaunch(port, model) {
   try {
     const existing = await listTargets(port);
@@ -1448,7 +1854,7 @@ async function cmdLaunch(port, model) {
     await sleep(500);
     try {
       const targets = await listTargets(port);
-      if (pickTargets(targets).some((t) => /^https:\/\/127\.0\.0\.1/.test(String(t.url || '')))) {
+      if (pickTargets(targets).some((t) => /^https?:\/\/(?:127\.0\.0\.1|localhost)/.test(String(t.url || '')))) {
         ready = true;
         break;
       }
@@ -1702,12 +2108,48 @@ function cmdDryRun() {
   }
 
   console.log('');
+  console.log('=== --harvest 候选过滤自检 ===');
+  const harvest = runHarvestCases(model);
+  for (const row of harvest.rows) {
+    console.log('  ' + (row.ok ? 'PASS' : 'FAIL') + '  ' + row.name + '  [' + row.got + ']');
+  }
+  console.log('用例：' + (harvest.total - harvest.failed) + '/' + harvest.total + ' 通过；隔离区捕获 ' + harvest.blockedCapture.length + ' 条');
+
+  const hz = checkHarvestZoneCoverage();
+  if (hz.ok) {
+    console.log('隔离面覆盖：文本 8 面 / 属性 ' + hz.attrCount + ' 面全部命中');
+  } else {
+    console.log('隔离面缺口：文本 [' + hz.missingText.join(', ') + ']，属性 [' + hz.missingAttr.join(', ') + ']');
+  }
+
+  const hsource = harvestSource(model);
+  let hParseOk = true;
+  try {
+    // eslint-disable-next-line no-new-func
+    new Function(hsource);
+  } catch (err) {
+    hParseOk = false;
+    console.log('harvest 源码语法错误：' + err.message);
+  }
+  const readOnlyTokens = ['setAttribute(', '.nodeValue =', 'appendChild(', 'removeChild(', 'insertBefore(', 'window.__agyZhDs ='];
+  const writeHits = readOnlyTokens.filter((t) => hsource.indexOf(t) !== -1);
+  console.log(
+    'harvest 源码：' + (hParseOk ? '语法合法' : '语法错误') + '，' + Math.round(hsource.length / 1024) + ' KB；' +
+    (writeHits.length === 0 ? '无 DOM 写入调用，不残留全局变量' : '含写入调用 ' + writeHits.join(', '))
+  );
+
+  console.log('');
   const pass =
     report.errors.length === 0 &&
     iso.failed === 0 &&
     cover.ok &&
     parseOk &&
-    missingTokens.length === 0;
+    missingTokens.length === 0 &&
+    harvest.failed === 0 &&
+    harvest.blockedCapture.length === 0 &&
+    hz.ok &&
+    hParseOk &&
+    writeHits.length === 0;
   console.log(pass ? '结论：通过，可进入 --attach / --launch 实机注入。' : '结论：未通过，先修复上面标记的项。');
   return pass ? 0 : 1;
 }
@@ -1717,21 +2159,24 @@ function cmdDryRun() {
 /* ------------------------------------------------------------------ */
 
 function printHelp() {
-  console.log('用法：node zh_overlay.mjs <子命令> [--port 9333]');
+  console.log('用法：node zh_overlay.mjs <子命令> [--port 9333] [--out 文件]');
   console.log('');
   console.log('  --launch       脱离控制台启动 Antigravity 并等待就绪后自动注入（不杀已有进程）');
   console.log('  --status       检测调试端口是否打开，列出所有可注入页面与状态');
   console.log('  --attach       连接所有匹配页面并注入中文覆盖运行时');
   console.log('  --watch        常驻监听并在窗口重载或新视图打开时自动补注（可配合 --launch / --attach）');
   console.log('  --restore      还原所有页面英文 DOM 与属性并停止观察器');
-  console.log('  --dry-run      校验词典与隔离逻辑，不连浏览器');
+  console.log('  --harvest      只读采集页面中尚未翻译的英文界面标签（不改 DOM，可加 --out 导出）');
+  console.log('  --dry-run      校验词典、隔离逻辑与 --harvest 候选过滤，不连浏览器');
   console.log('');
   console.log('  --port N       调试端口，默认 ' + DEFAULT_PORT);
+  console.log('  --out PATH     --harvest 导出 JSON 的路径（不传则仅在终端预览 Top 30）');
   console.log('  --interval N   --watch 轮询毫秒数（500-30000，默认 ' + DEFAULT_WATCH_INTERVAL_MS + '）');
   console.log('  --max-cycles N --watch 最多巡检轮次（0 表示持续运行，便于自测）');
   console.log('  --help         显示本说明');
   console.log('');
   console.log('示例：node zh_overlay.mjs --launch --watch --port 9333');
+  console.log('示例：node zh_overlay.mjs --harvest --port 9333 --out harvest.json');
   console.log('安全声明：本脚本不会结束或重启 Antigravity，也不会改动安装目录。');
 }
 
@@ -1743,10 +2188,11 @@ async function main() {
   let intervalMs = DEFAULT_WATCH_INTERVAL_MS;
   let maxCycles = 0;
   let dryRun = false;
+  let outPath = '';
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--status' || arg === '--attach' || arg === '--restore' || arg === '--launch') {
+    if (arg === '--status' || arg === '--attach' || arg === '--restore' || arg === '--launch' || arg === '--harvest') {
       mode = arg.slice(2);
     } else if (arg === '--watch') {
       watch = true;
@@ -1755,6 +2201,19 @@ async function main() {
     } else if (arg === '--help' || arg === '-h') {
       printHelp();
       return 0;
+    } else if (arg === '--out') {
+      if (i + 1 >= argv.length) {
+        console.log('--out 缺少文件路径');
+        return 2;
+      }
+      outPath = argv[i + 1];
+      i += 1;
+    } else if (arg.indexOf('--out=') === 0) {
+      outPath = arg.slice(6);
+      if (!outPath) {
+        console.log('--out 缺少文件路径');
+        return 2;
+      }
     } else if (arg === '--port') {
       port = Number(argv[i + 1]);
       i += 1;
@@ -1810,6 +2269,9 @@ async function main() {
   } catch (err) {
     console.log('词典加载失败：' + err.message);
     return 1;
+  }
+  if (mode === 'harvest') {
+    return cmdHarvest(port, model, outPath);
   }
   const report = validateGlossary(model);
   if (!report.ok) {

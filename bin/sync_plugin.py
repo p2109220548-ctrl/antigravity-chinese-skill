@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""将 antigravity-chinese-skill 安装或同步到本机 Antigravity 全局插件目录并校验 SHA-256。"""
+"""将 antigravity-chinese-skill 安装或同步到本机 Antigravity 全局插件目录并校验 SHA-256。
+
+源目录只读复制，安装目录只接受本脚本写入。复制后逐文件比对 SHA-256，缺文件
+或哈希不符即失败。``--dry-run`` 只打印计划，``--verify-only`` 只做比对。
+仓库专用目录（``.github``、``tests``、``dist``）与文档目录不会写入安装目录。
+"""
 
 import argparse
 import hashlib
@@ -11,7 +16,16 @@ from pathlib import Path
 SOURCE_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TARGET = Path.home() / ".gemini" / "config" / "plugins" / "antigravity-chinese-skill"
 
-SKIP_DIRS = {"__pycache__", ".git", ".idea", ".vscode", "docs"}
+SKIP_DIRS = {
+    "__pycache__",
+    ".git",
+    ".github",
+    ".idea",
+    ".vscode",
+    "docs",
+    "tests",
+    "dist",
+}
 SKIP_SUFFIXES = {".pyc", ".pyo", ".log"}
 SKIP_NAMES = {".DS_Store", "Thumbs.db"}
 CHUNK = 1 << 16
@@ -63,6 +77,8 @@ def verify(source: Path, target: Path, files):
                 continue
             rel = path.relative_to(target)
             if any(part in SKIP_DIRS for part in rel.parts) or path.suffix.lower() in SKIP_SUFFIXES:
+                continue
+            if path.name in SKIP_NAMES:
                 continue
             if rel not in expected:
                 problems.append(("多余", rel, "", ""))

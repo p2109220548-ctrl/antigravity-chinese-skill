@@ -1,15 +1,26 @@
 {
   "name": "antigravity-chinese-skill",
-  "displayName": "反重力中文助手",
-  "description": "Google Antigravity 中文插件与 AI Skill 套件：非侵入 CDP 运行时汉化（3,983 词条、动态模板与 --watch 防掉守护）、中文操作指南与术语规范。",
-  "version": "0.3.0",
+  "displayName": "反重力中文工作台 · ZH Workbench",
+  "description": "Google Antigravity 中文工作台与 AI Skill 套件：非侵入 CDP 运行时汉化、通用 brain 轨迹统计、上下文 Token 体检与工作区健康检查，内置纯 Node.js 零依赖 MCP 服务端。A bilingual toolkit for Google Antigravity with non-invasive CDP localization, trace statistics, token auditing and workspace health checks served by a zero-dependency Node.js MCP server.",
+  "version": "0.5.0",
+  "license": "MIT",
   "author": {
     "name": "鼠鼠shushuu"
   },
+  "repository": "https://github.com/p2109220548-ctrl/antigravity-chinese-skill",
   "logo": "assets/logo.svg",
+  "keywords": [
+    "antigravity",
+    "chinese",
+    "localization",
+    "mcp",
+    "workbench",
+    "token-audit",
+    "skills"
+  ],
   "suggestedPrompts": [
-    "把 Antigravity 桌面端界面改成中文",
-    "在英文界面里哪里切换权限预设",
-    "如何安全还原英文界面或升级版本"
+    "把 Antigravity 桌面端界面换成中文并检查汉化守护状态",
+    "体检工作区技能与 MCP 的上下文 Token 占用",
+    "扫描最近会话轨迹并给出工作区健康报告"
   ]
 }

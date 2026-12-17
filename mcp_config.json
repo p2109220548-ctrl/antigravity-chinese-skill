@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "antigravity-chinese-skill": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/workbench_mcp.mjs",
+        "--plugin-root",
+        "${PLUGIN_ROOT}",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ],
+      "tools": {
+        "zh_workbench": {
+          "eager": true
+        },
+        "zh_workspace_health": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

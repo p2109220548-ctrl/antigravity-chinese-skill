@@ -1,6 +1,6 @@
 # 桌面端运行时覆盖
 
-本文件说明 `bin/zh_overlay.mjs`（v2.2.0）的工作原理、六个子命令、防掉守护、隔离边界与词典维护。
+本文件说明 `bin/zh_overlay.mjs`（v2.3.0）的工作原理、六个子命令、防掉守护、隔离边界与词典维护。
 
 ## 一、为什么只能是运行时
 
@@ -71,7 +71,7 @@ zh_overlay.mjs
 默认端口 9333。应用必须带 `--remote-debugging-port` 启动。
 
 ```powershell
-node bin/zh_overlay.mjs --launch --port 9333
+node "G:/CodeBuddyData/Gemini/antigravity-plugin/agy-zh-ds/bin/zh_overlay.mjs" --launch --port 9333
 ```
 
 三条硬要求。
@@ -201,7 +201,13 @@ node bin/zh_overlay.mjs --launch --port 9333
 | 词典 | 结构化 JSON 加校验（3,983 条实机与市场词条） | 多为散落映射表 |
 | 进程处置 | 永不结束进程 | 部分方案会重启应用 |
 
-## 十一、使用检查清单
+## 十一、自动启动
+
+不必每次手敲 `--launch`。运行一次 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，无窗口执行 `--launch --watch --port 9333`。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。
+
+另有 `hooks/ensure_overlay.py`：会话启动时若 9333 已开放，就后台拉起 `--watch`（PID 锁防重复）。若应用不是经快捷方式启动、端口未开放，两者都不会动它，也不会结束进程。
+
+## 十二、使用检查清单
 
 1. 先 `--dry-run`，确认 38 条用例全过。
 2. 未启动 Antigravity 时建议用 `--launch --watch`（或已带端口时运行 `--watch`）保持防掉守护。

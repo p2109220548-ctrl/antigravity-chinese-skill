@@ -6,12 +6,6 @@
 
 零 npm 依赖 · 不碰 `app.asar` · MCP App 内嵌看板 · 一键还原英文
 
-![Antigravity 2.42.0](https://img.shields.io/badge/Antigravity-2.42.0-2563EB?style=flat-square)
-![Release v0.6.0](https://img.shields.io/badge/Release-v0.6.0-7C3AED?style=flat-square)
-![Glossary 4028](https://img.shields.io/badge/Glossary-4%2C028%20entries-059669?style=flat-square)
-![Node 22+](https://img.shields.io/badge/Node.js-22%2B%20%C2%B7%200%20npm%20deps-D97706?style=flat-square)
-![MIT License](https://img.shields.io/badge/License-MIT-475569?style=flat-square)
-
 [中文](#中文) · [English](#english)
 
 </div>

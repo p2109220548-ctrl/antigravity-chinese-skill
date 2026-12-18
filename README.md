@@ -6,6 +6,12 @@
 
 零 npm 依赖 · 不碰 `app.asar` · MCP App 内嵌看板 · 一键还原英文
 
+![Antigravity 2.42.0](https://img.shields.io/badge/Antigravity-2.42.0-2563EB?style=flat-square)
+![Release v0.6.0](https://img.shields.io/badge/Release-v0.6.0-7C3AED?style=flat-square)
+![Glossary 4028](https://img.shields.io/badge/Glossary-4%2C028%20entries-059669?style=flat-square)
+![Node 22+](https://img.shields.io/badge/Node.js-22%2B%20%C2%B7%200%20npm%20deps-D97706?style=flat-square)
+![MIT License](https://img.shields.io/badge/License-MIT-475569?style=flat-square)
+
 [中文](#中文) · [English](#english)
 
 </div>
@@ -14,13 +20,31 @@
 
 ## 中文
 
-### 这是什么
+### ✨ 核心设计与优势
 
-截至 Antigravity Desktop `2.42.0`，官方仍未内置界面语言切换。改写 `app.asar` 会在每次更新后失效，在 macOS 上还会破坏签名。
+截至 Antigravity Desktop `2.42.0`，客户端仍未提供内置语言切换。社区常见的静态改包方案（解包重封 `app.asar`）不仅会在每次客户端热更新后失效，在 macOS 上还会直接破坏应用代码签名。
 
-本套件走非侵入路线：规则与技能约束中文回复，`zh_overlay.mjs` 通过调试端口覆盖桌面端文本，`workbench_mcp.mjs` 提供零依赖 MCP 工作台。
+> [!NOTE]
+> 本套件采用 **「运行时渲染层覆盖 + 词典解耦 + 启动器自动化」** 的非侵入路线，兼顾工程安全性与日常零门槛体验。
 
-关闭窗口或执行 `--restore` 即可切回英文。安装包、二进制与签名全程不动。
+- 🛡️ **零改包，保持安装包与签名完整** ![安全：零改包不破签名](https://img.shields.io/badge/%E5%AE%89%E5%85%A8-%E9%9B%B6%E6%94%B9%E5%8C%85%E4%B8%8D%E7%A0%B4%E7%AD%BE%E5%90%8D-059669?style=flat-square)
+
+  全程不修改 `app.asar`、主程序二进制或系统文件，完整保留 macOS 代码签名与官方自动更新链路。正常退出或执行 `--restore` 即可无痕还原英文原版，无需重装覆盖。
+
+- 🎯 **独立词典热注入，精准隔离防误译** ![精准：独立词典热注入](https://img.shields.io/badge/%E7%B2%BE%E5%87%86-%E7%8B%AC%E7%AB%8B%E8%AF%8D%E5%85%B8%E7%83%AD%E6%B3%A8%E5%85%A5-2563EB?style=flat-square)
+
+  `bin/zh_overlay.mjs` 通过 Chrome DevTools Protocol (CDP) 附着渲染层进行运行时词汇注入，词典（`bin/glossary.zh.json`，含 **4,028 条词条与 55 项保留词**）与客户端解耦，版本更新后可通过 `--harvest` 快速增量补词。内置 **43 条 DOM 隔离选择器**，严格屏蔽代码编辑器、终端、输入框、会话正文及模型/快捷键标识，避免破坏工作区内容。
+
+- 🚀 **告别日常命令行，快捷方式双击直启** ![省心：快捷方式双击直启](https://img.shields.io/badge/%E7%9C%81%E5%BF%83-%E5%BF%AB%E6%8D%B7%E6%96%B9%E5%BC%8F%E5%8F%8C%E5%87%BB%E7%9B%B4%E5%90%AF-7C3AED?style=flat-square)
+
+  传统 CDP 方案需要每次手动打开终端、拼接 `--remote-debugging-port` 参数并挂起脚本。本套件提供**快捷方式启动器 + `hooks/` 会话钩子守护**：一次性配置完成后，日常直接点击图标即可启动客户端，后台自动完成端口拉起、词典注入与 `--watch` 掉线补注，无需再接触命令行。
+
+- 🧩 **零 npm 依赖与 MCP 双语工作台** ![轻量：零依赖工作台](https://img.shields.io/badge/%E8%BD%BB%E9%87%8F-%E9%9B%B6%E4%BE%9D%E8%B5%96%E5%B7%A5%E4%BD%9C%E5%8F%B0-D97706?style=flat-square)
+
+  核心引擎基于原生 Node.js 22+ ESM 实现，零第三方 `npm` 依赖。配套 `bin/workbench_mcp.mjs` 提供内嵌式 MCP 双语看板（轨迹、Token 体检与工作区健康检查）、中文回复规范（`rules/AGENTS.md`）与只读评审代理（`agents/report-auditor.md`）。
+
+> [!TIP]
+> 相比静态改包方案：官方热更新不断、macOS 签名不破、随时执行 `--restore` 或关闭窗口即可无痕切回英文。
 
 ### 五大模块
 
@@ -174,15 +198,31 @@ antigravity-chinese-skill/
 
 ## English
 
-### What this is
+### ✨ Core design & advantages
 
-As of Antigravity Desktop `2.42.0`, there is still no built-in language switch.
+As of Antigravity Desktop `2.42.0`, there is still no built-in language switch. Common static patchers that unpack and repack `app.asar` break on every client update and void macOS code signatures.
 
-Patching `app.asar` breaks on updates and voids macOS code signatures.
+> [!NOTE]
+> This kit combines **runtime rendering-layer overlay + decoupled glossary + automated launcher** — engineering safety with zero-friction daily use.
 
-This kit stays non-invasive. Rules keep replies Chinese, `zh_overlay.mjs` localizes UI, and `workbench_mcp.mjs` serves the workbench.
+- 🛡️ **Zero patching, intact installer & signature** ![Safety: Zero Patch](https://img.shields.io/badge/Safety-Zero_Patch-059669?style=flat-square)
 
-Close the window or run `--restore` to revert to English. The installer, binaries, and code signature stay untouched.
+  Never touches `app.asar`, main binaries, or system files — preserving macOS code signatures and official auto-updates. Close the window or run `--restore` to revert cleanly to English without reinstalling.
+
+- 🎯 **Decoupled glossary hot-injection & strict isolation** ![Precision: Decoupled Glossary](https://img.shields.io/badge/Precision-Decoupled_Glossary-2563EB?style=flat-square)
+
+  `bin/zh_overlay.mjs` attaches via Chrome DevTools Protocol (CDP) at runtime using a decoupled glossary (`bin/glossary.zh.json`, **4,028 entries & 55 preserved terms**), with `--harvest` for fast incremental updates. **43 DOM isolation selectors** shield editors, terminals, inputs, message bodies, model names, and shortcuts from accidental translation.
+
+- 🚀 **Double-click launch, no daily terminal** ![UX: One-Click Launch](https://img.shields.io/badge/UX-One--Click_Launch-7C3AED?style=flat-square)
+
+  Traditional CDP setups require manually passing `--remote-debugging-port` and keeping a script running. With the **shortcut launcher + `hooks/` session guard**, a one-time setup lets you click the app icon as usual while port launch, overlay injection, and `--watch` re-injection happen silently in the background.
+
+- 🧩 **Zero npm deps & bilingual MCP workbench** ![Lightweight: 0 npm Deps](https://img.shields.io/badge/Lightweight-0_npm_Deps-D97706?style=flat-square)
+
+  Built on native Node.js 22+ ESM with zero third-party `npm` dependencies. Bundled `bin/workbench_mcp.mjs` provides a bilingual MCP dashboard (traces, token auditing, workspace health), Chinese response rules (`rules/AGENTS.md`), and a read-only auditor (`agents/report-auditor.md`).
+
+> [!TIP]
+> Updates keep flowing, macOS signatures stay valid, and switching back to English is always one `--restore` away.
 
 ### Five modules
 

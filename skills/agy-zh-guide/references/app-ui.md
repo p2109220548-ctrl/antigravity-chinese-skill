@@ -19,7 +19,9 @@
 
 `Projects` 右侧加号提供新建本地项目、New Remote Project 与 SSH Host；菜单也支持 `New Workspace...` 与 `Move to Workspace`。
 
-`Customizations` 内部有两个页签：`Marketplace`（插件市场）与 `Installed`（已安装）。已安装列表可逐项启用、禁用与卸载；`2.42.0` 起被暂停待审的插件显示 `Needs review`（待审阅）徽标，含本地 Shell 钩子时重新启用会先弹窗展示 `Hook commands`（钩子命令）。
+`Customizations` 含 `Marketplace`（插件市场）与 `Installed`（已安装），可逐项启停与卸载。
+
+`2.42.0` 起暂停待审插件显示 `Needs review`（待审阅），含本地钩子时启用会先弹窗展示 `Hook commands`（钩子命令）。
 
 ## 二、会话画布
 
@@ -148,10 +150,10 @@ Knowledge Work 布局下，概览在产出前保持隐藏，去掉 Review、Term
 
 `2.40.0` 至 `2.42.0` 界面增强如下。
 
-- **长对话与媒体浏览**：长会话上滚后显示 `Scroll to Top`（回到顶部）按钮；全屏灯箱与侧边面板图片支持触控板捏合缩放（`Pinch to zoom`）、双指平移与键盘缩放。
-- **浏览器拾取与静音**：内置浏览器标签页支持 `Mute Tab`（标签页静音）；拾取页面元素后除留评论外，新增 `Add to Chat`（添加到会话）直接送入输入框。
-- **上传与文件预览**：无法预览的本地文件在 `Download` 旁提供 `Reveal`（显示文件）按钮；文件上传确认弹窗支持列表展示路径与大小并一次批准多文件；文本方向切换（`Text direction`）移至文件查看器右上溢出菜单。
-- **自动化与 MCP 交互**：对话内引用的定时自动化渲染为交互卡片，显示计划、时区与模型，本地已禁用项提供内联 `Enable`（启用）按钮；MCP 工具请求确认时可展开 `Show tool arguments`（显示工具参数）。
+- **长对话与缩放**：上滚显示 `Scroll to Top`（回到顶部）；图片支持 `Pinch to zoom` 与双指平移。
+- **浏览器拾取**：支持 `Mute Tab`（标签页静音）；拾取元素后可点 `Add to Chat`（添加到会话）。
+- **上传与预览**：不可预览文件提供 `Reveal`；多文件上传支持列表审阅；`Text direction` 移至溢出菜单。
+- **自动化与 MCP**：对话内自动化呈交互卡片（含 `Enable` 按钮）；MCP 确认可展开 `Show tool arguments`。
 
 检查点支持 `Checkpoint (Intent Only)` 仅意图回退，回滚会话时不改写工作区当前文件。
 

@@ -203,7 +203,9 @@ node bin/zh_overlay.mjs --launch --port 9333
 
 ## 十一、自动启动
 
-不必每次手敲 `--launch`。运行一次 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，先无窗口执行 `--launch --notify --port 9333`（返回 0 后再后台拉起 `--watch`），遇占锁先唤醒已运行窗口，异常时弹出明确提示。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。
+不必每次手敲 `--launch`。运行 `powershell -File bin/install_autostart.ps1` 后，快捷方式改走 `bin/zh_autostart.vbs`。
+
+脚本先执行 `--launch --notify --port 9333`（返回 0 再拉起 `--watch`），占锁时唤醒窗口，异常时弹窗提示。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。
 
 另有 `hooks/ensure_overlay.py`：会话启动时若 9333 已开放，就后台拉起 `--watch`（PID 锁防重复）。若应用不是经快捷方式启动、端口未开放，两者都不会动它，也不会结束进程。
 

@@ -136,9 +136,11 @@ Settings 的 `Interface layout` 只有两个值。两种布局共用同一套代
 
 ## 措辞约定
 
-- 品牌与模型名保留英文：Gemini、Gemini Helium、Claude、GPT、Orchestrator、Antigravity、Lyria 4、Gemini Transcribe 1、Gemini Decision 2。
+- 模型与产品保留英文：Gemini、Gemini Helium、Claude、GPT、Orchestrator、Antigravity。
+- 新增能力保留英文：Lyria 4、Gemini Transcribe 1、Gemini Decision 2。
 - 思考档位保留英文：Low、Medium、High、Extra、Extra High、Max。
-- 2.42.0 新增：Settings 重组为 Preferences、Agent、System 三组（含独立 Voice 与 Permissions 页），浏览器拾取器支持 `Add to Chat`，图片支持捏合缩放，对话内自动化渲染为交互卡片，插件待审显示 `Needs review`，MCP 确认可展开 `Show tool arguments`。
+- 2.42.0 设置重组：Settings 分为 Preferences、Agent、System 三组，拆出 Voice 与 Permissions。
+- 2.42.0 交互新增：`Add to Chat`、图片缩放、自动化卡片、`Needs review` 与 `Show tool arguments`。
 - 2.39.0 新增：Workspaces、Computer Use、Banked Resets、Remote MCP URL 与线程书签。
 - 界面控件名首次出现给英文原文，之后可用中文简称。
 - 不把英文句子逐词直译，先看它在界面里承担什么动作。

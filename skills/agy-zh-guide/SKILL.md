@@ -136,8 +136,9 @@ Settings 的 `Interface layout` 只有两个值。两种布局共用同一套代
 
 ## 措辞约定
 
-- 品牌与模型名保留英文：Gemini、Claude、GPT、Orchestrator、Antigravity。
+- 品牌与模型名保留英文：Gemini、Gemini Helium、Claude、GPT、Orchestrator、Antigravity、Lyria 4、Gemini Transcribe 1、Gemini Decision 2。
 - 思考档位保留英文：Low、Medium、High、Extra、Extra High、Max。
+- 2.42.0 新增：Settings 重组为 Preferences、Agent、System 三组（含独立 Voice 与 Permissions 页），浏览器拾取器支持 `Add to Chat`，图片支持捏合缩放，对话内自动化渲染为交互卡片，插件待审显示 `Needs review`，MCP 确认可展开 `Show tool arguments`。
 - 2.39.0 新增：Workspaces、Computer Use、Banked Resets、Remote MCP URL 与线程书签。
 - 界面控件名首次出现给英文原文，之后可用中文简称。
 - 不把英文句子逐词直译，先看它在界面里承担什么动作。
@@ -146,6 +147,6 @@ Settings 的 `Interface layout` 只有两个值。两种布局共用同一套代
 
 回答前过一遍三条。
 
-1. 用户问的功能是否真的存在于当前版本（2.39.0），有没有版本门槛。
+1. 用户问的功能是否真的存在于当前版本（2.42.0），有没有版本门槛。
 2. 给的键位是不是当前平台那一列，别把 Cmd 写给 Windows 用户。
 3. 提到的 CLI 能力有没有标注本机未安装，有没有给验证命令。

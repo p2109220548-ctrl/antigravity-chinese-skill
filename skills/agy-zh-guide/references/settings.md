@@ -4,16 +4,22 @@
 
 入口有三个：Cmd 或 Ctrl 加逗号、左栏底部的 `Settings`、项目旁的齿轮图标。默认按当前是否打开项目决定落点。
 
-## 一、全局设置
+## 一、全局设置（2.42.0 重组为三组）
 
-| 英文 | 中文 | 内容 |
+`2.42.0` 起设置导航重组为 `Preferences`（偏好设置）、`Agent`（代理）与 `System`（系统）三组，并拆出独立的 `Voice`（语音）与 `Permissions`（权限）页面，原桌面控制项收归 `General`（通用）。
+
+| 英文 | 中文 | 归属或内容 |
 | :--- | :--- | :--- |
+| Preferences | 偏好设置 | 顶层分组：外观、通用、语音等个人偏好 |
+| Agent | 代理 | 顶层分组：权限预设、模型与代理行为 |
+| System | 系统 | 顶层分组：系统级控制、终端与高级选项 |
 | Interface layout | 界面布局 | Knowledge Work 与 Software Engineering 二选一 |
 | Account settings | 账户设置 | 认证会话管理与 `Enable Telemetry`（启用遥测） |
-| Global permissions | 全局权限 | 权限预设四档，加细粒度 allow、ask、deny 规则 |
-| Appearance | 外观 | 主题与面板布局 |
-| Browser | 浏览器 | 链接打开方式、下载位置、操作规则 |
-| Models | 模型 | 额度查看、超额开关、`Banked Resets`、`Guided model selection`、`Orchestrator Settings` |
+| Global permissions | 全局权限 | 权限预设四档（会话内可临时覆盖，标记 `From settings` 表示沿用设置），加细粒度规则 |
+| Appearance | 外观 | 主题、面板布局与 `Chat Layout` 下的上下文额度指示器 |
+| Browser | 浏览器 | 链接打开方式、下载位置、操作规则与 16 类密码库域名阻断 |
+| Voice | 语音 | 独立页面：语音模式与听写（`Voice dictation`）配置 |
+| Models & Usage | 模型与用量 | 额度查看（切回应用及打开面板时每 5 秒自动刷新）、超额开关、`Banked Resets`、`Orchestrator Settings` |
 | Terminal | 终端 | 开发者子分区 |
 | Workspaces | 工作区 | 开发者子分区（2.39.0 并列呈现 Workspaces 与 Projects，支持独立覆盖全局权限） |
 | Labs | 实验功能 | 开发者子分区 |
@@ -164,6 +170,12 @@ JavaScript 执行策略三档为 `Request Review`（逐次审阅）、`Always Pr
 
 | 英文 | 中文 |
 | :--- | :--- |
+| Preferences | 偏好设置 |
+| Agent | 代理 |
+| System | 系统 |
+| Voice | 语音 |
+| Models & Usage | 模型与用量 |
+| From settings | 沿用设置 |
 | Global permissions | 全局权限 |
 | Project-level permissions | 项目级权限 |
 | Permission Preset | 权限预设 |

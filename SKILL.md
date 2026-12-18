@@ -7,7 +7,7 @@ description: >-
 
 # 反重力中文工作台（antigravity-chinese-skill）
 
-当前版本 `v0.4.0`。本套件提供零依赖 Node.js MCP 双语工作台、零改包桌面端汉化覆盖、中文规则速查以及配套自检工具。
+当前版本 `v0.6.0`。本套件提供零依赖 Node.js MCP 双语工作台、零改包桌面端汉化覆盖、中文规则速查以及配套自检工具。
 
 ## 组件清单
 
@@ -19,7 +19,7 @@ description: >-
 | 全局操作指南技能 | `skills/agy-zh-guide/SKILL.md` | 解释桌面端布局、设置项、权限预设、斜杠命令、CLI 与快捷键 |
 | 四层汉化决策技能 | `skills/agy-localize/SKILL.md` | 按 L0 规则、L1 语言包、L2 CDP 覆盖、L3 拒绝改包处理请求 |
 | 覆盖与守护引擎 | `bin/zh_overlay.mjs` | 零依赖 CDP 注入，支持 `--launch`、`--attach`、`--watch`、`--harvest` 与 `--restore` |
-| 中文界面词典 | `bin/glossary.zh.json` | 3,983 条实机与市场词条、51 项保留术语，适配 Antigravity 2.39.0 |
+| 中文界面词典 | `bin/glossary.zh.json` | 4,028 条实机与官方更新词条、55 项保留术语，适配 Antigravity 2.42.0 |
 | 安装同步脚本 | `bin/sync_plugin.py` | 同步到 `~/.gemini/config/plugins/antigravity-chinese-skill` 并逐文件校验 SHA-256 |
 | 离线自检器 | `bin/validate_plugin.py` | 纯标准库校验清单、钩子、MCP、技能、代理与规则，支持 `--strict` 与 `--json` |
 | 只读评审代理 | `agents/report-auditor.md` | 交付前独立评审，只读不写，输出等级、阻塞项与核验清单 |
@@ -60,7 +60,7 @@ node bin/zh_overlay.mjs --dry-run
 python3 bin/validate_plugin.py . --strict --json
 ```
 
-第一条覆盖词典、38 条隔离用例与 21 条采词过滤用例，第二条按官方 Schema 校验整包与 MCP 配置。
+第一条覆盖词典、44 条隔离用例与 21 条采词过滤用例，第二条按官方 Schema 校验整包与 MCP 配置。
 
 需要第三方复核时，把终稿路径、用户原始诉求与实测证据交给 `agents/report-auditor.md`。
 

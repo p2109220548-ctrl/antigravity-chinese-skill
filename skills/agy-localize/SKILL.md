@@ -16,7 +16,7 @@ description: 当用户想让 Antigravity 界面显示中文、要把英文界面
 | L2 | CDP 运行时 DOM 覆盖 | 桌面端界面文案 | 中 | 可选 |
 | L3 | 改 `app.asar` | 菜单与弹窗 | 高 | 拒绝 |
 
-本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的架构，界面正文全在约 223 MB（2.39.0）的 Go 二进制里。这一条决定了 L3 的性价比极低，也决定了 L2 是唯一覆盖主界面的可行手段。
+本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的架构，界面正文全在约 252 MB（2.42.0 复核，`app.asar` 约 8.3 MB）的 Go 二进制里。这一条决定了 L3 的性价比极低，也决定了 L2 是唯一覆盖主界面的可行手段。
 
 ## 先判断用户要哪一层
 

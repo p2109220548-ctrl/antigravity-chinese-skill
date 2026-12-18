@@ -10,7 +10,7 @@
 
 | 类别 | 保留词 | 理由 |
 | :--- | :--- | :--- |
-| 模型家族 | Gemini、Gemini Flash、Gemini Pro、Claude、GPT | 官方产品名，翻译后无法与界面搜索匹配 |
+| 模型家族 | Gemini、Gemini Helium、Gemini Flash、Gemini Pro、Claude、GPT、Lyria 4、Gemini Transcribe 1、Gemini Decision 2 | 官方产品名，翻译后无法与界面搜索匹配 |
 | 编排角色 | Orchestrator、Planner 的模型名 | Orchestrator 是产品概念，硬译会与"编排器"混淆 |
 | 思考档位 | Low、Medium、High、Extra、Extra High、Max | 与设置项及选择器字面绑定，翻译后无法对照 |
 | 产品与协议 | Antigravity、MCP、API、CLI、SDK、SSH、Git、GitHub、VS Code | 通用缩写与商标 |
@@ -197,6 +197,15 @@ Planner 与 Executor 属于界面角色名，可以译成"规划器"与"执行�
 | Banked Resets | 结余重置额度 |
 | Best of N | 多路择优（Best of N） |
 | Checkpoint | 检查点 |
+| Preferences | 偏好设置 |
+| From settings | 沿用设置 |
+| Needs review | 待审阅 |
+| Show tool arguments | 显示工具参数 |
+| Pinch to zoom | 捏合缩放 |
+| Text direction | 文本方向 |
+| Reveal | 显示文件 |
+| Voice dictation | 语音听写 |
+| Mute Tab | 标签页静音 |
 
 ## 十一、翻译四条约定
 

@@ -1,15 +1,15 @@
 # 桌面端运行时覆盖
 
-本文件说明 `bin/zh_overlay.mjs`（v2.3.0）的工作原理、六个子命令、防掉守护、隔离边界与词典维护。
+本文件说明 `bin/zh_overlay.mjs`（v2.4.0）的工作原理、六个子命令、防掉守护、隔离边界与词典维护。
 
 ## 一、为什么只能是运行时
 
 本机是薄 Electron 壳加 `language_server` 内嵌 Hub UI 的结构。
 
-| 组件 | 体量（2.39.0 实测） | 承载内容 |
+| 组件 | 体量（2.42.0 实测） | 承载内容 |
 | :--- | :--- | :--- |
-| `resources/app.asar` | 约 7.3 MB | 窗口、菜单、托盘、原生弹窗 |
-| `resources/bin/language_server.exe` | 约 223 MB | Hub 页面、设置、会话、浏览器代理 |
+| `resources/app.asar` | 约 8.3 MB | 窗口、菜单、托盘、原生弹窗 |
+| `resources/bin/language_server.exe` | 约 252 MB | Hub 页面、设置、会话、浏览器代理 |
 
 前端产物以压缩形式嵌在 Go 二进制的 `embed.FS` 里，磁盘上没有可直接改写的文本文件。
 
@@ -33,7 +33,7 @@ zh_overlay.mjs
 不出网，不连浏览器。做五件事。
 
 1. 解析词典，检查空值、重复英文键、超长条目、保留词冲突。
-2. 跑 38 条隔离与动态模板用例，验证命中、大小写兜底、长说明句、动态配额、2.39.0 动态标签与跳过分支。
+2. 跑 44 条隔离与动态模板用例，验证命中、大小写兜底、长说明句、动态配额、2.39.0–2.42.0 动态标签与跳过分支。
 3. 检查隔离选择器是否覆盖必需的面。
 4. 用 `new Function` 解析运行时源码，确认语法可执行。
 5. 检查运行时是否含 `WeakMap`、`MutationObserver`、`queueMicrotask`、`attrOriginals`。
@@ -71,7 +71,7 @@ zh_overlay.mjs
 默认端口 9333。应用必须带 `--remote-debugging-port` 启动。
 
 ```powershell
-node "G:/CodeBuddyData/Gemini/antigravity-plugin/agy-zh-ds/bin/zh_overlay.mjs" --launch --port 9333
+node bin/zh_overlay.mjs --launch --port 9333
 ```
 
 三条硬要求。
@@ -198,18 +198,18 @@ node "G:/CodeBuddyData/Gemini/antigravity-plugin/agy-zh-ds/bin/zh_overlay.mjs" -
 | 安装包 | 不改 | 部分方案整包替换 |
 | 还原 | 页面内一键还原 | 关进程或重装 |
 | 隔离 | 选择器加长度加词数三重 | 多为选择器单重 |
-| 词典 | 结构化 JSON 加校验（3,983 条实机与市场词条） | 多为散落映射表 |
+| 词典 | 结构化 JSON 加校验（4,028 条实机与官方更新词条） | 多为散落映射表 |
 | 进程处置 | 永不结束进程 | 部分方案会重启应用 |
 
 ## 十一、自动启动
 
-不必每次手敲 `--launch`。运行一次 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，无窗口执行 `--launch --watch --port 9333`。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。
+不必每次手敲 `--launch`。运行一次 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，先无窗口执行 `--launch --notify --port 9333`（返回 0 后再后台拉起 `--watch`），遇占锁先唤醒已运行窗口，异常时弹出明确提示。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。
 
 另有 `hooks/ensure_overlay.py`：会话启动时若 9333 已开放，就后台拉起 `--watch`（PID 锁防重复）。若应用不是经快捷方式启动、端口未开放，两者都不会动它，也不会结束进程。
 
 ## 十二、使用检查清单
 
-1. 先 `--dry-run`，确认 38 条用例全过。
+1. 先 `--dry-run`，确认 44 条用例全过。
 2. 未启动 Antigravity 时建议用 `--launch --watch`（或已带端口时运行 `--watch`）保持防掉守护。
 3. `--attach` 后肉眼核对三处：左栏、设置页（含说明长句）、权限卡片。
 4. 关一个标签再开，确认观察器与 `--watch` 守护跟上新节点。

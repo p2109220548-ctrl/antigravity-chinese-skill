@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * zh_overlay.mjs - Antigravity 桌面端无侵入中文覆盖引擎 v2.0.0
+ * zh_overlay.mjs - Antigravity 桌面端无侵入中文覆盖引擎 v2.4.0
  *
  * 依赖：仅 Node.js 22 以上自带能力（原生 fetch / 原生 WebSocket / node:child_process），零 npm 依赖。
  * 原理：以 Chrome DevTools Protocol 连接带 --remote-debugging-port 启动的渲染进程，
@@ -31,7 +31,7 @@ import { spawn, execFileSync } from 'node:child_process';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GLOSSARY_PATH = join(HERE, 'glossary.zh.json');
 const DEFAULT_PORT = 9333;
-const RUNTIME_VERSION = '2.3.0';
+const RUNTIME_VERSION = '2.4.0';
 const CDP_TIMEOUT_MS = 12000;
 const DEFAULT_WATCH_INTERVAL_MS = 2000;
 
@@ -737,6 +737,36 @@ function buildIsolationCases(model) {
       name: '2.39.0 思考耗时折行标签',
       input: { text: 'Thought for 8s', opts: base },
       expect: { action: 'translate', zh: '已思考 8 秒' }
+    },
+    {
+      name: '2.42.0 分组设置 Preferences 命中',
+      input: { text: 'Preferences', opts: base },
+      expect: { action: 'translate', zh: '偏好设置' }
+    },
+    {
+      name: '2.42.0 动态折叠 Collapse Preferences 命中',
+      input: { text: 'Collapse Preferences', opts: base },
+      expect: { action: 'translate', zh: '收起偏好设置' }
+    },
+    {
+      name: '2.42.0 插件待审与 MCP 工具参数命中',
+      input: { text: 'Show tool arguments', opts: base },
+      expect: { action: 'translate', zh: '显示工具参数' }
+    },
+    {
+      name: '2.42.0 插件待审徽标命中',
+      input: { text: 'Needs review', opts: base },
+      expect: { action: 'translate', zh: '待审阅' }
+    },
+    {
+      name: '2.42.0 新模型 Gemini Helium 保留原文',
+      input: { text: 'Gemini Helium', opts: base },
+      expect: { action: 'skip', reason: 'preserved' }
+    },
+    {
+      name: '2.41.1 无 ago 后缀相对时间 5d',
+      input: { text: '5d', opts: base },
+      expect: { action: 'translate', zh: '5 天前' }
     }
   ];
 }
@@ -1528,6 +1558,66 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function showWinDialog(title, message, kind) {
+  if (process.platform !== 'win32') return '';
+  try {
+    const titleB64 = Buffer.from(String(title || ''), 'utf8').toString('base64');
+    const msgB64 = Buffer.from(String(message || ''), 'utf8').toString('base64');
+    const buttons = kind === 'yesno' ? 'YesNo' : 'OK';
+    const icon = kind === 'yesno' ? 'Question' : 'Warning';
+    const ps = [
+      'Add-Type -AssemblyName System.Windows.Forms;',
+      '$t = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("' + titleB64 + '"));',
+      '$m = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("' + msgB64 + '"));',
+      '$f = New-Object System.Windows.Forms.Form;',
+      '$f.TopMost = $true; $f.StartPosition = "Manual"; $f.Location = New-Object System.Drawing.Point(-32000, -32000); $f.Size = New-Object System.Drawing.Size(1, 1); $f.Show(); $f.Activate();',
+      '$r = [System.Windows.Forms.MessageBox]::Show($f, $m, $t, [System.Windows.Forms.MessageBoxButtons]::' + buttons + ', [System.Windows.Forms.MessageBoxIcon]::' + icon + ');',
+      '$f.Close(); $f.Dispose();',
+      'Write-Output $r'
+    ].join(' ');
+    const out = execFileSync('powershell.exe', ['-NoProfile', '-Sta', '-WindowStyle', 'Hidden', '-Command', ps], {
+      encoding: 'utf8',
+      windowsHide: true,
+      timeout: 120000
+    });
+    return String(out || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+async function focusRunningAntigravity(targets) {
+  if (process.platform === 'win32') {
+    try {
+      const ps = [
+        'Add-Type -Name AgyWin -Namespace Win32 -MemberDefinition "[DllImport(\\"user32.dll\\")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow); [DllImport(\\"user32.dll\\")] public static extern bool IsIconic(IntPtr hWnd); [DllImport(\\"user32.dll\\")] public static extern bool SetForegroundWindow(IntPtr hWnd);";',
+        'Get-Process Antigravity -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object {',
+        '  $h = $_.MainWindowHandle;',
+        '  if ([Win32.AgyWin]::IsIconic($h)) { [void][Win32.AgyWin]::ShowWindow($h, 9) };',
+        '  [void][Win32.AgyWin]::SetForegroundWindow($h);',
+        '}'
+      ].join(' ');
+      execFileSync('powershell.exe', ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', ps], {
+        stdio: 'ignore',
+        windowsHide: true,
+        timeout: 4000
+      });
+    } catch (e) {
+      // 窗口置前失败不影响后续注入
+    }
+  }
+  const primary = Array.isArray(targets) ? pickTargets(targets).find((t) => t.type === 'page') : null;
+  if (!primary) return;
+  let client;
+  try {
+    client = await connectCdp(primary.webSocketDebuggerUrl);
+    await client.send('Page.bringToFront');
+    client.close();
+  } catch (e) {
+    if (client) client.close();
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 子命令                                                              */
 /* ------------------------------------------------------------------ */
@@ -1815,15 +1905,45 @@ async function cmdHarvest(port, model, outPath) {
   return scannedPages > 0 ? 0 : 1;
 }
 
-async function cmdLaunch(port, model) {
+async function cmdLaunch(port, model, opts) {
+  const notify = !!(opts && opts.notify);
+  let portOpen = false;
   try {
     const existing = await listTargets(port);
+    portOpen = true;
     if (pickTargets(existing).length > 0) {
-      console.log('调试端口 ' + port + ' 已开放，直接进入注入...');
+      console.log('调试端口 ' + port + ' 已开放，唤醒窗口并进入注入...');
+      await focusRunningAntigravity(existing);
       return cmdAttach(port, model);
     }
   } catch (e) {
     // 端口未开，继续检查进程
+  }
+
+  if (portOpen) {
+    const waitDeadline = Date.now() + 10000;
+    while (Date.now() < waitDeadline) {
+      await sleep(500);
+      try {
+        const targets = await listTargets(port);
+        if (pickTargets(targets).length > 0) {
+          console.log('调试端口 ' + port + ' 页面已就绪，唤醒窗口并进入注入...');
+          await focusRunningAntigravity(targets);
+          return cmdAttach(port, model);
+        }
+      } catch (e) {
+        // 继续等待页面加载
+      }
+    }
+    console.log('调试端口 ' + port + ' 已开放，但 10 秒内未检测到可注入页面。');
+    if (notify) {
+      showWinDialog(
+        'Antigravity 汉化启动提示',
+        '调试端口 ' + port + ' 已开放，但主窗口页面暂未就绪。\n请等待窗口完全加载后重试。',
+        'ok'
+      );
+    }
+    return 4;
   }
 
   if (isAntigravityRunning()) {
@@ -1831,12 +1951,39 @@ async function cmdLaunch(port, model) {
     console.log('按安全规范，本工具不会自动结束或重启正在运行的 Antigravity。');
     console.log('请先完全退出 Antigravity（确认右下角托盘图标也退出），然后重新执行：');
     console.log('  node "' + join(HERE, 'zh_overlay.mjs') + '" --launch --port ' + port);
-    return 1;
+    if (notify) {
+      const choice = showWinDialog(
+        'Antigravity 汉化启动提示',
+        '检测到 Antigravity 已在后台运行，但未开启调试端口 ' + port + '（常见于刚完成自动更新或从开始菜单启动）。\n\n按安全规范，本工具不会强制关闭现有进程。\n请先完全退出 Antigravity（含右下角托盘图标），再重新双击桌面快捷方式即可开启汉化。\n\n是否先直接打开原版 Antigravity 窗口（本次不汉化）？',
+        'yesno'
+      );
+      if (choice === 'Yes') {
+        const exeNow = findAppExe();
+        if (exeNow) {
+          const fallbackChild = spawn(exeNow, [], {
+            detached: true,
+            stdio: 'ignore',
+            windowsHide: false
+          });
+          fallbackChild.unref();
+        } else {
+          await focusRunningAntigravity([]);
+        }
+      }
+    }
+    return 3;
   }
 
   const exe = findAppExe();
   if (!exe) {
     console.log('未找到 Antigravity.exe，请手动使用 --remote-debugging-port=' + port + ' 启动后再执行 --attach。');
+    if (notify) {
+      showWinDialog(
+        'Antigravity 汉化启动失败',
+        '未找到 Antigravity.exe，请确认安装目录或手动带 --remote-debugging-port=' + port + ' 启动。',
+        'ok'
+      );
+    }
     return 1;
   }
 
@@ -1865,7 +2012,14 @@ async function cmdLaunch(port, model) {
 
   if (!ready) {
     console.log('等待超时：30 秒内未检测到主窗口就绪。请确认窗口打开后执行 --attach --port ' + port + '。');
-    return 1;
+    if (notify) {
+      showWinDialog(
+        'Antigravity 汉化启动超时',
+        '已尝试启动 Antigravity，但 30 秒内未检测到调试端口 ' + port + ' 就绪。\n若窗口已打开，可稍后再执行汉化注入。',
+        'ok'
+      );
+    }
+    return 4;
   }
 
   console.log('检测到主窗口已加载，等待 2 秒待端口重载稳定后注入...');
@@ -1984,6 +2138,13 @@ async function cmdWatch(port, model, opts) {
   const maxCycles = opts.maxCycles || 0;
   const doLaunch = !!opts.launchFirst;
 
+  if (doLaunch) {
+    const launchCode = await cmdLaunch(port, model, { notify: !!opts.notify });
+    if (launchCode !== 0) {
+      return launchCode;
+    }
+  }
+
   const lock = acquireWatchLock(port);
   if (!lock.acquired) {
     console.log('[守护已在运行] PID ' + lock.existingPid + ' 正在守护端口 ' + port + '，无需重复启动。');
@@ -2001,10 +2162,6 @@ async function cmdWatch(port, model, opts) {
   process.on('exit', () => releaseWatchLock(lock.lockFile));
 
   try {
-    if (doLaunch) {
-      await cmdLaunch(port, model);
-    }
-
     const source = runtimeSource(model);
     console.log('[' + nowTimeLabel() + '] 启动反重力中文守护 v' + RUNTIME_VERSION + '（端口 ' + port + '，周期 ' + intervalMs + ' ms，词典 ' + Object.keys(model.dict).length + ' 条）');
     console.log('按 Ctrl+C 退出守护进程（不结束 Antigravity，也不自动撤回已注入界面）。');
@@ -2170,6 +2327,7 @@ function printHelp() {
   console.log('  --dry-run      校验词典、隔离逻辑与 --harvest 候选过滤，不连浏览器');
   console.log('');
   console.log('  --port N       调试端口，默认 ' + DEFAULT_PORT);
+  console.log('  --notify       失败或阻塞时弹出 Windows 提示框（供快捷方式静默启动使用）');
   console.log('  --out PATH     --harvest 导出 JSON 的路径（不传则仅在终端预览 Top 30）');
   console.log('  --interval N   --watch 轮询毫秒数（500-30000，默认 ' + DEFAULT_WATCH_INTERVAL_MS + '）');
   console.log('  --max-cycles N --watch 最多巡检轮次（0 表示持续运行，便于自测）');
@@ -2188,6 +2346,7 @@ async function main() {
   let intervalMs = DEFAULT_WATCH_INTERVAL_MS;
   let maxCycles = 0;
   let dryRun = false;
+  let notify = false;
   let outPath = '';
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -2196,6 +2355,8 @@ async function main() {
       mode = arg.slice(2);
     } else if (arg === '--watch') {
       watch = true;
+    } else if (arg === '--notify') {
+      notify = true;
     } else if (arg === '--dry-run') {
       dryRun = true;
     } else if (arg === '--help' || arg === '-h') {
@@ -2268,6 +2429,9 @@ async function main() {
     model = loadGlossary(GLOSSARY_PATH);
   } catch (err) {
     console.log('词典加载失败：' + err.message);
+    if (notify) {
+      showWinDialog('Antigravity 汉化启动失败', '词典加载失败：' + err.message, 'ok');
+    }
     return 1;
   }
   if (mode === 'harvest') {
@@ -2279,17 +2443,21 @@ async function main() {
     for (const e of report.errors) {
       console.log('  - ' + e);
     }
+    if (notify) {
+      showWinDialog('Antigravity 汉化启动失败', '词典校验未通过：\n' + report.errors.slice(0, 3).join('\n'), 'ok');
+    }
     return 1;
   }
   if (watch) {
     return cmdWatch(port, model, {
       launchFirst: mode === 'launch',
+      notify,
       intervalMs,
       maxCycles
     });
   }
   if (mode === 'launch') {
-    return cmdLaunch(port, model);
+    return cmdLaunch(port, model, { notify });
   }
   return cmdAttach(port, model);
 }
@@ -2299,6 +2467,10 @@ main()
     process.exitCode = code;
   })
   .catch((err) => {
-    console.log('未捕获异常：' + (err && err.message ? err.message : String(err)));
+    const msg = err && err.message ? err.message : String(err);
+    console.log('未捕获异常：' + msg);
+    if (process.argv.slice(2).includes('--notify')) {
+      showWinDialog('Antigravity 汉化启动失败', '未捕获异常：' + msg, 'ok');
+    }
     process.exitCode = 1;
   });

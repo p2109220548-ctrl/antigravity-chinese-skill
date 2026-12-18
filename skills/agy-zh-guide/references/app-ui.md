@@ -1,4 +1,4 @@
-# 桌面端界面与交互（Antigravity 2.39.0）
+# 桌面端界面与交互（Antigravity 2.42.0）
 
 本文件回答"在哪、叫什么、点了会怎样"。设置与权限见 [settings.md](settings.md)，命令见 [slash-cli.md](slash-cli.md)。
 
@@ -19,7 +19,7 @@
 
 `Projects` 右侧加号提供新建本地项目、New Remote Project 与 SSH Host；菜单也支持 `New Workspace...` 与 `Move to Workspace`。
 
-`Customizations` 内部有两个页签：`Marketplace`（插件市场）与 `Installed`（已安装）。已安装列表可逐项启用、禁用与卸载。
+`Customizations` 内部有两个页签：`Marketplace`（插件市场）与 `Installed`（已安装）。已安装列表可逐项启用、禁用与卸载；`2.42.0` 起被暂停待审的插件显示 `Needs review`（待审阅）徽标，含本地 Shell 钩子时重新启用会先弹窗展示 `Hook commands`（钩子命令）。
 
 ## 二、会话画布
 
@@ -89,7 +89,7 @@
 
 位置在会话右上角，默认展开，按会话记忆折叠状态。
 
-顶部四个行为：`Review`（审阅，显示增删行总数）、`Files`（文件）、`Terminal`（终端）、`Plugins`（插件）。
+顶部五个快捷入口为：`Review`（审阅，显示增删行总数）、`Files`（文件）、`Terminal`（终端）、`Plugins`（插件），以及 `2.41.1` 新增的内置浏览器入口。
 
 下侧分区依次为 Subagents（子代理）、Background Tasks（后台任务）、Goals（目标）、Documents（文档）、Artifacts（产物）、Links（链接）、Modified Files（已修改文件）、Uploads（上传）。
 
@@ -145,6 +145,13 @@ Knowledge Work 布局下，概览在产出前保持隐藏，去掉 Review、Term
 站点授权规则与 Computer Use 逐应用授权（`Computer app access`，终端、编辑器、密码管理器与系统设置始终拦截）在 Settings 配置，见 [settings.md](settings.md)。
 
 2.39.0 在会话区新增线程书签（`Bookmark thread`、`Copy thread link`）、`Quote in reply` 与 `Best of N` 多模型对战。
+
+`2.40.0` 至 `2.42.0` 界面增强如下。
+
+- **长对话与媒体浏览**：长会话上滚后显示 `Scroll to Top`（回到顶部）按钮；全屏灯箱与侧边面板图片支持触控板捏合缩放（`Pinch to zoom`）、双指平移与键盘缩放。
+- **浏览器拾取与静音**：内置浏览器标签页支持 `Mute Tab`（标签页静音）；拾取页面元素后除留评论外，新增 `Add to Chat`（添加到会话）直接送入输入框。
+- **上传与文件预览**：无法预览的本地文件在 `Download` 旁提供 `Reveal`（显示文件）按钮；文件上传确认弹窗支持列表展示路径与大小并一次批准多文件；文本方向切换（`Text direction`）移至文件查看器右上溢出菜单。
+- **自动化与 MCP 交互**：对话内引用的定时自动化渲染为交互卡片，显示计划、时区与模型，本地已禁用项提供内联 `Enable`（启用）按钮；MCP 工具请求确认时可展开 `Show tool arguments`（显示工具参数）。
 
 检查点支持 `Checkpoint (Intent Only)` 仅意图回退，回滚会话时不改写工作区当前文件。
 

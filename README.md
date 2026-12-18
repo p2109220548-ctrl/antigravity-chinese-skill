@@ -16,7 +16,7 @@
 
 ### 这是什么
 
-截至 Antigravity Desktop `2.41.1`，官方仍未内置界面语言切换。改写 `app.asar` 会在每次更新后失效，在 macOS 上还会破坏签名。
+截至 Antigravity Desktop `2.42.0`，官方仍未内置界面语言切换。改写 `app.asar` 会在每次更新后失效，在 macOS 上还会破坏签名。
 
 本套件走非侵入路线：规则与技能约束中文回复，`zh_overlay.mjs` 通过调试端口覆盖桌面端文本，`workbench_mcp.mjs` 提供零依赖 MCP 工作台。
 
@@ -28,7 +28,7 @@
 | :--- | :--- | :--- |
 | 中文工作台 MCP | `mcp_config.json`、`bin/workbench_mcp.mjs`、`bin/workbench.html` | 零依赖 Node 22+ 服务端与双语看板，覆盖轨迹、Token 体检与健康检查 |
 | 中文规则与技能 | `rules/AGENTS.md`、`skills/` | 约束最终回复与文档用简体中文，提供界面、权限与汉化速查 |
-| 词典与覆盖引擎 | `bin/zh_overlay.mjs`、`bin/glossary.zh.json` | 3,983 条词条、43 条隔离选择器，支持 `--watch` 防掉与 `--harvest` 采词 |
+| 词典与覆盖引擎 | `bin/zh_overlay.mjs`、`bin/glossary.zh.json` | 4,028 条词条、55 项保留词、43 条隔离选择器，支持 `--watch` 防掉与 `--harvest` 采词 |
 | 安装与自检脚本 | `bin/sync_plugin.py`、`bin/validate_plugin.py` | 一键安装并校验 SHA-256，按规范离线检查整包 |
 | 只读评审代理 | `agents/report-auditor.md` | 交付前独立评审，只读不写，输出等级、阻塞项与核验清单 |
 
@@ -47,7 +47,7 @@
 
 - Node.js 22 或以上，运行 `bin/workbench_mcp.mjs` 与 `bin/zh_overlay.mjs`。
 - Python 3.10 或以上，可选，运行安装同步与离线自检脚本。
-- Google Antigravity 桌面端，`2.41.1` 已实机验证。
+- Google Antigravity 桌面端，`2.42.0` 已实机验证。
 
 #### 1. 克隆并安装
 
@@ -71,7 +71,7 @@ node bin/zh_overlay.mjs --dry-run
 python3 bin/validate_plugin.py . --strict --json
 ```
 
-第一条校验词典、38 条隔离用例与 21 条采词规则。第二条按规范检查清单、MCP 配置、技能、代理与规则，`--strict` 视警告为失败。
+第一条校验词典、44 条隔离用例与 21 条采词规则。第二条按规范检查清单、MCP 配置、技能、代理与规则，`--strict` 视警告为失败。
 
 #### 3. 启动桌面端中文覆盖
 
@@ -140,7 +140,7 @@ antigravity-chinese-skill/
 │   ├── workbench_mcp.mjs         零依赖 Node 22+ MCP 服务端
 │   ├── workbench.html            中英双语 5 页签 MCP 工作台看板
 │   ├── zh_overlay.mjs            零依赖 CDP 覆盖与守护引擎
-│   ├── glossary.zh.json          3,983 条中文词典与 51 项保留词
+│   ├── glossary.zh.json          4,028 条中文词典与 55 项保留词
 │   ├── sync_plugin.py            安装与 SHA-256 校验
 │   └── validate_plugin.py        离线 Schema 自检
 ├── skills/
@@ -176,7 +176,7 @@ antigravity-chinese-skill/
 
 ### What this is
 
-As of Antigravity Desktop `2.41.1`, there is still no built-in language switch.
+As of Antigravity Desktop `2.42.0`, there is still no built-in language switch.
 
 Patching `app.asar` breaks on updates and voids macOS code signatures.
 
@@ -190,7 +190,7 @@ Close the window or run `--restore` to revert to English. The installer, binarie
 | :--- | :--- | :--- |
 | ZH Workbench MCP | `mcp_config.json`, `bin/workbench_mcp.mjs`, `bin/workbench.html` | Zero-dependency Node 22+ MCP server and bilingual 5-tab UI for traces, tokens and health |
 | Rules and skills | `rules/AGENTS.md`, `skills/` | Keep replies in Chinese and answer UI questions with English originals |
-| Dictionary and overlay | `bin/zh_overlay.mjs`, `bin/glossary.zh.json` | 3,983 entries, 43 text isolation selectors, `--watch` guard and `--harvest` |
+| Dictionary and overlay | `bin/zh_overlay.mjs`, `bin/glossary.zh.json` | 4,028 entries, 55 preserved terms, 43 text isolation selectors, `--watch` guard and `--harvest` |
 | Install and check | `bin/sync_plugin.py`, `bin/validate_plugin.py` | Copy into the plugin folder with SHA-256 checks, then validate offline |
 | Read-only auditor | `agents/report-auditor.md` | Independent pre-delivery review with grades and a verification list |
 
@@ -209,7 +209,7 @@ Requirements:
 
 - Node.js 22 or newer for `bin/workbench_mcp.mjs` and `bin/zh_overlay.mjs`.
 - Python 3.10 or newer, optional, for the install and validation scripts.
-- Google Antigravity desktop, verified on `2.41.1`.
+- Google Antigravity desktop, verified on `2.42.0`.
 
 #### 1. Clone and install
 
@@ -233,7 +233,7 @@ node bin/zh_overlay.mjs --dry-run
 python3 bin/validate_plugin.py . --strict --json
 ```
 
-The first checks the glossary, 38 isolation cases, and 21 harvest rules offline.
+The first checks the glossary, 44 isolation cases, and 21 harvest rules offline.
 
 The second validates manifest, MCP config, skills, agents, and rules.
 
@@ -300,7 +300,7 @@ antigravity-chinese-skill/
 ├── bin/workbench_mcp.mjs         Zero-dependency Node 22+ MCP server
 ├── bin/workbench.html            Bilingual 5-tab MCP workbench UI
 ├── bin/zh_overlay.mjs            Zero-dependency CDP overlay engine
-├── bin/glossary.zh.json          3,983 entries and 51 preserved terms
+├── bin/glossary.zh.json          4,028 entries and 55 preserved terms
 ├── bin/sync_plugin.py            Installer with SHA-256 checks
 ├── bin/validate_plugin.py        Offline schema validator
 ├── skills/agy-zh-guide/          UI, settings and shortcut reference
@@ -329,7 +329,7 @@ Released under the [MIT License](LICENSE).
 
 ## 自动启动 / Auto-start
 
-运行 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，无窗口执行 `--launch --watch --port 9333`，以后直接点图标即自动汉化。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。`hooks/ensure_overlay.py` 可作为 SessionStart 钩子，在调试端口已开放时后台拉起守护。
+运行 `powershell -File bin/install_autostart.ps1`，开始菜单与桌面的 Antigravity 快捷方式会改走 `bin/zh_autostart.vbs`，先无窗口执行 `--launch --notify --port 9333`（返回 0 后再后台拉起 `--watch`），遇到占锁先唤醒已运行窗口并弹出异常提示，以后直接点图标即自动汉化。原快捷方式备份为 `.lnk.agybak`，`-Uninstall` 可还原。`hooks/ensure_overlay.py` 可作为 SessionStart 钩子，在调试端口已开放时后台拉起守护。
 
-Run `bin/install_autostart.ps1` once; the Antigravity shortcuts will launch with the debug port and keep the overlay attached. Use `-Uninstall` to restore.
+Run `bin/install_autostart.ps1` once; shortcuts run `bin/zh_autostart.vbs` (`--launch --notify`, then background `--watch`) to focus existing windows or launch with debug port and keep the overlay attached. Use `-Uninstall` to restore.
 

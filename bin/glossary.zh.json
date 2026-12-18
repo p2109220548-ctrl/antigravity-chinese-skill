@@ -2,13 +2,13 @@
   "meta": {
     "name": "agy-zh-ds 中文界面词典",
     "locale": "zh-CN",
-    "version": "2.3.0",
-    "target": "Antigravity Desktop 2.41.1",
+    "version": "2.4.0",
+    "target": "Antigravity Desktop 2.42.0",
     "maxTextLength": 240,
     "maxEntryLength": 500,
     "maxWords": 45,
-    "updated": "2026-12-17",
-    "note": "基于 Antigravity Desktop 2.41.1 实机收集器（--harvest）增量校对，补齐面包屑、回到顶部、刚刚、取消快捷键提示与动态折叠/选项标签。"
+    "updated": "2026-12-19",
+    "note": "基于 Antigravity Desktop 2.42.0 官方更新日志与实机采词（--harvest）增量校对，补齐分组设置（Preferences/Agent/System）、浏览器拾取 Add to Chat、图片缩放、自动化卡片、插件待审 Needs review、MCP 展开工具参数、文本方向、Reveal、刷新计划额度与 Gemini Helium 等保留词。"
   },
   "preserve": [
     "Gemini",
@@ -61,7 +61,11 @@
     "Gemini 4 Argon",
     "Gemini 4 Carbon",
     "Nano Banana",
-    "Neon Banana"
+    "Neon Banana",
+    "Gemini Helium",
+    "Lyria 4",
+    "Gemini Transcribe 1",
+    "Gemini Decision 2"
   ],
   "entries": [
     {
@@ -20007,6 +20011,201 @@
     {
       "en": "Plugins Options",
       "zh": "插件选项",
+      "cat": "action"
+    },
+    {
+      "en": "Preferences",
+      "zh": "偏好设置",
+      "cat": "settings"
+    },
+    {
+      "en": "From settings",
+      "zh": "沿用设置",
+      "cat": "settings"
+    },
+    {
+      "en": "Voice dictation",
+      "zh": "语音听写",
+      "cat": "settings"
+    },
+    {
+      "en": "Hook commands",
+      "zh": "钩子命令",
+      "cat": "plugin"
+    },
+    {
+      "en": "Review hook commands",
+      "zh": "审阅钩子命令",
+      "cat": "plugin"
+    },
+    {
+      "en": "Refresh plan",
+      "zh": "刷新计划",
+      "cat": "settings"
+    },
+    {
+      "en": "Refresh quota",
+      "zh": "刷新额度",
+      "cat": "settings"
+    },
+    {
+      "en": "Plan updated",
+      "zh": "计划已更新",
+      "cat": "status"
+    },
+    {
+      "en": "Plan and quota",
+      "zh": "计划与额度",
+      "cat": "settings"
+    },
+    {
+      "en": "Browser picker",
+      "zh": "浏览器拾取器",
+      "cat": "browser"
+    },
+    {
+      "en": "Page comment",
+      "zh": "页面评论",
+      "cat": "browser"
+    },
+    {
+      "en": "Leave a page comment",
+      "zh": "添加页面评论",
+      "cat": "browser"
+    },
+    {
+      "en": "Continue with Google Drive",
+      "zh": "使用 Google Drive 继续",
+      "cat": "composer"
+    },
+    {
+      "en": "Approve upload",
+      "zh": "批准上传",
+      "cat": "permission"
+    },
+    {
+      "en": "Approve all",
+      "zh": "全部批准",
+      "cat": "permission"
+    },
+    {
+      "en": "Mute Tab",
+      "zh": "标签页静音",
+      "cat": "browser"
+    },
+    {
+      "en": "Unmute Tab",
+      "zh": "取消标签页静音",
+      "cat": "browser"
+    },
+    {
+      "en": "Pinch to zoom",
+      "zh": "捏合缩放",
+      "cat": "panel"
+    },
+    {
+      "en": "Actual size",
+      "zh": "实际大小",
+      "cat": "panel"
+    },
+    {
+      "en": "Fit to screen",
+      "zh": "适应屏幕",
+      "cat": "panel"
+    },
+    {
+      "en": "Fit Width",
+      "zh": "适应宽度",
+      "cat": "panel"
+    },
+    {
+      "en": "Text direction",
+      "zh": "文本方向",
+      "cat": "panel"
+    },
+    {
+      "en": "Right to left",
+      "zh": "从右到左",
+      "cat": "panel"
+    },
+    {
+      "en": "Left to right",
+      "zh": "从左到右",
+      "cat": "panel"
+    },
+    {
+      "en": "Right-to-left",
+      "zh": "从右到左",
+      "cat": "panel"
+    },
+    {
+      "en": "Left-to-right",
+      "zh": "从左到右",
+      "cat": "panel"
+    },
+    {
+      "en": "Reveal",
+      "zh": "显示文件",
+      "cat": "action"
+    },
+    {
+      "en": "Show in Explorer",
+      "zh": "在资源管理器中显示",
+      "cat": "action"
+    },
+    {
+      "en": "Reveal in File Explorer",
+      "zh": "在文件资源管理器中显示",
+      "cat": "action"
+    },
+    {
+      "en": "Open in file manager",
+      "zh": "在文件管理器中打开",
+      "cat": "action"
+    },
+    {
+      "en": "Timezone",
+      "zh": "时区",
+      "cat": "settings"
+    },
+    {
+      "en": "View details",
+      "zh": "查看详情",
+      "cat": "action"
+    },
+    {
+      "en": "Open automation",
+      "zh": "打开自动化",
+      "cat": "action"
+    },
+    {
+      "en": "Automation details",
+      "zh": "自动化详情",
+      "cat": "panel"
+    },
+    {
+      "en": "Needs review",
+      "zh": "待审阅",
+      "cat": "status"
+    },
+    {
+      "en": "Paused for review",
+      "zh": "已暂停待审阅",
+      "cat": "status"
+    },
+    {
+      "en": "Review plugin",
+      "zh": "审阅插件",
+      "cat": "plugin"
+    },
+    {
+      "en": "Show tool arguments",
+      "zh": "显示工具参数",
+      "cat": "action"
+    },
+    {
+      "en": "Hide tool arguments",
+      "zh": "隐藏工具参数",
       "cat": "action"
     }
   ]
